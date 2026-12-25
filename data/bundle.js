@@ -657,8 +657,7 @@ window.SITE_DATA = {
 "plan": [
 {"date": "2026-12-26", "sticker": ["🤖", "Robo the robot", "робот Робо"], "title": "Unit 1: слова", "words": "subjects,school",
  "grammar": [
-  {"text": "Правило Good at: у мене добре виходить", "href": "unit.html?u=1#rule-4"},
-  {"text": "Вправи: Good at", "href": "games.html?mode=gram&set=u1&rule=1-4"}
+  {"text": "Good at: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-4"}
  ],
  "tasks": [
   {"text": "Історія Robo at school і питання до неї", "href": "games.html?mode=read&set=u1"}
@@ -666,16 +665,13 @@ window.SITE_DATA = {
  "film": {"unit": 1, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2026-12-27", "sticker": ["🦉", "a clever owl", "розумна сова"], "title": "Зараз чи завжди", "words": "order",
  "grammar": [
-  {"text": "Урок Unit 1: перші три правила", "href": "unit.html?u=1#rules"},
-  {"text": "Вправи до цих трьох правил", "href": "games.html?mode=gram&set=u1&rule=1-1,1-2,1-3"},
-  {"text": "Правило «Що спочатку, що потім»", "href": "unit.html?u=1#rule-5"},
-  {"text": "Вправи: що спочатку, що потім", "href": "games.html?mode=gram&set=u1&rule=1-5"}
+  {"text": "Завжди чи зараз, як додати -s, do і does: правила і вправи", "href": "games.html?mode=gram&set=u1&rule=1-1,1-2,1-3"},
+  {"text": "Що спочатку, що потім: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-5"}
  ],
  "film": {"unit": 1, "n": 1}},
 {"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель"], "title": "Unit 2: слова", "words": "chores,freetime,home",
  "grammar": [
-  {"text": "Правило «Як часто?»", "href": "unit.html?u=2#rule-1"},
-  {"text": "Вправи: як часто", "href": "games.html?mode=gram&set=u2&rule=2-1"}
+  {"text": "Як часто: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-1"}
  ],
  "tasks": [
   {"text": "Гра зі школи на Wordwall", "href": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2"},
@@ -684,8 +680,7 @@ window.SITE_DATA = {
  "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець"], "title": "Як часто", "words": "often",
  "grammar": [
-  {"text": "Правило How often…?", "href": "unit.html?u=2#rule-2"},
-  {"text": "Вправи: How often…?", "href": "games.html?mode=gram&set=u2&rule=2-2"},
+  {"text": "How often…? Правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-2"},
   {"text": "Гра «Склади речення», Unit 2", "href": "games.html?mode=sent&set=u2"}
  ],
  "tasks": [
@@ -713,9 +708,7 @@ window.SITE_DATA = {
  ]},
 {"date": "2027-01-02", "sticker": ["🦊", "a fast fox", "швидка лисиця"], "title": "Unit 3: місто", "words": "places,people",
  "grammar": [
-  {"text": "Правило «Де це?»", "href": "unit.html?u=3#rule-4"},
-  {"text": "Правила в місті", "href": "unit.html?u=3#rule-5"},
-  {"text": "Вправи до цих двох правил", "href": "games.html?mode=gram&set=u3&rule=3-4,3-5"}
+  {"text": "Де це? Як поводитися в місті? Правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-4,3-5"}
  ],
  "tasks": [
   {"text": "Діалог «Як пройти?» в ролях", "href": "unit.html?u=3#dialogue"}
@@ -723,16 +716,13 @@ window.SITE_DATA = {
  "film": {"unit": 3, "n": 1}},
 {"date": "2027-01-03", "sticker": ["🐭", "a quiet mouse", "тиха мишка"], "title": "Was, were", "words": "places,people",
  "grammar": [
-  {"text": "Урок Unit 3: перші два правила", "href": "unit.html?u=3#rules"},
-  {"text": "Вправи: was, were", "href": "games.html?mode=gram&set=u3&rule=3-1,3-2"},
-  {"text": "Урок Unit 3: правила про did і -ed", "href": "unit.html?u=3#rule-6"},
-  {"text": "Вправи: did і -ed", "href": "games.html?mode=gram&set=u3&rule=3-6,3-7"}
+  {"text": "Was, were: правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-1,3-2"},
+  {"text": "Did і -ed: правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-6,3-7"}
  ],
  "film": {"unit": 3, "n": 2}},
 {"date": "2027-01-04", "sticker": ["🐦", "a little bird", "маленька пташка"], "title": "Де ти був?", "words": "family,weather",
  "grammar": [
-  {"text": "Правило Where, Who, When, What", "href": "unit.html?u=3#rule-3"},
-  {"text": "Вправи: слова-питання", "href": "games.html?mode=gram&set=u3&rule=3-3"}
+  {"text": "Where, Who, When, What: правило і вправи", "href": "games.html?mode=gram&set=u3&rule=3-3"}
  ],
  "tasks": [
   {"text": "Історія Where is my hat? і питання до неї", "href": "games.html?mode=read&set=u3"},
@@ -741,14 +731,12 @@ window.SITE_DATA = {
  "film": {"unit": 3, "n": 3}},
 {"date": "2027-01-05", "sticker": ["🦎", "a tiny lizard", "крихітна ящірка"], "title": "Unit 4: їжа", "words": "food,dishes,safari",
  "grammar": [
-  {"text": "Правило «Чашка, тарілка, пляшка»", "href": "unit.html?u=4#rule-4"},
-  {"text": "Вправи: чашка, тарілка, пляшка", "href": "games.html?mode=gram&set=u4&rule=4-4"}
+  {"text": "Чашка, тарілка, пляшка: правило і вправи", "href": "games.html?mode=gram&set=u4&rule=4-4"}
  ],
  "film": {"unit": 4, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2027-01-06", "sticker": ["🐻", "a hungry bear", "голодний ведмідь"], "title": "Some, any", "words": "food,dishes,safari",
  "grammar": [
-  {"text": "Урок Unit 4: перші два правила", "href": "unit.html?u=4#rules"},
-  {"text": "Вправи до цих двох правил", "href": "games.html?mode=gram&set=u4&rule=4-1,4-2"}
+  {"text": "Рахуємо чи ні, some і any: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-1,4-2"}
  ],
  "tasks": [
   {"text": "Зазирнути в холодильник: There is some…", "href": "unit.html?u=4#about"}
@@ -756,9 +744,7 @@ window.SITE_DATA = {
  "film": {"unit": 4, "n": 1}},
 {"date": "2027-01-07", "sticker": ["🐆", "a fast leopard", "швидкий леопард"], "title": "Much, many", "words": "food,dishes,safari",
  "grammar": [
-  {"text": "Правило «Much чи many?»", "href": "unit.html?u=4#rule-3"},
-  {"text": "Правило «Запрошуємо разом»", "href": "unit.html?u=4#rule-5"},
-  {"text": "Вправи до цих двох правил", "href": "games.html?mode=gram&set=u4&rule=4-3,4-5"}
+  {"text": "Much чи many, let’s: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-3,4-5"}
  ],
  "tasks": [
   {"text": "Діалог «Готуємо салат» в ролях", "href": "unit.html?u=4#dialogue"},

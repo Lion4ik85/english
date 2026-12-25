@@ -23,6 +23,7 @@ App.page((data, main) => {
   select.innerHTML = sets.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('');
 
   let only = null; // вправи до окремих правил: games.html?mode=gram&set=u1&rule=1-1,1-2
+  let straight = App.param('start') === '1'; // з уроку: правило щойно прочитали, тому одразу до завдань
   let duel = null, played = []; // виклик друга з посилання; слова цієї гри, щоб кинути виклик
   let timer = 0; // відлік «Швидкої хвилинки»
   let mode = 'cards', q = [], n = 0, ok = 0, total = 0, wrong = [];
@@ -210,13 +211,13 @@ App.page((data, main) => {
   const ruleText = r => `<p>${mixed(r.text)}</p>${r.hint ? `<p class="hint">${mixed(r.hint)}</p>` : ''}${r.examples.map(e => App.line(...e)).join('')}${App.ruleMaps(data, r)}`;
   function showRules() {
     const own = units().flatMap(u => lesson(u).rules.map((r, i) => `${u}-${i + 1}`));
-    const ids = unique([...own, ...q.map(g => g.rule)]).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-    const several = unique(ids.map(id => id.split('-')[0])).length > 1, open = units().length === 1;
+    const ids = only || unique([...own, ...q.map(g => g.rule)]).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const several = unique(ids.map(id => id.split('-')[0])).length > 1, open = !!only || units().length === 1;
     const go = '<div class="row"><button type="button" class="go" data-go>До завдань</button></div>';
-    S.innerHTML = `<div>${open ? 'Пригадай правила' : 'Натисни на правило, щоб пригадати його'}, а потім виконай завдання</div>${go}
+    S.innerHTML = `<div>${ids.length === 1 ? 'Прочитай правило' : open ? 'Пригадай правила' : 'Натисни на правило, щоб пригадати його'}, а потім виконай завдання</div>${go}
       <div class="story rules">${ids.map(id => `<details${open ? ' open' : ''}><summary>${several ? `Unit ${id.split('-')[0]}. ` : ''}${esc(ruleOf(id).title)}</summary>${ruleText(ruleOf(id))}</details>`).join('')}</div>${go}`;
     S.querySelectorAll('[data-go]').forEach(b => {
-      b.onclick = () => { App.stop(); gram(); S.focus({ preventScroll: true }); S.scrollIntoView(); };
+      b.onclick = () => { App.stop(); straight = true; gram(); S.focus({ preventScroll: true }); S.scrollIntoView(); };
     });
   }
   function gram() {
@@ -471,7 +472,7 @@ App.page((data, main) => {
   }
 
   // Без прототипу: адреса на зразок ?mode=constructor не має сприйматися як гра
-  const GAMES = { __proto__: null, cards, quiz, pairs, build, gram: () => only ? gram() : showRules(), sent, read, test, fast, results };
+  const GAMES = { __proto__: null, cards, quiz, pairs, build, gram: () => only && straight ? gram() : showRules(), sent, read, test, fast, results };
 
   $('tabs').onclick = e => { const m = e.target.dataset.m; if (m) { mode = m; only = duel = null; start(true); } };
   select.onchange = () => { only = duel = null; if (mode === 'results') mode = 'cards'; start(false); };
