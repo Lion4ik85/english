@@ -32,6 +32,14 @@ App.page((data, main) => {
   // Картинка озвучує слово. quiet – мовчить до відповіді, щоб не підказувати
   const pic = (w, quiet) => w[3] ? `<button type="button" class="pic" ${quiet ? 'disabled' : `data-s="${esc(w[0])}"`} aria-label="Послухати слово">${App.icon(w[3])}</button>` : '';
   const ipa = w => `<button type="button" class="ipa ipa-say" data-s="${esc(w[0])}" aria-label="Послухати слово ${esc(w[0])}">/${esc(w[1])}/</button>`;
+  // Слово звучить, щойно з’явилося. Браузер мовчить до першого натискання на сторінці,
+  // тому після переходу за посиланням перше слово прозвучить від першого дотику.
+  const announce = w => {
+    const active = navigator.userActivation;
+    if (!active || active.hasBeenActive) { say(w[0]); return; }
+    const shown = S.firstElementChild;
+    document.addEventListener('click', e => { if (shown.isConnected && !e.target.closest('[data-s]')) say(w[0]); }, { once: true });
+  };
   const sayBig = en => `<button type="button" class="big say" lang="en" data-s="${esc(en)}">${esc(en)}</button>`;
   const step = () => `<div class="step">${n + 1} з ${total}</div>`;
   const unique = a => [...new Set(a)];
@@ -77,6 +85,7 @@ App.page((data, main) => {
     const w = q[0];
     S.innerHTML = `<div class="step">Залишилось: ${q.length}</div>${pic(w)}<div class="big" lang="en">${esc(w[0])}</div><div>${ipa(w)}</div>
       <div class="row"><button type="button" data-s="${esc(w[0])}">Послухати</button><button type="button" class="go" id="show">Показати переклад</button></div>`;
+    announce(w);
     $('show').onclick = () => {
       $('show').parentNode.outerHTML = `<div class="big">${esc(w[2])}</div><div class="row"><button type="button" data-s="${esc(w[0])}">Послухати</button><button type="button" id="no">Ще повторю</button><button type="button" class="go" id="yes">Знаю</button></div>`;
       const move = known => {
@@ -115,6 +124,7 @@ App.page((data, main) => {
       yes => {
         const p = S.querySelector('.pic');
         if (p) { p.disabled = false; p.dataset.s = w[0]; }
+        say(w[0]);
         mark('w', w[0], yes, 'quiz'); if (!yes) wrong.push({ w }); });
   }
   function askGrammar(g, game) {
