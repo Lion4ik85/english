@@ -5,7 +5,7 @@
   {"text": "Вправи: Good at", "href": "games.html?mode=gram&set=u1&rule=1-4"}
  ],
  "tasks": [
-  {"text": "Історія Robo at school: слухати й читати вголос", "href": "unit.html?u=1#story"}
+  {"text": "Історія Robo at school і питання до неї", "href": "games.html?mode=read&set=u1"}
  ],
  "film": {"unit": 1, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2026-12-27", "sticker": ["🦉", "a clever owl", "розумна сова"], "title": "Зараз чи завжди", "words": "order",
@@ -23,7 +23,7 @@
  ],
  "tasks": [
   {"text": "Гра зі школи на Wordwall", "href": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2"},
-  {"text": "Історія Pixel never helps і питання до неї", "href": "unit.html?u=2#story"}
+  {"text": "Історія Pixel never helps і питання до неї", "href": "games.html?mode=read&set=u2"}
  ],
  "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець"], "title": "Як часто", "words": "often",
@@ -79,7 +79,7 @@
   {"text": "Вправи: слова-питання", "href": "games.html?mode=gram&set=u3&rule=3-3"}
  ],
  "tasks": [
-  {"text": "Історія Where is my hat? і питання до неї", "href": "unit.html?u=3#story"},
+  {"text": "Історія Where is my hat? і питання до неї", "href": "games.html?mode=read&set=u3"},
   {"text": "«Скажи про себе»: де я був учора", "href": "unit.html?u=3#about"}
  ],
  "film": {"unit": 3, "n": 3}},
@@ -106,7 +106,7 @@
  ],
  "tasks": [
   {"text": "Діалог «Готуємо салат» в ролях", "href": "unit.html?u=4#dialogue"},
-  {"text": "Історія Who is eating? і питання до неї", "href": "unit.html?u=4#story"}
+  {"text": "Історія Who is eating? і питання до неї", "href": "games.html?mode=read&set=u4"}
  ],
  "film": {"unit": 4, "n": 2}},
 {"date": "2027-01-08", "sticker": ["🐉", "a golden dragon", "золотий дракон"], "title": "Підсумок", "words": "all",
