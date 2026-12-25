@@ -65,13 +65,13 @@ App.page((data, main) => {
     return `<div class="duel"><p><b>${title}</b></p><p>Ти: <b>${mine}</b> Друг: <b>${vs}</b></p>${mine < vs ? '<p>Спробуй ще раз.</p>' : ''}</div>`;
   }
   function invite() {
-    S.innerHTML = `<div class="big">Тобі виклик!</div><p>Гра «${App.MODES.find(m => m[0] === mode)[1]}». Результат друга: <b>${duel.vs} з ${total}</b>. Слова в тебе будуть ті самі.</p>
+    S.innerHTML = `<div class="big">Тобі виклик!</div><p>Гра «${App.MODES.find(m => m[0] === mode)[1]}». Результат друга: <b>${mode === 'fast' ? `${wordsText(duel.vs)} за хвилину` : `${duel.vs} з ${total}`}</b>. Слова в тебе будуть ті самі.</p>
       <div class="row"><button type="button" class="go" id="accept">Прийняти виклик</button></div>`;
     $('accept').onclick = () => { duel.on = true; GAMES[mode](); S.focus({ preventScroll: true }); S.scrollIntoView(); };
   }
   function end(message, result, extra = '') {
     const dare = result && result.ok && App.canDuel(mode);
-    if (duel && result) extra = versus(result); // набір слів чужий, тому зірок за виклик немає
+    if (duel && result) extra = versus(result) + extra; // набір слів чужий, тому зірок за виклик немає
     else if (result && result.total) extra = reward(result);
     const list = review(unique(wrong.filter(x => x.w).map(x => x.w)), unique(wrong.filter(x => x.rule).map(x => x.rule)));
     S.innerHTML = `<div class="big">${message}</div>${extra}${list ? `<div class="review"><p>Варто повторити:</p>${list}</div>` : ''}${App.WORD_MODES.includes(mode) && !duel ? App.learned(data, select.value, 'Слова') : ''}<div class="row"><button type="button" class="go" id="again">Ще раз</button>${dare ? `<button type="button" id="dare">${duel ? 'Відповісти викликом' : 'Кинути виклик другові'}</button>` : ''}</div>`;
@@ -392,7 +392,8 @@ App.page((data, main) => {
   // Беремо лише слова з позначкою «Знаю» в картках. Помилка на швидкість не скидає вивчене слово.
   const FAST_MIN = 8, wordsText = k => `${k} ${App.plural(k, 'слово', 'слова', 'слів')}`;
   function fast() {
-    const met = w => App.hasSkill(w[0], 'cards'), best = store.get('en-fast', 0);
+    if (duel) return ready(duel.words, duel.words); // слова з виклику, навіть якщо їх ще не було в картках
+    const met = w => App.hasSkill(w[0], 'cards');
     // Вибрана тема й усі теми перед нею
     const current = pool(), lastTopic = data.words.reduce((k, t, i) => t.words.some(w => current.includes(w)) ? i : k, 0);
     let words = data.words.slice(0, lastTopic + 1).flatMap(t => t.words).filter(met);
@@ -402,7 +403,11 @@ App.page((data, main) => {
       $('tocards').onclick = () => { mode = 'cards'; start(true); };
       return;
     }
-    S.innerHTML = `<div class="big">Швидка хвилинка</div><p>Скільки слів вгадаєш за 60 секунд? У грі знайомі слова цієї теми й попередніх.</p>
+    ready(words, current);
+  }
+  function ready(words, current) {
+    const best = store.get('en-fast', 0);
+    S.innerHTML = `<div class="big">Швидка хвилинка</div><p>Скільки слів вгадаєш за 60 секунд? ${duel ? `Результат друга: ${wordsText(duel.vs)}.` : 'У грі знайомі слова цієї теми й попередніх.'}</p>
       <p>${best ? `Твій рекорд: <b>${wordsText(best)}</b>` : 'Рекорду ще немає. Постав перший!'}</p>
       <div class="row"><button type="button" class="go" id="run">Почати</button></div>`;
     $('run').onclick = () => { race(words, current, best); S.focus({ preventScroll: true }); S.scrollIntoView(); };
@@ -410,6 +415,7 @@ App.page((data, main) => {
   function race(words, current, best) {
     const LONG = 60000, until = Date.now() + LONG;
     let deck = [], hits = 0;
+    played = words;
     S.innerHTML = '<div class="clock"><b id="sec">60</b><span class="bar" aria-hidden="true"><i id="left" style="width:100%"></i></span><span>Вгадано: <b id="hits">0</b></span></div><div id="race"></div>';
     const box = $('race'), over = () => !box.isConnected || Date.now() >= until;
     const next = () => {
@@ -440,7 +446,7 @@ App.page((data, main) => {
       if (left) return;
       clearInterval(timer);
       if (hits > best) store.set('en-fast', hits);
-      end(`${wordsText(hits)} за хвилину!`, null, `<p>${hits > best ? `<b>Новий рекорд!</b>${best ? ` Було ${best}, стало ${hits}.` : ''}` : hits && hits === best ? 'Рекорд повторено!' : best ? `Твій рекорд: ${wordsText(best)}.` : 'Спробуй ще раз.'}</p>`);
+      end(`${wordsText(hits)} за хвилину!`, { ok: hits, total: 0 }, `<p>${hits > best ? `<b>Новий рекорд!</b>${best ? ` Було ${best}, стало ${hits}.` : ''}` : hits && hits === best ? 'Рекорд повторено!' : best ? `Твій рекорд: ${wordsText(best)}.` : 'Спробуй ще раз.'}</p>`);
     }, 200);
   }
 

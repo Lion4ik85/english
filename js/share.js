@@ -7,20 +7,31 @@
   const SITE = 'https://lion4ik85.github.io/english/';
   const base = () => location.protocol === 'https:' ? new URL('.', location.href).href : SITE;
 
-  // ---- Виклик: mode – гра, set – набір, vs – скільки вгадав друг, w – номери слів у data/words.json
-  const DUEL_MAX = { quiz: 10, build: 10, pairs: 6 };
+  // ---- Виклик: mode – гра, set – набір, vs – скільки вгадав друг, w – номери слів у data/words.json.
+  // У «Швидкій хвилинці» слів багато, тому замість w – b: слово номер i є в наборі, якщо біт i дорівнює 1 (шістнадцятковий запис).
+  const DUEL_MAX = { quiz: 10, build: 10, pairs: 6, fast: Infinity };
   App.canDuel = mode => mode in DUEL_MAX;
-  App.duelQuery = (all, d) => `mode=${d.mode}&set=${d.set}&vs=${d.vs}&w=${d.words.map(w => all.indexOf(w).toString(36)).join('.')}`;
+  const toBits = ids => {
+    const hex = [];
+    ids.forEach(i => { hex[i >> 2] = (hex[i >> 2] || 0) | 1 << (i & 3); });
+    return Array.from(hex, x => (x || 0).toString(16)).join('');
+  };
+  const fromBits = text => /^[0-9a-f]{1,250}$/.test(text) ? [...text].flatMap((c, k) => [0, 1, 2, 3].filter(b => parseInt(c, 16) >> b & 1).map(b => k * 4 + b)) : [];
+  App.duelQuery = (all, d) => {
+    const ids = d.words.map(w => all.indexOf(w));
+    return `mode=${d.mode}&set=${d.set}&vs=${d.vs}&${d.mode === 'fast' ? 'b=' + toBits(ids) : 'w=' + ids.map(i => i.toString(36)).join('.')}`;
+  };
   App.readDuel = all => {
-    const mode = App.param('mode'), vs = Number(App.param('vs')), ids = (App.param('w') || '').split('.').map(x => /^[0-9a-z]{1,3}$/.test(x) ? parseInt(x, 36) : -1);
+    const mode = App.param('mode'), vs = Number(App.param('vs')), fast = mode === 'fast';
+    const ids = fast ? fromBits(App.param('b') || '') : (App.param('w') || '').split('.').map(x => /^[0-9a-z]{1,3}$/.test(x) ? parseInt(x, 36) : -1);
     const words = ids.map(i => all[i]);
-    const fine = App.canDuel(mode) && App.param('vs') !== null && Number.isInteger(vs) && vs >= 0 && vs <= words.length
-      && words.length > 1 && words.length <= DUEL_MAX[mode] && words.every(Boolean) && new Set(ids).size === ids.length;
+    const fine = App.canDuel(mode) && App.param('vs') !== null && Number.isInteger(vs) && vs >= 0 && vs <= (fast ? 200 : words.length)
+      && words.length >= (fast ? 8 : 2) && words.length <= DUEL_MAX[mode] && words.every(Boolean) && new Set(ids).size === ids.length;
     return fine ? { mode, vs, words } : null;
   };
   App.sendDuel = async (all, d) => {
     const name = App.MODES.find(m => m[0] === d.mode)[1], url = `${base()}games.html?${App.duelQuery(all, d)}`;
-    const text = `Виклик! Мій результат у грі «${name}»: ${d.vs} з ${d.words.length}. А скільки вийде в тебе?`;
+    const text = `Виклик! Мій результат у грі «${name}»: ${d.mode === 'fast' ? `${d.vs} ${App.plural(d.vs, 'слово', 'слова', 'слів')} за хвилину` : `${d.vs} з ${d.words.length}`}. А скільки вийде в тебе?`;
     if (navigator.share) {
       try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
