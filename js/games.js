@@ -64,6 +64,7 @@ App.page((data, main) => {
     $('again').onclick = () => start(true);
     S.focus({ preventScroll: true });
     S.scrollIntoView();
+    App.celebrate(data);
   }
   const score = () => end(`${ok} з ${total}. ${ok === total ? 'Чудово!' : ok >= total * 0.7 ? 'Добре! Спробуй ще раз на максимум.' : mode === 'gram' || mode === 'sent' ? 'Повтори правило й спробуй ще.' : 'Повтори картки й спробуй ще.'}`, { ok, total });
 

@@ -214,13 +214,12 @@
   App.stars = b => !b ? 0 : b.ok >= b.total ? 3 : b.ok >= b.total * 0.7 ? 2 : 1;
   App.allStars = () => Object.values(App.best()).reduce((sum, b) => sum + App.stars(b), 0);
   App.starRow = n => `<span class="stars" role="img" aria-label="Зірок: ${n} з 3">${[1, 2, 3].map(i => `<i${i <= n ? ' class="on"' : ''}>★</i>`).join('')}</span>`;
-  // Зірки біля посилання на гру; для інших посилань – порожньо
-  App.linkStars = href => {
+  // Ключ вправи в en-best за її адресою; для інших посилань – порожньо
+  App.gameKey = href => {
     const p = new URLSearchParams(/^games\.html\?/.test(href) ? href.split('?')[1] : ''), mode = p.get('mode');
-    return !mode || mode === 'results' || mode === 'fast' ? '' : App.starRow(App.stars(App.best()[`${mode}:${p.get('rule') || p.get('set')}`]));
+    return !mode || mode === 'results' || mode === 'fast' ? '' : `${mode}:${p.get('rule') || p.get('set')}`;
   };
-  // Наліпка дня: [картинка, англійською, українською]. Відкривається, коли день виконано
-  App.sticker = (day, open) => `<span class="sticker${open ? '' : ' shut'}" aria-hidden="true">${App.icon(day.sticker[0])}</span>`;
+  App.linkStars = href => { const key = App.gameKey(href); return key && App.starRow(App.stars(App.best()[key])); };
 
   // Слово вивчене, коли кожну з цих вправ зроблено з ним без помилки. en-skill: { слово: { cards: true, … } }
   App.WORD_MODES = ['cards', 'quiz', 'pairs', 'build'];
@@ -313,6 +312,7 @@
     window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
     const main = document.getElementById('main');
     (location.protocol === 'file:' ? fromBundle() : fromJson().catch(fromBundle)).then(data => {
+      App.data = data;
       render(data, main);
       header(data);
       const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));

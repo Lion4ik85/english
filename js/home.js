@@ -28,20 +28,25 @@ App.page((data, main) => {
       <button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button>`;
   }
 
-  // Наліпка за виконаний день: щойно відкрита або та, що належить дню на екрані
-  let fresh = null;
+  // Наліпка дня на екрані: відкрита або силует і список того, що лишилося
   function prize() {
-    const { day } = pick(), d = fresh || (day && App.days()[day.date] ? day : null);
-    if (!d) return '';
-    return `<div class="prize${fresh ? ' new' : ''}">${App.sticker(d, true)}<div><b>${fresh ? 'Нова наліпка!' : 'Твоя наліпка за цей день'}</b>${App.line(d.sticker[1], d.sticker[2])}</div></div>`;
+    const { day } = pick();
+    if (!day) return '';
+    if (App.hasSticker(data, day)) return `<div class="prize">${App.stickerButton(day)}<div><b>Твоя наліпка! Натисни на неї.</b>${App.line(day.sticker[1], day.sticker[2])}</div></div>`;
+    const needs = App.dayNeeds(data, day), left = needs.filter(n => !n.ok);
+    const text = needs.length
+      ? `<b>Наліпка за всі вправи без помилок</b><p>Готово ${needs.length - left.length} з ${needs.length}. Лишилося:</p><ul>${left.map(n => `<li><a href="${esc(n.href)}">${esc(n.name)}</a></li>`).join('')}</ul>`
+      : '<b>Наліпка за відпочинок</b><p>Натисни «Заняття виконано».</p>';
+    return `<div class="prize">${App.stickerShut(day)}<div>${text}</div></div>`;
   }
   function album() {
-    const days = App.days(), n = plan.filter(d => days[d.date]).length;
+    const n = plan.filter(d => App.hasSticker(data, d)).length;
     return `<h2>Колекція наліпок</h2>
-      <p>Виконай заняття, і наліпка відкриється. ${n === plan.length ? 'Усю колекцію зібрано!' : `Зібрано ${n} з ${plan.length}.`}</p>
-      <div class="album">${plan.map(d => days[d.date]
-    ? `<button type="button" data-s="${esc(d.sticker[1])}">${App.sticker(d, true)}<span lang="en">${esc(d.sticker[1])}</span></button>`
-    : `<a href="plan.html#day-${d.date}" aria-label="Наліпка за ${App.shortDate(d.date)}, ще закрита">${App.sticker(d, false)}<span>${App.shortDate(d.date)}</span></a>`).join('')}</div>`;
+      <p>Зроби всі вправи дня без помилок, і наліпка відкриється. Помилився – спробуй ще раз. ${n === plan.length ? 'Усю колекцію зібрано!' : `Зібрано ${n} з ${plan.length}.`}</p>
+      ${n ? '<p><b>Натисни на наліпку, і вона оживе.</b></p>' : ''}
+      <div class="album">${plan.map(d => App.hasSticker(data, d)
+    ? App.stickerButton(d, `<span lang="en">${esc(d.sticker[1])}</span>`)
+    : `<a href="plan.html#day-${d.date}" aria-label="Наліпка за ${App.shortDate(d.date)}, ще закрита">${App.stickerShut(d)}<span>${App.shortDate(d.date)}</span></a>`).join('')}</div>`;
   }
 
   function progress() {
@@ -74,17 +79,18 @@ App.page((data, main) => {
     document.getElementById('album').innerHTML = album();
     document.getElementById('progress').innerHTML = progress();
   };
+  const fresh = App.earnStickers(data);
   draw();
+  if (fresh.length) App.showSticker(fresh[0], true);
   document.getElementById('hero').addEventListener('click', e => {
     const b = e.target.closest('#done');
     if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true';
-    App.setDay(b.dataset.date, on);
-    fresh = on ? plan.find(d => d.date === b.dataset.date) : null;
+    const day = plan.find(d => d.date === b.dataset.date), had = App.hasSticker(data, day);
+    App.setDay(day.date, on);
     draw();
-    if (fresh) App.say(fresh.sticker[1]);
     const again = document.getElementById('done');
     if (again) again.focus();
-    if (fresh) document.getElementById('prize').scrollIntoView({ block: 'center' });
+    if (!had && App.hasSticker(data, day)) App.showSticker(day, true); // день без вправ на перевірку
   });
 });
