@@ -88,7 +88,7 @@ App.page((data, main) => {
   const grammarTasks = count => {
     const ids = shuffle(only || allRules.filter(id => units().includes(+id.split('-')[0])));
     const each = Math.min(8, Math.ceil(count / ids.length));
-    const lists = ids.map(id => App.makeTasks(data, id, each)), mixed = [];
+    const lists = ids.map(id => App.makeTasks(data, id, each, undefined, Math.max(...units()))), mixed = [];
     for (let i = 0; i < each; i++) lists.forEach(l => { if (l[i]) mixed.push(l[i]); });
     const list = shuffle(mixed.slice(0, count));
     // Питання про слово-підказку – у половині завдань, де така підказка є
@@ -200,7 +200,7 @@ App.page((data, main) => {
         } else {
           mark('g', g.rule, false);
           wrong.push({ rule: g.rule });
-          if (mode === 'gram' && (g.extra || 0) < 2) q.splice(n + 1, 0, { ...App.makeTasks(data, g.rule, 1, g.kind)[0], extra: (g.extra || 0) + 1 });
+          if (mode === 'gram' && (g.extra || 0) < 2) q.splice(n + 1, 0, { ...App.makeTasks(data, g.rule, 1, g.kind, Math.max(...units()))[0], extra: (g.extra || 0) + 1 });
         }
       }, mode === 'gram' && g.clue);
   }
@@ -393,26 +393,31 @@ App.page((data, main) => {
   const FAST_MIN = 8, wordsText = k => `${k} ${App.plural(k, 'слово', 'слова', 'слів')}`;
   function fast() {
     const met = w => App.hasSkill(w[0], 'cards'), best = store.get('en-fast', 0);
-    let words = pool().filter(met);
+    // Вибрана тема й усі теми перед нею
+    const current = pool(), lastTopic = data.words.reduce((k, t, i) => t.words.some(w => current.includes(w)) ? i : k, 0);
+    let words = data.words.slice(0, lastTopic + 1).flatMap(t => t.words).filter(met);
     if (words.length < FAST_MIN) words = allWords.filter(met);
     if (words.length < FAST_MIN) {
       S.innerHTML = `<div class="big">Швидка хвилинка</div><p>Гра відкриється, коли в «Картках» буде ${FAST_MIN} слів із позначкою «Знаю». Зараз їх ${words.length}.</p><div class="row"><button type="button" class="go" id="tocards">До карток</button></div>`;
       $('tocards').onclick = () => { mode = 'cards'; start(true); };
       return;
     }
-    S.innerHTML = `<div class="big">Швидка хвилинка</div><p>Скільки слів вгадаєш за 60 секунд? У грі лише знайомі слова.</p>
+    S.innerHTML = `<div class="big">Швидка хвилинка</div><p>Скільки слів вгадаєш за 60 секунд? У грі знайомі слова цієї теми й попередніх.</p>
       <p>${best ? `Твій рекорд: <b>${wordsText(best)}</b>` : 'Рекорду ще немає. Постав перший!'}</p>
       <div class="row"><button type="button" class="go" id="run">Почати</button></div>`;
-    $('run').onclick = () => { race(words, best); S.focus({ preventScroll: true }); S.scrollIntoView(); };
+    $('run').onclick = () => { race(words, current, best); S.focus({ preventScroll: true }); S.scrollIntoView(); };
   }
-  function race(words, best) {
+  function race(words, current, best) {
     const LONG = 60000, until = Date.now() + LONG;
     let deck = [], hits = 0;
     S.innerHTML = '<div class="clock"><b id="sec">60</b><span class="bar" aria-hidden="true"><i id="left" style="width:100%"></i></span><span>Вгадано: <b id="hits">0</b></span></div><div id="race"></div>';
     const box = $('race'), over = () => !box.isConnected || Date.now() >= until;
     const next = () => {
       if (over()) return;
-      if (!deck.length) deck = shuffle(words);
+      if (!deck.length) { // слова вибраної теми чергуються з попередніми, тому не губляться серед них
+        const now = shuffle(words.filter(w => current.includes(w))), before = shuffle(words.filter(w => !current.includes(w)));
+        while (now.length || before.length) deck.unshift(...[now.pop(), before.pop()].filter(Boolean));
+      }
       const w = deck.pop(), others = shuffle(words.filter(x => x[0] !== w[0] && x[2] !== w[2])).slice(0, 3);
       box.innerHTML = `${pic(w, true)}<div class="big">${esc(w[2])}</div><div class="opts">${shuffle([w, ...others]).map(x => `<button type="button" lang="en">${esc(x[0])}</button>`).join('')}</div>`;
       const buttons = [...box.querySelectorAll('.opts button')];

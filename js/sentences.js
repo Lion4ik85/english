@@ -1,5 +1,6 @@
 /* Нові речення для граматики. Кожне правило має кілька видів завдань; речення щоразу складається з випадкових частин.
    Завдання: { rule, kind, question, options: [правильна, …], why, clue?: { ask, words } }.
+   Слова позначено юнітом: у реченні є лише слова поточного юніта (частіше) та попередніх. 0 – прості слова, відомі раніше.
    Для правила, якого тут немає, беруться готові завдання з data/grammar.json. */
 (function () {
   'use strict';
@@ -8,16 +9,27 @@
   const two = a => shuffle(a).slice(0, 2), some = (a, n) => shuffle(a).slice(0, n);
   const cap = s => s[0].toUpperCase() + s.slice(1);
 
+  // ---- Слова з юнітами. U – поточний юніт; near бере його слова частіше, решту – з попередніх
+  let U = 1;
+  const nearBy = (list, unit) => {
+    const known = list.filter(x => unit(x) <= U), own = known.filter(x => unit(x) === U);
+    return pick(own.length && Math.random() < 0.6 ? own : known);
+  };
+  const near = list => nearBy(list, x => x[1])[0];
+  const nearTwo = list => { const a = near(list); return shuffle([a, pick(list.filter(x => x[1] <= U && x[0] !== a))[0]]); };
+
   // ---- Люди
-  const person = (t, pr) => ({ t, pr, three: pr === 'he' || pr === 'she', one: pr === 'he' || pr === 'she' || pr === 'I' });
-  const ONE = [['Tom', 'he'], ['Leo', 'he'], ['Ben', 'he'], ['Max', 'he'], ['Dad', 'he'], ['My brother', 'he'], ['My uncle', 'he'], ['He', 'he'],
-    ['Anna', 'she'], ['Mia', 'she'], ['Zoe', 'she'], ['Eva', 'she'], ['Mum', 'she'], ['My sister', 'she'], ['My aunt', 'she'], ['She', 'she']].map(p => person(...p));
-  const MANY = [['We', 'we'], ['They', 'they'], ['My parents', 'they'], ['My cousins', 'they'], ['The children', 'they'], ['Tom and Anna', 'they'], ['Leo and Mia', 'they'], ['Ben and Zoe', 'they']].map(p => person(...p));
-  const ME = person('I', 'I'), YOU = person('You', 'you');
-  const anyone = () => pick([pick(ONE), pick(ONE), pick(MANY), pick(MANY), ME]);
-  const other = () => pick([pick(ONE), pick(MANY)]); // без I: для питань
-  const asked = () => pick([pick(ONE), pick(MANY), YOU]);
-  const low = p => /^(My|The|We|They|He|She|You)\b/.test(p.t) ? p.t[0].toLowerCase() + p.t.slice(1) : p.t;
+  const person = (t, pr, u = 0) => ({ t, pr, u, three: pr === 'he' || pr === 'she' || pr === 'it', one: pr !== 'you' && pr !== 'we' && pr !== 'they' });
+  const HE_SHE = [['Tom', 'he'], ['Leo', 'he'], ['Ben', 'he'], ['Max', 'he'], ['Dad', 'he'], ['My brother', 'he'], ['He', 'he'], ['My uncle', 'he', 3],
+    ['Anna', 'she'], ['Mia', 'she'], ['Zoe', 'she'], ['Eva', 'she'], ['Mum', 'she'], ['My sister', 'she'], ['She', 'she'], ['My aunt', 'she', 3]].map(p => person(...p));
+  const THEY = [['We', 'we'], ['They', 'they'], ['The children', 'they'], ['My friends', 'they'], ['Tom and Anna', 'they'], ['Leo and Mia', 'they'], ['Ben and Zoe', 'they'],
+    ['My parents', 'they', 3], ['My grandparents', 'they', 3], ['My cousins', 'they', 3]].map(p => person(...p));
+  const ME = person('I', 'I'), YOU = person('You', 'you'), IT = person('It', 'it');
+  const ones = () => nearBy(HE_SHE, p => p.u), many = () => nearBy(THEY, p => p.u);
+  const anyone = () => pick([ones(), ones(), many(), many(), ME]);
+  const other = () => pick([ones(), many()]); // без I: для питань
+  const asked = () => pick([ones(), many(), YOU]);
+  const low = p => /^(My|The|We|They|He|She|You|It)\b/.test(p.t) ? p.t[0].toLowerCase() + p.t.slice(1) : p.t;
   const Pr = p => cap(p.pr);
   const be = p => p.pr === 'I' ? 'am' : p.three ? 'is' : 'are', badBe = p => be(p) === 'is' ? 'are' : 'is';
   const was = p => p.one ? 'was' : 'were', badWas = p => p.one ? 'were' : 'was';
@@ -26,43 +38,48 @@
   const who = p => p.t.toLowerCase() === p.pr.toLowerCase() ? `Для ${p.pr}` : `${p.t} – це ${p.pr}, тому`;
   const subject = p => p.t.split(' ');
 
-  // ---- Дії: проста форма, -s, помилкове -s, -ing, -ed, помилкове -ed, із чим поєднується
+  // ---- Дії: проста форма, -s, помилкове -s, -ing, -ed, помилкове -ed, із чим поєднується: [слова, юніт]
   const verb = (b, s, badS, ing, ed, badEd, objects) => ({ b, s, badS, ing, ed, badEd, objects });
   const REGULAR = [
-    verb('play', 'plays', 'plaies', 'playing', 'played', 'plaied', ['chess', 'football', 'computer games', 'with the cat']),
-    verb('watch', 'watches', 'watchs', 'watching', 'watched', 'watchd', ['TV', 'a film', 'cartoons']),
-    verb('wash', 'washes', 'washs', 'washing', 'washed', 'washd', ['the car', 'the dog', 'the plates']),
-    verb('clean', 'cleans', 'cleanes', 'cleaning', 'cleaned', 'cleand', ['the kitchen', 'the room', 'the car']),
-    verb('study', 'studies', 'studys', 'studying', 'studied', 'studyed', ['English', 'maths', 'science']),
-    verb('tidy', 'tidies', 'tidys', 'tidying', 'tidied', 'tidyed', ['the room', 'the kitchen']),
-    verb('help', 'helps', 'helpes', 'helping', 'helped', 'helpd', ['a friend', 'the teacher']),
-    verb('cook', 'cooks', 'cookes', 'cooking', 'cooked', 'cookd', ['soup', 'pasta', 'mushrooms'])
+    verb('play', 'plays', 'plaies', 'playing', 'played', 'plaied', [['football', 0], ['with the cat', 0], ['music', 1], ['chess', 2], ['computer games', 2], ['at the swimming pool', 3], ['chess at the library', 3]]),
+    verb('study', 'studies', 'studys', 'studying', 'studied', 'studyed', [['English', 1], ['maths', 1], ['science', 1], ['art', 1], ['computer studies', 1], ['social studies', 1], ['at the library', 3]]),
+    verb('laugh', 'laughs', 'laughes', 'laughing', 'laughed', 'laughd', [['at school', 0], ['in the music room', 1], ['in the computer room', 1], ['at the cinema', 3], ['at the café', 3]]),
+    verb('watch', 'watches', 'watchs', 'watching', 'watched', 'watchd', [['TV', 0], ['a film', 2], ['a film at the cinema', 3]]),
+    verb('wash', 'washes', 'washs', 'washing', 'washed', 'washd', [['the car', 0], ['the dog', 0], ['up', 2], ['the plates', 4], ['the cups', 4]]),
+    verb('clean', 'cleans', 'cleanes', 'cleaning', 'cleaned', 'cleand', [['the room', 2], ['the computer room', 2], ['the music room', 2], ['the basement', 2], ['the lift', 2], ['the café', 3], ['the bus stop', 3], ['the tent', 4]]),
+    verb('tidy', 'tidies', 'tidys', 'tidying', 'tidied', 'tidyed', [['the room', 2], ['the music room', 2], ['up', 2], ['the top floor', 2], ['the library', 3], ['the tent', 4], ['the backpack', 4]]),
+    verb('dust', 'dusts', 'dustes', 'dusting', 'dusted', 'dustd', [['the top floor', 2], ['the music room', 2], ['the library', 3]]),
+    verb('help', 'helps', 'helpes', 'helping', 'helped', 'helpd', [['a friend', 0], ['the teacher', 0], ['at the supermarket', 3], ['at the hospital', 3]]),
+    verb('wait', 'waits', 'waites', 'waiting', 'waited', 'waitd', [['at the bus stop', 3], ['at the train station', 3], ['near the bank', 3], ['near the shopping centre', 3]]),
+    verb('cook', 'cooks', 'cookes', 'cooking', 'cooked', 'cookd', [['soup', 4], ['pasta', 4], ['mushrooms', 4], ['spinach', 4]])
   ];
   const OTHER = [
-    verb('read', 'reads', 'reades', 'reading', '', '', ['a comic', 'a book']),
-    verb('make', 'makes', 'makees', 'making', '', '', ['a salad', 'a pizza', 'sandwiches']),
-    verb('eat', 'eats', 'eates', 'eating', '', '', ['soup', 'cheese', 'pasta', 'biscuits']),
-    verb('sweep', 'sweeps', 'sweepes', 'sweeping', '', '', ['the floor'])
+    verb('do', 'does', 'dos', 'doing', '', '', [['homework', 1]]),
+    verb('read', 'reads', 'reades', 'reading', '', '', [['a book', 0], ['a comic', 2], ['at the library', 3]]),
+    verb('make', 'makes', 'makees', 'making', '', '', [['the bed', 2], ['toast', 2], ['a salad', 4], ['sandwiches', 4], ['tea', 4]]),
+    verb('eat', 'eats', 'eates', 'eating', '', '', [['cereal', 2], ['toast', 2], ['at the café', 3], ['soup', 4], ['cheese', 4], ['pasta', 4], ['biscuits', 4], ['olives', 4], ['tuna', 4]]),
+    verb('sweep', 'sweeps', 'sweepes', 'sweeping', '', '', [['the floor', 2], ['the basement', 2], ['the café', 3], ['the tent', 4]])
   ];
-  const GO = verb('go', 'goes', 'gos', 'going', '', '', ['to school', 'to the park', 'to the library', 'to the swimming pool']);
+  const GO = verb('go', 'goes', 'gos', 'going', '', '', [['to school', 0], ['to the park', 0], ['to the music room', 1], ['to the cinema', 3], ['to the library', 3], ['to the swimming pool', 3], ['to the shopping centre', 3], ['to the supermarket', 3]]);
   const VERBS = [...REGULAR, ...OTHER];
-  const action = (list = VERBS) => { const v = pick(list); return { ...v, o: pick(v.objects) }; };
+  const action = (list = VERBS) => nearBy(list.flatMap(v => v.objects.map(([o, u]) => ({ ...v, o, u }))), v => v.u);
   const now = (p, v) => p.three ? v.s : v.b, bad = (p, v) => p.three ? v.b : v.s; // правильна й неправильна проста форма
   const sForm = (p, v) => `${who(p)} ${p.three ? 'потрібна форма з -s' : 'дієслово без -s'}: ${now(p, v)}.`;
 
   const TIME = 'Яке слово підказало час?', WHY = 'Яке слово підказало?';
   const EVERY = ['every day', 'every evening', 'every week', 'on Mondays', 'on Fridays', 'on Saturdays'];
   const PAST = ['yesterday', 'last week', 'last Sunday', 'last Friday'];
-  const TOWN = ['bank', 'café', 'library', 'hospital', 'supermarket', 'cinema', 'train station', 'swimming pool', 'park', 'school'];
+  const TOWN = ['bank', 'café', 'library', 'hospital', 'supermarket', 'cinema', 'train station', 'bus stop', 'shopping centre', 'swimming pool', 'park', 'school'];
+  const BUILDINGS = TOWN.filter(x => !/pool|park|stop/.test(x));
   const task = (question, options, why, ask, words) => ({ question, options, why, clue: ask && { ask, words: words.flatMap(w => w.split(' ')) } });
 
   // ---- Їжа
-  const COUNT = [['olive', 'olives'], ['biscuit', 'biscuits'], ['pepper', 'peppers'], ['mushroom', 'mushrooms'], ['sandwich', 'sandwiches']];
-  const MASS = ['water', 'soup', 'tea', 'cheese', 'pasta', 'spinach', 'tuna', 'salad'];
+  const COUNT = [['olive', 'olives'], ['biscuit', 'biscuits'], ['pepper', 'peppers'], ['mushroom', 'mushrooms'], ['sandwich', 'sandwiches'], ['cup', 'cups'], ['plate', 'plates'], ['bottle', 'bottles'], ['torch', 'torches'], ['lizard', 'lizards']];
+  const MASS = ['soup', 'tea', 'cheese', 'pasta', 'spinach', 'tuna', 'salad', 'water', 'cereal', 'toast'];
   const NUMBERS = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
-  const HERE = ['on the table', 'in the kitchen', 'in the tent', 'at the café'];
-  const DISH = [['cup', 'tea', 'plate'], ['cup', 'water', 'plate'], ['cup', 'milk', 'plate'], ['bottle', 'water', 'plate'], ['bottle', 'juice', 'plate'], ['bottle', 'milk', 'plate'],
-    ['plate', 'pasta', 'bottle'], ['plate', 'salad', 'bottle'], ['plate', 'cheese', 'bottle'], ['plate', 'mushrooms', 'bottle']];
+  const HERE = ['on the table', 'in the tent', 'in the backpack', 'in the basement', 'at the café', 'at the supermarket'];
+  const DISH = [['cup', 'tea', 'plate'], ['cup', 'water', 'plate'], ['bottle', 'water', 'plate'], ['bottle', 'juice', 'plate'],
+    ...['pasta', 'salad', 'cheese', 'spinach', 'toast', 'mushrooms', 'olives', 'peppers', 'biscuits', 'sandwiches'].map(x => ['plate', x, 'bottle'])];
 
   // Пара майже однакових речень: друге бере людину й дію з першого, а час – інший
   let last = null;
@@ -85,12 +102,12 @@
       }
     ],
     // Як додати -s
-    '1-2': [['watch', 'wash', 'go'], ['study', 'tidy'], ['play', 'clean', 'help', 'cook', 'read', 'eat']].map((names, i) => () => {
-      const p = pick(ONE), v = action([...VERBS, GO].filter(x => names.includes(x.b)));
-      const how = [v.b === 'go' ? 'Після o додаємо -es' : 'Після sh та ch додаємо -es', 'Перед y стоїть приголосна, тому y змінюється на -ies', v.b === 'play' ? 'Перед y стоїть голосна, тому просто -s' : 'Тут додаємо просто -s'][i];
+    '1-2': [['watch', 'wash', 'go', 'do'], ['study', 'tidy'], ['play', 'clean', 'help', 'cook', 'read', 'eat', 'laugh', 'make', 'dust', 'sweep', 'wait']].map((names, i) => () => {
+      const p = ones(), v = action([...VERBS, GO].filter(x => names.includes(x.b)));
+      const how = [/o$/.test(v.b) ? 'Після o додаємо -es' : 'Після sh та ch додаємо -es', 'Перед y стоїть приголосна, тому y змінюється на -ies', v.b === 'play' ? 'Перед y стоїть голосна, тому просто -s' : 'Тут додаємо просто -s'][i];
       return task(`${p.t} ___ ${v.o} ${pick(EVERY)}.`, [v.s, v.b, v.badS], `${sForm(p, v)} ${how}.`, 'Яке слово підказало, що потрібна -s?', subject(p));
     }).concat(() => {
-      const p = pick(MANY), v = action([...VERBS, GO]);
+      const p = many(), v = action([...VERBS, GO]);
       return task(`${p.t} ___ ${v.o} ${pick(EVERY)}.`, [v.b, v.s, v.badS], sForm(p, v), 'Яке слово підказало, що -s не потрібна?', subject(p));
     }),
     // Запитання і «ні»
@@ -104,17 +121,17 @@
         return task(`${p.t} ___ ${v.b} ${v.o} ${pick(EVERY)}.`, [not(does(p)), not(badDoes(p)), not(be(p))], `${who(p)} кажемо ${not(does(p))}.`, 'Яке слово підказало: don’t чи doesn’t?', subject(p));
       },
       () => {
-        const p = pick(ONE), v = action();
+        const p = ones(), v = action();
         return task(`Does ${low(p)} ___ ${v.o} ${pick(EVERY)}?`, [v.b, v.s, v.ing], `Після does дієслово просте, без -s: ${v.b}.`, 'Після якого слова -s уже не потрібна?', ['Does']);
       },
       () => {
-        const p = pick(ONE), v = action();
+        const p = ones(), v = action();
         return task(`${p.t} doesn’t ___ ${v.o}.`, [v.b, v.s, v.ing], `Після doesn’t дієслово просте, без -s: ${v.b}.`, 'Після якого слова -s уже не потрібна?', ['doesn’t']);
       }
     ],
     // Good at
     '1-4': (() => {
-      const skill = () => pick(['maths', 'art', 'PE', 'music', 'English', 'science', 'chess', 'football', 'computer games']);
+      const skill = () => near([['maths', 1], ['art', 1], ['PE', 1], ['music', 1], ['English', 1], ['science', 1], ['computer studies', 1], ['social studies', 1], ['football', 0], ['chess', 2], ['computer games', 2]]);
       const form = 'Яке слово підказало: am, is чи are?';
       return [
         () => { const p = anyone(); return task(`${p.t} ___ good at ${skill()}.`, [be(p), badBe(p), does(p)], `${who(p)} кажемо ${be(p)}.`, form, subject(p)); },
@@ -125,18 +142,18 @@
     })(),
     // Що спочатку, що потім
     '1-5': (() => {
-      const lessons = ['maths', 'English', 'art', 'music', 'PE', 'science'], order = 'Яке слово показує порядок?';
-      const DO = ['wash my hands', 'tidy my room', 'read a comic', 'make my bed', 'play chess', 'do my homework', 'clean the kitchen', 'watch a film'];
+      const lessons = ['maths', 'English', 'art', 'music', 'PE', 'science', 'computer studies', 'social studies'], order = 'Яке слово показує порядок?';
+      const DO = [['do my homework', 1], ['study maths', 1], ['study English', 1], ['play music', 1], ['clean the computer room', 2], ['wash my hands', 0], ['play football', 0], ['read a book', 0], ['make my bed', 2], ['wash up', 2], ['read a comic', 2], ['play chess', 2], ['watch a film', 2], ['sweep the floor', 2], ['go to the library', 3], ['go to the bank', 3], ['make a salad', 4], ['wash the plates', 4]];
       return [
         () => {
-          const [a, b] = two(lessons), h = pick([8, 9, 10, 11]), before = Math.random() < 0.5, [x, y] = before ? [a, b] : [b, a];
+          const [a, b] = two([...lessons, 'break time']), h = pick([8, 9, 10, 11]), before = Math.random() < 0.5, [x, y] = before ? [a, b] : [b, a];
           return task(`${cap(a)} is at ${h}:00. ${cap(b)} is at ${h + 1}:00. ${cap(x)} is ___ ${y}.`, before ? ['before', 'after', 'then'] : ['after', 'before', 'then'],
             before ? `${h}:00 раніше, отже before – перед.` : `${h + 1}:00 пізніше, отже after – після.`);
         },
-        () => { const [a, b] = two(DO); return task(`First, I ${a}. ___ I ${b}.`, ['Then', 'Before', 'First'], 'Після first іде then – потім.', order, ['First']); },
+        () => { const [a, b] = nearTwo(DO); return task(`First, I ${a}. ___ I ${b}.`, ['Then', 'Before', 'First'], 'Після first іде then – потім.', order, ['First']); },
         () => { const [a, b] = two(lessons); return task(`___, I have ${a}. Then I have ${b}.`, ['First', 'After', 'Before'], 'Перед then іде first – спочатку.', order, ['Then']); },
         () => {
-          const a = pick(DO), m = pick(['breakfast', 'lunch', 'dinner']);
+          const a = near(DO), m = pick(['break time', 'break time', 'lunch', 'dinner']);
           return Math.random() < 0.5
             ? task(`I ${a}. Then I have ${m}. I ${a} ___ ${m}.`, ['before', 'after', 'then'], `Потім іде ${m}, отже це було before – перед.`, order, ['Then'])
             : task(`I have ${m}. Then I ${a}. I ${a} ___ ${m}.`, ['after', 'before', 'then'], `Спочатку ${m}, отже це було after – після.`, order, ['Then']);
@@ -185,14 +202,15 @@
     })(),
     // Зараз чи вчора: was, were
     '3-1': (() => {
-      const state = () => pick([`at the ${pick(TOWN)}`, 'at home', 'happy', 'sad', 'hungry', 'quiet', 'at the café']);
+      const state = () => pick([`at the ${pick(TOWN)}`, `at the ${pick(TOWN)}`, 'quiet', 'loud', 'kind', 'patient', 'naughty', 'careful', 'at home', 'sad']);
+      const subj = () => Math.random() < 0.2 ? { p: IT, s: pick(['cold', 'warm', 'hot', 'sunny', 'foggy', 'cloudy', 'windy']) } : { p: anyone(), s: state() };
       return [
         () => {
-          const { p, s } = fresh(false, () => ({ p: anyone(), s: state() })), t = pick(PAST), first = Math.random() < 0.5;
+          const { p, s } = fresh(false, subj), t = pick(PAST), first = Math.random() < 0.5;
           return task(first ? `${cap(t)} ${low(p)} ___ ${s}.` : `${p.t} ___ ${s} ${t}.`, [was(p), badWas(p), be(p)], `${cap(t)} – минуле. ${who(p)} кажемо ${was(p)}.`, TIME, [t]);
         },
         again => {
-          const { p, s } = fresh(again, () => ({ p: anyone(), s: state() }));
+          const { p, s } = fresh(again, subj);
           return task(`${p.t} ___ ${s} now.`, [be(p), was(p), badBe(p)], `Now – зараз. ${who(p)} кажемо ${be(p)}.`, TIME, ['now']);
         }
       ];
@@ -210,7 +228,8 @@
           'Яке слово підказало: так чи ні?', [yes ? 'Yes' : 'No']);
       },
       () => {
-        const p = anyone(), [a, b] = shuffle(['happy', 'sad', 'quiet', 'hungry']);
+        const sky = Math.random() < 0.35, p = sky ? IT : anyone();
+        const [a, b] = shuffle(pick(sky ? [['cold', 'hot'], ['warm', 'cold'], ['sunny', 'cloudy'], ['foggy', 'sunny'], ['windy', 'warm']] : [['quiet', 'loud'], ['kind', 'naughty'], ['patient', 'loud'], ['careful', 'naughty'], ['happy', 'sad']]));
         return task(`${p.t} ___ ${a} ${pick(PAST)}. ${Pr(p)} ${was(p)} ${b}.`, [not(was(p)), not(badWas(p)), not(be(p))], `Це минуле. ${who(p)} кажемо ${not(was(p))}.`, 'Яке слово підказало: wasn’t чи weren’t?', [p.t, p.pr, was(p)]);
       }
     ],
@@ -220,11 +239,11 @@
       return [
         () => { const p = other(), t = pick(TOWN); return task(`___ ${was(p)} ${low(p)} ${pick(PAST)}? – At the ${t}.`, ['Where', 'Who', 'When'], 'Відповідь – місце, тому Where – де.', answer, ['At the', t]); },
         () => {
-          const h = pick([...NUMBERS, 'nine', 'ten']), x = pick(['film', 'lesson', 'football game', 'concert']);
+          const h = pick([...NUMBERS, 'nine', 'ten']), x = pick(['film', 'maths lesson', 'art lesson', 'music lesson', 'football game']);
           return task(`___ was the ${x}? – At ${h} o’clock.`, ['When', 'Who', 'Where'], 'Відповідь – час, тому When – коли.', answer, ['At', h, 'o’clock']);
         },
         () => {
-          const a = pick(['My aunt', 'My uncle', 'My cousin', 'Tom', 'Anna', 'My teacher']);
+          const a = pick(['My aunt', 'My uncle', 'My cousin', 'My teacher', 'Tom', 'Anna']);
           return task(`___ was at the ${pick(TOWN)} ${pick(PAST)}? – ${a}.`, ['Who', 'When', 'Where'], 'Відповідь – людина, тому Who – хто.', answer, [a]);
         },
         () => {
@@ -243,15 +262,26 @@
       () => { const [a, b, c] = shuffle(TOWN); return task(`${cap(a)}, ${b}, ${c}. The ${b} is ___ the ${a} and the ${c}.`, ['between', 'behind', 'opposite'], 'Посередині – between, між.', WHY, ['and']); },
       () => { const [a, b] = two(TOWN); return task(`The ${a} is here. The ${b} is across the road. It is ___ the ${a}.`, ['opposite', 'in', 'between'], 'Across the road – по інший бік дороги, отже opposite – навпроти.', WHY, ['across the road']); },
       () => { const [a, b] = two(TOWN); return task(`The ${a} and the ${b} are side by side. The ${a} is ___ the ${b}.`, ['next to', 'between', 'in'], 'Side by side – пліч-о-пліч, отже next to – поруч.', WHY, ['side by side']); },
-      () => { const [a, b] = two(TOWN.filter(x => !/pool|park/.test(x))); return task(`I can’t see the ${a}. It is ___ the big ${b}.`, ['behind', 'on', 'between'], 'Велика будівля закриває те, що позаду, – behind.', WHY, ['can’t see']); },
+      () => { const [a, b] = two(BUILDINGS); return task(`I can’t see the ${a}. It is ___ the big ${b}.`, ['behind', 'on', 'between'], 'Велика будівля закриває те, що позаду, – behind.', WHY, ['can’t see']); },
       () => { const [a, b] = two(TOWN); return task(`The ${a} is next ___ the ${b}.`, ['to', 'of', 'at'], 'Кажемо next to – поруч із.', WHY, ['next']); }
     ],
     // Правила в місті
     '3-5': (() => {
-      const NO = [['run', 'runs', 'running', 'near the swimming pool'], ['run', 'runs', 'running', 'in the library'], ['play', 'plays', 'playing', 'football in the road'], ['play', 'plays', 'playing', 'football in the café'],
-        ['eat', 'eats', 'eating', 'in the library'], ['eat', 'eats', 'eating', 'in the bank'], ['sleep', 'sleeps', 'sleeping', 'at school'], ['be', 'is', 'are', 'loud in the cinema'], ['be', 'is', 'are', 'loud in the hospital'], ['be', 'is', 'are', 'naughty at school'], ['play', 'plays', 'playing', 'computer games at school'], ['wash', 'washes', 'washing', 'the cat']];
-      const YES = [['Wait', 'Waits', 'Waiting', 'at the bus stop'], ['Wait', 'Waits', 'Waiting', 'near the school'], ['Wash', 'Washes', 'Washing', 'your hands'], ['Wash', 'Washes', 'Washing', 'the plates'], ['Tidy', 'Tidies', 'Tidying', 'your room'], ['Clean', 'Cleans', 'Cleaning', 'the kitchen'],
-        ['Help', 'Helps', 'Helping', 'your parents'], ['Read', 'Reads', 'Reading', 'this book'], ['Listen', 'Listens', 'Listening', 'to your teacher'], ['Make', 'Makes', 'Making', 'your bed'], ['Sweep', 'Sweeps', 'Sweeping', 'the floor'], ['Study', 'Studies', 'Studying', 'English']];
+      const inTown = (list, places) => list.flatMap(v => places.map(t => [v[0], v[1], v[2], `${v[3] ? v[3] + ' ' : ''}${t}`]));
+      const NO = [
+        ...inTown([['run', 'runs', 'running']], ['at the swimming pool', 'in the library', 'in the hospital', 'at the train station', 'in the supermarket']),
+        ...inTown([['be', 'is', 'are', 'loud']], ['in the cinema', 'in the hospital', 'in the library', 'in the bank']),
+        ...inTown([['be', 'is', 'are', 'naughty']], ['at the café', 'at the supermarket', 'at school']),
+        ...inTown([['play', 'plays', 'playing', 'football']], ['near the bank', 'at the bus stop', 'in the shopping centre']),
+        ...inTown([['play', 'plays', 'playing', 'computer games'], ['eat', 'eats', 'eating', 'toast']], ['in the library', 'in the cinema']),
+        ...inTown([['sleep', 'sleeps', 'sleeping']], ['at the cinema', 'at the bus stop', 'in the library'])
+      ];
+      const YES = [
+        ...inTown([['Wait', 'Waits', 'Waiting']], ['at the bus stop', 'at the train station', 'near the bank', 'near the cinema', 'at the café']),
+        ['Wash', 'Washes', 'Washing', 'your hands'], ['Wash', 'Washes', 'Washing', 'up'], ['Tidy', 'Tidies', 'Tidying', 'up'], ['Tidy', 'Tidies', 'Tidying', 'the library'], ['Clean', 'Cleans', 'Cleaning', 'the basement'], ['Clean', 'Cleans', 'Cleaning', 'the café'],
+        ['Help', 'Helps', 'Helping', 'your parents'], ['Help', 'Helps', 'Helping', 'your grandparents'], ['Read', 'Reads', 'Reading', 'this comic'], ['Listen', 'Listens', 'Listening', 'to your aunt'], ['Listen', 'Listens', 'Listening', 'to your uncle'],
+        ['Make', 'Makes', 'Making', 'your bed'], ['Sweep', 'Sweeps', 'Sweeping', 'the floor'], ['Dust', 'Dusts', 'Dusting', 'the top floor'], ['Study', 'Studies', 'Studying', 'English'], ['Do', 'Does', 'Doing', 'your homework']
+      ];
       return [
         () => { const [b, s, g, o] = pick(NO); return task(`Don’t ___ ${o}!`, [b, s, g], `Після don’t дієслово просте: ${b}.`, 'Після якого слова дієслово просте?', ['Don’t']); },
         () => { const [b, s, g, o] = pick(YES); return task(`___ ${o}, please.`, [b, s, g], `Щоб сказати «роби», беремо просте дієслово: ${b}.`, 'Яке слово підказало, що це прохання?', ['please']); },
@@ -337,17 +367,19 @@
       () => { const v = action([...VERBS, GO]); return task(`___ ${v.b} ${v.o}! – Good idea!`, ['Let’s', 'Does', 'Are'], '«Давай» – let’s.', 'Які слова показують, що це була пропозиція?', ['Good idea']); },
       () => {
         const [a, right, wrong, why] = pick([
-          ['I’m hungry.', ['make a pizza', 'make a sandwich', 'eat soup'], ['wash the car', 'play chess', 'study maths'], 'Hungry – голодний, отже треба щось приготувати чи з’їсти.'],
-          ['The film is at six o’clock.', ['go to the cinema'], ['go to the bank', 'go to the hospital', 'sweep the floor'], 'Film – фільм, отже йдемо в кінотеатр.'],
-          ['The room isn’t clean.', ['tidy the room', 'sweep the floor', 'clean the room'], ['make a salad', 'watch TV', 'go to the park'], 'Isn’t clean – не прибрано, отже прибираємо.']
+          ['I’m hungry.', ['make a salad', 'make sandwiches', 'cook pasta', 'eat biscuits', 'make toast'], ['wash the car', 'play chess', 'study maths', 'read a comic'], 'Hungry – голодний, отже треба щось приготувати чи з’їсти.'],
+          ['The film is at six o’clock.', ['go to the cinema'], ['go to the bank', 'go to the hospital', 'go to the swimming pool', 'sweep the floor'], 'Film – фільм, отже йдемо в кінотеатр.'],
+          ['The room isn’t clean.', ['tidy up', 'sweep the floor', 'clean the room'], ['make a salad', 'watch a film', 'go to the park', 'eat olives'], 'Isn’t clean – не прибрано, отже прибираємо.']
         ]);
         return task(`${a} Let’s ___!`, [pick(right), ...two(wrong)], why, WHY, [a.replace(/^(I’m|The) |\.$/g, '')]);
       }
     ]
   };
 
-  // ---- Скласти count завдань на правило. Нещодавні речення не повторюються: en-seen { правило: […] }
-  App.makeTasks = (data, rule, count, kind) => {
+  // ---- Скласти count завдань на правило. upTo – найстарший вибраний юніт: його слова теж уже поточні.
+  // Нещодавні речення не повторюються: en-seen { правило: […] }
+  App.makeTasks = (data, rule, count, kind, upTo = 0) => {
+    U = Math.max(+rule.split('-')[0], upTo);
     const kinds = RULES[rule], ready = data.grammar.filter(g => g.rule === rule);
     if (!kinds) return shuffle(ready).slice(0, count);
     const memory = store.get('en-seen', {}), seen = memory[rule] || [], list = [], start = Math.floor(Math.random() * kinds.length);
