@@ -9,7 +9,7 @@
 
   // ---- Виклик: mode – гра, set – набір, vs – скільки вгадав друг, w – номери слів у data/words.json.
   // У «Швидкій хвилинці» слів багато, тому замість w – b: слово номер i є в наборі, якщо біт i дорівнює 1 (шістнадцятковий запис).
-  const DUEL_MAX = { quiz: 10, build: 10, pairs: 6, fast: Infinity };
+  const DUEL_MAX = { __proto__: null, quiz: 10, build: 10, pairs: 6, fast: Infinity };
   App.canDuel = mode => mode in DUEL_MAX;
   const toBits = ids => {
     const hex = [];

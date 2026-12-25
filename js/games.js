@@ -470,7 +470,8 @@ App.page((data, main) => {
       <h2>Повторити</h2>${words.length || rules.length ? `<p>Слово чи правило зникне звідси після гри без помилок із ним.</p>${review(words, rules)}` : '<p>Помилок немає.</p>'}</div>`;
   }
 
-  const GAMES = { cards, quiz, pairs, build, gram: () => only ? gram() : showRules(), sent, read, test, fast, results };
+  // Без прототипу: адреса на зразок ?mode=constructor не має сприйматися як гра
+  const GAMES = { __proto__: null, cards, quiz, pairs, build, gram: () => only ? gram() : showRules(), sent, read, test, fast, results };
 
   $('tabs').onclick = e => { const m = e.target.dataset.m; if (m) { mode = m; only = duel = null; start(true); } };
   select.onchange = () => { only = duel = null; if (mode === 'results') mode = 'cards'; start(false); };
