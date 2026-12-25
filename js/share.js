@@ -48,7 +48,8 @@
     canvas.width = W;
     canvas.height = H;
     const font = (size, weight = 900) => `${weight} ${size}px Nunito, "Trebuchet MS", sans-serif`;
-    try { await Promise.all([document.fonts.load(font(80), 'Мої abc 123'), document.fonts.load(font(40, 700), 'Мої abc 123')]); } catch (e) { /* без мережі – системний шрифт */ }
+    const fonts = Promise.all([document.fonts.load(font(80), 'Мої abc 123'), document.fonts.load(font(40, 700), 'Мої abc 123')]).catch(() => {});
+    await Promise.race([fonts, new Promise(ok => setTimeout(ok, 1000))]); // без мережі чи з повільною – системний шрифт
     const put = (text, x, y, size, color = INK, weight) => { g.font = font(size, weight); g.fillStyle = color; g.fillText(text, x, y); };
     const box = (x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
     // Силует закритої наліпки
@@ -114,6 +115,9 @@
     };
     box.showModal();
   };
-  App.shareButton = data => App.canShareCard(data) ? '<button type="button" class="go" data-share>Поділитися досягненнями</button>' : '';
-  document.addEventListener('click', e => { if (e.target.closest('[data-share]')) App.shareCard(App.data); });
+  App.shareButton = () => '<button type="button" class="go" data-share>Поділитися досягненнями</button>';
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-share]')) return;
+    if (App.canShareCard(App.data)) { App.toast('Готую картинку…'); App.shareCard(App.data); } else App.toast('Поки що ділитися нічим. Пройди будь-яку гру, здобудь першу зірку й повертайся!');
+  });
 })();

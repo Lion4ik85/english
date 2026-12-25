@@ -44,10 +44,10 @@ App.page((data, main) => {
     return `<h2>Колекція наліпок</h2>
       <p>Зроби всі вправи дня без помилок, і наліпка відкриється. Помилився – спробуй ще раз. ${n === plan.length ? 'Усю колекцію зібрано!' : `Зібрано ${n} з ${plan.length}.`}</p>
       ${n ? '<p><b>Натисни на наліпку, і вона оживе.</b></p>' : ''}
+      <p>${App.shareButton()}</p>
       <div class="album">${plan.map(d => App.hasSticker(data, d)
     ? App.stickerButton(d, `<span lang="en">${esc(d.sticker[1])}</span>`)
-    : `<a href="plan.html#day-${d.date}" aria-label="Наліпка за ${App.shortDate(d.date)}, ще закрита">${App.stickerShut(d)}<span>${App.shortDate(d.date)}</span></a>`).join('')}</div>
-      <p class="after">${App.shareButton(data)}</p>`;
+    : `<a href="plan.html#day-${d.date}" aria-label="Наліпка за ${App.shortDate(d.date)}, ще закрита">${App.stickerShut(d)}<span>${App.shortDate(d.date)}</span></a>`).join('')}</div>`;
   }
 
   function progress() {

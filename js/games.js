@@ -452,7 +452,7 @@ App.page((data, main) => {
     const done = Object.keys(best).filter(key => { try { return nameOf(key); } catch (e) { return false; } });
     S.innerHTML = `<div class="review"><h2>Зірки й рекорди</h2>
       <p>Усього зірок: <b>${App.allStars()}</b>. «Швидка хвилинка»: ${fastBest ? `<b>${wordsText(fastBest)}</b>` : 'рекорду ще немає'}.</p>
-      <p>${App.shareButton(data)}</p>
+      <p>${App.shareButton()}</p>
       ${done.length ? `<ul class="scores">${done.map(key => `<li><span>${esc(nameOf(key))}</span>${App.starRow(App.stars(best[key]))}</li>`).join('')}</ul>` : ''}
       <h2>Перевірки</h2>${tests.length ? `<ul class="scores">${tests.map(t =>
       `<li><span>${App.shortDate(t.date)}. ${esc(setOk(t.set) ? setName(t.set) : '')}</span><b>${t.ok} з ${t.total}</b><span class="bar" aria-hidden="true"><i style="width:${t.ok / t.total * 100}%"></i></span></li>`).join('')}</ul>` : '<p>Тут з’являться результати гри «Перевірка».</p>'}
