@@ -30,6 +30,8 @@ foreach ($d in $data.plan) {
 }
 foreach ($d in $data.plan) { foreach ($t in @($d.grammar) + @($d.tasks) | Where-Object { $_ }) {
   if ($t.href -match 'set=([^&#]+)') { foreach ($s in $Matches[1] -split ',') { if ($sets -notcontains $s) { $bad += "plan.json: $($d.date) – немає набору $s" } } }
+  if (@($d.sticker).Count -ne 3) { $bad += "plan.json: $($d.date) – потрібна наліпка з трьох полів" }
+  if ($t.href -match 'rule=([^&#]+)') { foreach ($r in $Matches[1] -split ',') { if (@($data.grammar | ForEach-Object { $_.rule }) -notcontains $r) { $bad += "plan.json: $($d.date) – немає завдань до правила $r" } } }
   if ($t.href -match '\?u=(\d+)' -and $units -notcontains [int]$Matches[1]) { $bad += "plan.json: $($d.date) – немає Unit $($Matches[1])" }
 } }
 if ($bad) { throw ($bad -join "`n") }

@@ -12,7 +12,8 @@ App.page((data, main) => {
     <nav class="tabs" aria-label="Розділи уроку">${jump.map(j => `<a class="btn" href="#${j[0]}">${j[1]}</a>`).join('')}</nav></div></section>
 
   <section id="rules"><div class="wrap"><h2>Правила</h2><div class="cols">${L.rules.map((r, n) => `<article id="rule-${n + 1}"><h3>${n + 1}. ${esc(r.title)}</h3>
-    <p>${mixed(r.text)}</p>${r.hint ? `<p class="hint">${mixed(r.hint)}</p>` : ''}${r.examples.map(e => line(...e)).join('')}${App.ruleMaps(data, r)}</article>`).join('')}</div>${data.tables.tables.some(t => t.unit === u) ? `<p class="after"><a class="btn" href="tables.html#unit-${u}">Те саме в таблицях</a></p>` : ''}</div></section>
+    <p>${mixed(r.text)}</p>${r.hint ? `<p class="hint">${mixed(r.hint)}</p>` : ''}${r.examples.map(e => line(...e)).join('')}${App.ruleMaps(data, r)}
+    <p class="after"><a class="btn go" href="games.html?mode=gram&amp;set=u${u}&amp;rule=${u}-${n + 1}">Потренуватися</a> ${App.linkStars(`games.html?mode=gram&rule=${u}-${n + 1}`)}</p></article>`).join('')}</div>${data.tables.tables.some(t => t.unit === u) ? `<p class="after"><a class="btn" href="tables.html#unit-${u}">Те саме в таблицях</a></p>` : ''}</div></section>
 
   <section id="words" class="soft"><div class="wrap"><h2>Слова</h2><div class="cols">${topics.map(t => `<div><h3>${esc(t.topic)}</h3>${t.words.map(App.wordRow).join('')}
     <p class="after"><a class="btn" href="games.html?mode=cards&amp;set=${t.id}">Вчити з картками</a></p></div>`).join('')}</div></div></section>

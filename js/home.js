@@ -28,20 +28,41 @@ App.page((data, main) => {
       <button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button>`;
   }
 
+  // Наліпка за виконаний день: щойно відкрита або та, що належить дню на екрані
+  let fresh = null;
+  function prize() {
+    const { day } = pick(), d = fresh || (day && App.days()[day.date] ? day : null);
+    if (!d) return '';
+    return `<div class="prize${fresh ? ' new' : ''}">${App.sticker(d, true)}<div><b>${fresh ? 'Нова наліпка!' : 'Твоя наліпка за цей день'}</b>${App.line(d.sticker[1], d.sticker[2])}</div></div>`;
+  }
+  function album() {
+    const days = App.days(), n = plan.filter(d => days[d.date]).length;
+    return `<h2>Колекція наліпок</h2>
+      <p>Виконай заняття, і наліпка відкриється. ${n === plan.length ? 'Усю колекцію зібрано!' : `Зібрано ${n} з ${plan.length}.`}</p>
+      <div class="album">${plan.map(d => days[d.date]
+    ? `<button type="button" data-s="${esc(d.sticker[1])}">${App.sticker(d, true)}<span lang="en">${esc(d.sticker[1])}</span></button>`
+    : `<a href="plan.html#day-${d.date}" aria-label="Наліпка за ${App.shortDate(d.date)}, ще закрита">${App.sticker(d, false)}<span>${App.shortDate(d.date)}</span></a>`).join('')}</div>`;
+  }
+
   function progress() {
     const days = App.days();
     const words = data.words.flatMap(t => t.words), k = words.filter(w => App.isKnown(w[0])).length;
     const n = plan.filter(d => days[d.date]).length, test = store.get('en-tests', []).slice(-1)[0];
+    const stars = App.allStars(), fast = store.get('en-fast', 0);
     return `<h2>Гірлянда канікул</h2>
       <p>Кожне виконане заняття засвічує лампочку. Горить ${n} з ${plan.length}.</p>
       <div class="lights">${plan.map(d => `<a href="plan.html#day-${d.date}" class="light${days[d.date] ? ' on' : ''}${d.date === today ? ' now' : ''}"${d.date === today ? ' aria-current="date"' : ''} aria-label="${App.shortDate(d.date)}${days[d.date] ? ', виконано' : ''}">${App.dayOfMonth(d.date)}</a>`).join('')}</div>
+      <p class="count">${App.plural(stars, 'Зібрана', 'Зібрано', 'Зібрано')} <b>${stars}</b> ${App.plural(stars, 'зірка', 'зірки', 'зірок')}<span class="stars" aria-hidden="true"> <i class="on">★</i></span></p>
+      <p>За вправу дають від 1 до 3 зірок. Без помилок – три. Повтори вправу, щоб здобути більше.</p>
+      ${fast ? `<p>Рекорд «Швидкої хвилинки»: <b>${fast}</b> ${App.plural(fast, 'слово', 'слова', 'слів')}.</p>` : ''}
       <p class="count">Вивчено <b>${k}</b> з ${words.length} слів</p>
       <div class="bar" aria-hidden="true"><i style="width:${k / words.length * 100}%"></i></div>
       <p>Слово вивчене, коли «Картки», «Вікторину», «Пари» і «Склади слово» зроблено з ним без помилок.</p>
       ${test ? `<p>Остання перевірка: ${test.ok} з ${test.total}. <a href="games.html?mode=results">Усі результати</a></p>` : ''}`;
   }
 
-  main.innerHTML = `<section class="sun"><div class="wrap" id="hero"></div></section>
+  main.innerHTML = `<section class="sun"><div class="wrap" id="hero"></div><div class="wrap" id="prize" role="status"></div></section>
+    <section class="soft"><div class="wrap" id="album"></div></section>
     <section><div class="wrap" id="progress"></div></section>
     <section class="soft"><div class="wrap"><h2>Ігри</h2><p>Слова й правила з усіх юнітів.</p>${App.gameButtons('all')}</div></section>
     <section><div class="wrap"><h2>Уроки</h2><p>Правила, історії та діалоги. Підручник не потрібен.</p>
@@ -49,15 +70,21 @@ App.page((data, main) => {
 
   const draw = () => {
     document.getElementById('hero').innerHTML = hero();
+    document.getElementById('prize').innerHTML = prize();
+    document.getElementById('album').innerHTML = album();
     document.getElementById('progress').innerHTML = progress();
   };
   draw();
   document.getElementById('hero').addEventListener('click', e => {
     const b = e.target.closest('#done');
     if (!b) return;
-    App.setDay(b.dataset.date, b.getAttribute('aria-pressed') !== 'true');
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    App.setDay(b.dataset.date, on);
+    fresh = on ? plan.find(d => d.date === b.dataset.date) : null;
     draw();
+    if (fresh) App.say(fresh.sticker[1]);
     const again = document.getElementById('done');
     if (again) again.focus();
+    if (fresh) document.getElementById('prize').scrollIntoView({ block: 'center' });
   });
 });

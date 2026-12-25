@@ -198,7 +198,7 @@
     return list.length ? `<h4>${title}</h4><ul class="ext">${list.map(g => `<li>${App.link(g.url, g.title)}</li>`).join('')}</ul>` : '';
   }).join('');
 
-  App.MODES = [['cards', 'Картки'], ['quiz', 'Вікторина'], ['pairs', 'Пари'], ['build', 'Склади слово'], ['gram', 'Граматика'], ['sent', 'Склади речення'], ['read', 'Питання до історії'], ['test', 'Перевірка']];
+  App.MODES = [['cards', 'Картки'], ['quiz', 'Вікторина'], ['pairs', 'Пари'], ['build', 'Склади слово'], ['gram', 'Граматика'], ['sent', 'Склади речення'], ['read', 'Питання до історії'], ['test', 'Перевірка'], ['fast', 'Швидка хвилинка']];
   App.gameButtons = set => `<div class="tabs">${App.MODES.map(m =>
     `<a class="btn" href="games.html?mode=${m[0]}&amp;set=${set}">${m[1]}</a>`).join('')}</div>`;
 
@@ -209,6 +209,19 @@
     if (on) days[date] = true; else delete days[date];
     store.set('en-days', days);
   };
+  // Найкращий результат кожної вправи, en-best: { 'quiz:u1': { ok, total } }. З нього рахуються зірки, тому відняти їх не можна.
+  App.best = () => store.get('en-best', {});
+  App.stars = b => !b ? 0 : b.ok >= b.total ? 3 : b.ok >= b.total * 0.7 ? 2 : 1;
+  App.allStars = () => Object.values(App.best()).reduce((sum, b) => sum + App.stars(b), 0);
+  App.starRow = n => `<span class="stars" role="img" aria-label="Зірок: ${n} з 3">${[1, 2, 3].map(i => `<i${i <= n ? ' class="on"' : ''}>★</i>`).join('')}</span>`;
+  // Зірки біля посилання на гру; для інших посилань – порожньо
+  App.linkStars = href => {
+    const p = new URLSearchParams(/^games\.html\?/.test(href) ? href.split('?')[1] : ''), mode = p.get('mode');
+    return !mode || mode === 'results' || mode === 'fast' ? '' : App.starRow(App.stars(App.best()[`${mode}:${p.get('rule') || p.get('set')}`]));
+  };
+  // Наліпка дня: [картинка, англійською, українською]. Відкривається, коли день виконано
+  App.sticker = (day, open) => `<span class="sticker${open ? '' : ' shut'}" aria-hidden="true">${App.icon(day.sticker[0])}</span>`;
+
   // Слово вивчене, коли кожну з цих вправ зроблено з ним без помилки. en-skill: { слово: { cards: true, … } }
   App.WORD_MODES = ['cards', 'quiz', 'pairs', 'build'];
   App.hasSkill = (word, how) => !!(store.get('en-skill', {})[word] || {})[how];
@@ -240,7 +253,7 @@
   };
   // День плану: слова, граматика, решта; відео за бажанням. cls – клас для пунктів списку
   App.dayParts = (data, day, cls) => {
-    const list = tasks => `<ul class="tasks">${tasks.map(t => `<li>${t.href ? App.link(t.href, t.text, cls) : `<span class="${cls}">${esc(t.text)}</span>`}</li>`).join('')}</ul>`;
+    const list = tasks => `<ul class="tasks">${tasks.map(t => `<li>${t.href ? App.link(t.href, t.text, cls).replace(/<\/a>$/, App.linkStars(t.href) + '</a>') : `<span class="${cls}">${esc(t.text)}</span>`}</li>`).join('')}</ul>`;
     const parts = [
       day.words && ['Слова', App.learned(data, day.words, 'Слова дня')],
       day.grammar && ['Граматика', list(day.grammar)],

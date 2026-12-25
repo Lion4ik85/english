@@ -273,7 +273,40 @@ table button { justify-content: flex-start; width: 100%; min-height: 48px; paddi
 .film p { margin: 0; }
 #stage .learn { margin: 14px auto; }
 @media (min-width: 700px) { .learn .tabs { grid-template-columns: repeat(4, 1fr); } .day .learn .tabs { grid-template-columns: 1fr 1fr; } }
-.part { margin: 20px 0 8px; font-size: 20px; }
+h3.part { margin: 20px 0 8px; font-size: 20px; }
 .tasks { margin: 0 0 4px; }
 .day .tasks { padding: 0; }
 .day .task { min-height: 48px; padding: 11px 14px; border: 2px solid var(--line); }
+
+/* Зірки й рекорди */
+:root { --star: #d07a00; }
+[data-theme=dark] { --star: #ffd23f; }
+.stars { white-space: nowrap; font-size: 20px; line-height: 1; letter-spacing: 1px; }
+.stars i { font-style: normal; color: var(--line); }
+.stars .on { color: var(--star); }
+.task .stars { display: inline-block; margin-left: 8px; }
+.after .stars { margin-left: 10px; vertical-align: middle; }
+.won .stars { font-size: 54px; }
+#stage > p { margin: 0 auto; }
+.clock { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; width: 100%; max-width: 620px; margin: 0 auto; text-align: left; }
+.clock .bar { margin: 0; }
+#race { display: grid; gap: 14px; justify-items: center; }
+
+/* Наліпки */
+.sticker { display: inline-block; font-size: 44px; line-height: 1.2; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.sticker.shut { filter: brightness(0); opacity: .22; }
+[data-theme=dark] .sticker.shut { filter: brightness(0) invert(1); }
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.album > * { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-height: 104px; padding: 10px 4px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
+.prize { display: flex; align-items: center; gap: 18px; max-width: 460px; margin-top: 16px; padding: 14px 18px; background: var(--card); border-radius: 18px; }
+.prize .sticker { font-size: 76px; }
+.prize > div { flex: 1; }
+.prize .ln { border: 0; }
+.day label { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.day .sticker { font-size: 32px; margin-left: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .won .on, .prize.new .sticker { animation: pop .5s ease-out backwards; }
+  .won .on:nth-child(2) { animation-delay: .25s; }
+  .won .on:nth-child(3) { animation-delay: .5s; }
+  @keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.25); } }
+}
