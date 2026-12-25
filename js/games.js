@@ -360,14 +360,14 @@ App.page((data, main) => {
         if (b.textContent !== letters[got]) {
           miss = true;
           flash([b]);
-          $('tip').innerHTML = `<p>Тут буква «${esc(letters[got])}».</p>`;
+          $('tip').innerHTML = `<p>Тут буква «${esc(letters[got])}». Слово вже не зарахується, але доскладай його до кінця.</p>`;
           return;
         }
         got++;
         b.classList.add('gone');
         $('tip').innerHTML = '';
         draw();
-        if (got === letters.length) { if (!miss) ok++; finish(miss ? 'Готово!' : 'Без помилок!', !miss); }
+        if (got === letters.length) { if (!miss) ok++; finish(miss ? 'Складено, але з помилкою, тому слово не зараховано.' : 'Без помилок!', !miss); }
       };
     });
   }
