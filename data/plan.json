@@ -1,0 +1,112 @@
+[
+{"date": "2026-12-26", "title": "Unit 1: слова", "words": "subjects,school",
+ "grammar": [
+  {"text": "Правило Good at: у мене добре виходить", "href": "unit.html?u=1#rule-4"}
+ ],
+ "tasks": [
+  {"text": "Історія Robo at school: слухати й читати вголос", "href": "unit.html?u=1#story"}
+ ],
+ "film": {"unit": 1, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
+{"date": "2026-12-27", "title": "Зараз чи завжди", "words": "order",
+ "grammar": [
+  {"text": "Урок Unit 1: перші три правила", "href": "unit.html?u=1#rules"},
+  {"text": "Правило «Що спочатку, що потім»", "href": "unit.html?u=1#rule-5"},
+  {"text": "Гра «Граматика», Unit 1", "href": "games.html?mode=gram&set=u1"}
+ ],
+ "film": {"unit": 1, "n": 1}},
+{"date": "2026-12-28", "title": "Unit 2: слова", "words": "chores,freetime,home",
+ "grammar": [
+  {"text": "Правило «Як часто?»", "href": "unit.html?u=2#rule-1"}
+ ],
+ "tasks": [
+  {"text": "Гра зі школи на Wordwall", "href": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2"},
+  {"text": "Історія Pixel never helps і питання до неї", "href": "unit.html?u=2#story"}
+ ],
+ "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
+{"date": "2026-12-29", "title": "Як часто", "words": "often",
+ "grammar": [
+  {"text": "Правило How often…?", "href": "unit.html?u=2#rule-2"},
+  {"text": "Гра «Склади речення», Unit 2", "href": "games.html?mode=sent&set=u2"}
+ ],
+ "tasks": [
+  {"text": "«Скажи про себе»: 5 речень", "href": "unit.html?u=2#about"}
+ ],
+ "film": {"unit": 2, "n": 1}},
+{"date": "2026-12-30", "title": "Перевірка Units 1–2", "words": "u1,u2",
+ "grammar": [
+  {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"}
+ ],
+ "tasks": [
+  {"text": "Гра «Перевірка», Units 1–2", "href": "games.html?mode=test&set=u1,u2"}
+ ],
+ "film": "choice"},
+{"date": "2026-12-31", "title": "Легкий день",
+ "tasks": [
+  {"text": "Одна гра на вибір", "href": "games.html"},
+  {"text": "Сказати рідним 3 речення англійською", "href": "unit.html?u=2#about"}
+ ],
+ "film": "choice"},
+{"date": "2027-01-01", "title": "Відпочинок",
+ "tasks": [
+  {"text": "Нічого не вчимо"}
+ ]},
+{"date": "2027-01-02", "title": "Unit 3: місто", "words": "places,people",
+ "grammar": [
+  {"text": "Правило «Де це?»", "href": "unit.html?u=3#rule-4"},
+  {"text": "Правила в місті", "href": "unit.html?u=3#rule-5"}
+ ],
+ "tasks": [
+  {"text": "Діалог «Як пройти?» в ролях", "href": "unit.html?u=3#dialogue"}
+ ],
+ "film": {"unit": 3, "n": 1}},
+{"date": "2027-01-03", "title": "Was, were", "words": "places,people",
+ "grammar": [
+  {"text": "Урок Unit 3: перші два правила", "href": "unit.html?u=3#rules"},
+  {"text": "Урок Unit 3: правила про did і -ed", "href": "unit.html?u=3#rule-6"},
+  {"text": "Гра «Граматика», Unit 3", "href": "games.html?mode=gram&set=u3"}
+ ],
+ "film": {"unit": 3, "n": 2}},
+{"date": "2027-01-04", "title": "Де ти був?", "words": "family,weather",
+ "grammar": [
+  {"text": "Правило Where, Who, When, What", "href": "unit.html?u=3#rule-3"}
+ ],
+ "tasks": [
+  {"text": "Історія Where is my hat? і питання до неї", "href": "unit.html?u=3#story"},
+  {"text": "«Скажи про себе»: де я був учора", "href": "unit.html?u=3#about"}
+ ],
+ "film": {"unit": 3, "n": 3}},
+{"date": "2027-01-05", "title": "Unit 4: їжа", "words": "food,dishes,safari",
+ "grammar": [
+  {"text": "Правило «Чашка, тарілка, пляшка»", "href": "unit.html?u=4#rule-4"}
+ ],
+ "film": {"unit": 4, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
+{"date": "2027-01-06", "title": "Some, any", "words": "food,dishes,safari",
+ "grammar": [
+  {"text": "Урок Unit 4: перші два правила", "href": "unit.html?u=4#rules"},
+  {"text": "Гра «Граматика», Unit 4", "href": "games.html?mode=gram&set=u4"}
+ ],
+ "tasks": [
+  {"text": "Зазирнути в холодильник: There is some…", "href": "unit.html?u=4#about"}
+ ],
+ "film": {"unit": 4, "n": 1}},
+{"date": "2027-01-07", "title": "Much, many", "words": "food,dishes,safari",
+ "grammar": [
+  {"text": "Правило «Much чи many?»", "href": "unit.html?u=4#rule-3"},
+  {"text": "Правило «Запрошуємо разом»", "href": "unit.html?u=4#rule-5"}
+ ],
+ "tasks": [
+  {"text": "Діалог «Готуємо салат» в ролях", "href": "unit.html?u=4#dialogue"},
+  {"text": "Історія Who is eating? і питання до неї", "href": "unit.html?u=4#story"}
+ ],
+ "film": {"unit": 4, "n": 2}},
+{"date": "2027-01-08", "title": "Підсумок", "words": "all",
+ "grammar": [
+  {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"}
+ ],
+ "tasks": [
+  {"text": "Гра «Перевірка», Units 3–4", "href": "games.html?mode=test&set=u3,u4"},
+  {"text": "Гра «Перевірка», усі слова", "href": "games.html?mode=test&set=all"},
+  {"text": "Порівняти з 30 грудня", "href": "games.html?mode=results"}
+ ],
+ "film": "choice"}
+]

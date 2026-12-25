@@ -1,0 +1,124 @@
+[
+{"id": "subjects", "unit": 1, "topic": "Шкільні предмети", "words": [
+  ["science", "ˈsaɪəns", "природничі науки", "🔬"],
+  ["English", "ˈɪŋɡlɪʃ", "англійська", "🔤"],
+  ["computer studies", "kəmˈpjuːtə ˈstʌdiz", "інформатика", "👩‍💻"],
+  ["music", "ˈmjuːzɪk", "музика", "🎵"],
+  ["maths", "mæθs", "математика", "🔢"],
+  ["social studies", "ˈsəʊʃl ˈstʌdiz", "суспільствознавство", "👥🌍"],
+  ["PE", "ˌpiː ˈiː", "фізкультура", "🤸"],
+  ["art", "ɑːt", "малювання", "🎨"]
+]},
+{"id": "school", "unit": 1, "topic": "У школі", "words": [
+  ["break time", "ˈbreɪk taɪm", "перерва", "🔔⚽"],
+  ["homework", "ˈhəʊmwɜːk", "домашнє завдання", "🏠📝"],
+  ["computer room", "kəmˈpjuːtə ruːm", "комп’ютерний клас", "🚪🖥️"],
+  ["music room", "ˈmjuːzɪk ruːm", "кабінет музики", "🚪🎹"],
+  ["difficult", "ˈdɪfɪkəlt", "важкий, складний", "🧩😖"],
+  ["laugh", "lɑːf", "сміятися", "😂"],
+  ["think", "θɪŋk", "думати", "🤔"]
+]},
+{"id": "order", "unit": 1, "topic": "Порядок", "words": [
+  ["first", "fɜːst", "спочатку, перший", "1️⃣"],
+  ["second", "ˈsekənd", "другий", "2️⃣"],
+  ["then", "ðen", "потім", ""],
+  ["before", "bɪˈfɔː", "до, перед", ""],
+  ["after", "ˈɑːftə", "після", ""]
+]},
+{"id": "chores", "unit": 2, "topic": "Хатні справи", "words": [
+  ["make the bed", "meɪk ðə bed", "застеляти ліжко", "🛏️"],
+  ["wash up", "wɒʃ ˈʌp", "мити посуд", "🧽🍽️"],
+  ["tidy up", "ˈtaɪdi ʌp", "прибирати, складати речі", "🧸📦"],
+  ["dust", "dʌst", "витирати пил", "img/dust.svg"],
+  ["clean", "kliːn", "чистити", "🧼✨"],
+  ["sweep the floor", "swiːp ðə flɔː", "підмітати підлогу", "🧹"]
+]},
+{"id": "freetime", "unit": 2, "topic": "Дозвілля", "words": [
+  ["read a comic", "riːd ə ˈkɒmɪk", "читати комікс", "🦸📖"],
+  ["watch a film", "wɒtʃ ə fɪlm", "дивитися фільм", "🍿📺"],
+  ["play chess", "pleɪ tʃes", "грати в шахи", "♟️"],
+  ["play computer games", "pleɪ kəmˈpjuːtə ɡeɪmz", "грати в комп’ютерні ігри", "🎮"]
+]},
+{"id": "home", "unit": 2, "topic": "Дім і сніданок", "words": [
+  ["basement", "ˈbeɪsmənt", "підвал", "img/basement.svg"],
+  ["roof", "ruːf", "дах", "img/roof.svg"],
+  ["lift", "lɪft", "ліфт", "🛗"],
+  ["top floor", "tɒp flɔː", "верхній поверх", "img/top-floor.svg"],
+  ["cereal", "ˈsɪəriəl", "пластівці", "🥣"],
+  ["toast", "təʊst", "тост", "img/toast.svg"]
+]},
+{"id": "often", "unit": 2, "topic": "Як часто", "words": [
+  ["always", "ˈɔːlweɪz", "завжди", ""],
+  ["usually", "ˈjuːʒuəli", "зазвичай", ""],
+  ["sometimes", "ˈsʌmtaɪmz", "іноді", ""],
+  ["hardly ever", "ˈhɑːdli ˈevə", "майже ніколи", ""],
+  ["never", "ˈnevə", "ніколи", ""],
+  ["once a month", "wʌns ə mʌnθ", "раз на місяць", ""],
+  ["twice a week", "twaɪs ə wiːk", "двічі на тиждень", ""],
+  ["three times a day", "θriː taɪmz ə deɪ", "тричі на день", ""]
+]},
+{"id": "places", "unit": 3, "topic": "Місця в місті", "words": [
+  ["café", "ˈkæfeɪ", "кафе", "☕🍰"],
+  ["train station", "ˈtreɪn ˌsteɪʃn", "вокзал", "🚉"],
+  ["cinema", "ˈsɪnəmə", "кінотеатр", "🎬"],
+  ["bus stop", "ˈbʌs stɒp", "автобусна зупинка", "🚏"],
+  ["shopping centre", "ˈʃɒpɪŋ ˌsentə", "торговий центр", "🛍️"],
+  ["swimming pool", "ˈswɪmɪŋ puːl", "басейн", "🏊"],
+  ["library", "ˈlaɪbrəri", "бібліотека", "📚"],
+  ["hospital", "ˈhɒspɪtl", "лікарня", "🏥"],
+  ["supermarket", "ˈsuːpəmɑːkɪt", "супермаркет", "🛒"],
+  ["bank", "bæŋk", "банк", "🏦"]
+]},
+{"id": "people", "unit": 3, "topic": "Які бувають люди", "words": [
+  ["careful", "ˈkeəfl", "обережний", "⚠️"],
+  ["kind", "kaɪnd", "добрий", "🤗"],
+  ["loud", "laʊd", "гучний", "📢"],
+  ["naughty", "ˈnɔːti", "неслухняний", "😜"],
+  ["patient", "ˈpeɪʃnt", "терплячий", "⏳🙂"],
+  ["quiet", "ˈkwaɪət", "тихий", "🤫"]
+]},
+{"id": "family", "unit": 3, "topic": "Сім’я", "words": [
+  ["aunt", "ɑːnt", "тітка", "👩"],
+  ["uncle", "ˈʌŋkl", "дядько", "👨"],
+  ["cousin", "ˈkʌzn", "двоюрідний брат або сестра", "🧒"],
+  ["parents", "ˈpeərənts", "батьки", "👫"],
+  ["grandparents", "ˈɡrænpeərənts", "бабуся й дідусь", "👵👴"]
+]},
+{"id": "weather", "unit": 3, "topic": "Погода", "words": [
+  ["cold", "kəʊld", "холодно", "🥶"],
+  ["warm", "wɔːm", "тепло", "🌡️🙂"],
+  ["hot", "hɒt", "спекотно", "🥵"],
+  ["sunny", "ˈsʌni", "сонячно", "☀️"],
+  ["raining", "ˈreɪnɪŋ", "іде дощ", "🌧️"],
+  ["foggy", "ˈfɒɡi", "туманно", "🌫️"],
+  ["cloudy", "ˈklaʊdi", "хмарно", "☁️"],
+  ["snowing", "ˈsnəʊɪŋ", "іде сніг", "🌨️"],
+  ["windy", "ˈwɪndi", "вітряно", "💨"]
+]},
+{"id": "food", "unit": 4, "topic": "Їжа", "words": [
+  ["soup", "suːp", "суп", "🍲"],
+  ["sandwich", "ˈsænwɪtʃ", "сендвіч", "🥪"],
+  ["tea", "tiː", "чай", "🫖"],
+  ["cheese", "tʃiːz", "сир", "🧀"],
+  ["biscuit", "ˈbɪskɪt", "печиво", "🍪"],
+  ["pasta", "ˈpæstə", "паста, макарони", "🍝"],
+  ["salad", "ˈsæləd", "салат", "🥗"],
+  ["mushrooms", "ˈmʌʃruːmz", "гриби", "🍄"],
+  ["olives", "ˈɒlɪvz", "оливки", "🫒"],
+  ["peppers", "ˈpepəz", "солодкі перці", "🫑"],
+  ["spinach", "ˈspɪnɪtʃ", "шпинат", "🥬"],
+  ["tuna", "ˈtjuːnə", "тунець", "🐟"]
+]},
+{"id": "dishes", "unit": 4, "topic": "Посуд", "words": [
+  ["plate", "pleɪt", "тарілка", "🍽️"],
+  ["cup", "kʌp", "чашка", "☕"],
+  ["bottle", "ˈbɒtl", "пляшка", "img/bottle.svg"]
+]},
+{"id": "safari", "unit": 4, "topic": "Сафарі", "words": [
+  ["backpack", "ˈbækpæk", "рюкзак", "🎒"],
+  ["leopard", "ˈlepəd", "леопард", "🐆"],
+  ["lizard", "ˈlɪzəd", "ящірка", "🦎"],
+  ["tent", "tent", "намет", "⛺"],
+  ["torch", "tɔːtʃ", "ліхтарик", "🔦"]
+]}
+]

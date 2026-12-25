@@ -1,0 +1,331 @@
+App.page((data, main) => {
+  const { esc, store, say, mark, mixed, shuffle } = App;
+  const allUnits = data.lessons.map(l => l.unit), allWords = data.words.flatMap(t => t.words);
+  const lesson = u => data.lessons.find(l => l.unit === u), topic = id => data.words.find(t => t.id === id);
+
+  // ---- Що повторюємо. Набір – рядок: all, u1, food або кілька через кому (u1,u2).
+  const sets = [['all', 'Усі юніти']];
+  for (let i = 0; i + 1 < allUnits.length; i += 2) sets.push([`u${allUnits[i]},u${allUnits[i + 1]}`, `Units ${allUnits[i]}–${allUnits[i + 1]}`]);
+  allUnits.forEach(u => sets.push(['u' + u, `Unit ${u}, усі слова`]));
+  data.words.forEach(t => sets.push([t.id, `Unit ${t.unit}: ${t.topic}`]));
+  const partOk = p => p === 'all' || (/^u\d+$/.test(p) ? allUnits.includes(+p.slice(1)) : !!topic(p));
+  const setOk = s => typeof s === 'string' && s !== '' && s.split(',').every(partOk);
+  const setName = s => {
+    const known = sets.find(x => x[0] === s);
+    return known ? known[1] : s.split(',').map(p => topic(p) ? topic(p).topic : 'Unit ' + p.slice(1)).join(', ');
+  };
+
+  main.innerHTML = `<section class="sun"><div class="wrap"><h1>Ігри</h1>
+    <label for="set">Що повторюємо</label><select id="set"></select>
+    <div class="tabs" id="tabs">${App.MODES.map(m => `<button type="button" data-m="${m[0]}">${m[1]}</button>`).join('')}<button type="button" data-m="results">Мої результати</button></div>
+    <div id="stage" tabindex="-1" role="region" aria-label="Гра"></div></div></section>`;
+  const $ = id => document.getElementById(id), S = $('stage'), select = $('set');
+  select.innerHTML = sets.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('');
+
+  let mode = 'cards', q = [], n = 0, ok = 0, total = 0, wrong = [];
+  const chosen = () => select.value.split(',');
+  const units = () => chosen().includes('all') ? allUnits : [...new Set(chosen().map(p => topic(p) ? topic(p).unit : +p.slice(1)))];
+  const pool = () => App.wordsOf(data, select.value);
+  // Спершу слова, з якими цю вправу ще не зроблено
+  const freshFirst = words => [...words.filter(w => !App.hasSkill(w[0], mode)), ...words.filter(w => App.hasSkill(w[0], mode))];
+
+  // Картинка озвучує слово. quiet – мовчить до відповіді, щоб не підказувати
+  const pic = (w, quiet) => w[3] ? `<button type="button" class="pic" ${quiet ? 'disabled' : `data-s="${esc(w[0])}"`} aria-label="Послухати слово">${App.icon(w[3])}</button>` : '';
+  const ipa = w => `<button type="button" class="ipa ipa-say" data-s="${esc(w[0])}" aria-label="Послухати слово ${esc(w[0])}">/${esc(w[1])}/</button>`;
+  const sayBig = en => `<button type="button" class="big say" lang="en" data-s="${esc(en)}">${esc(en)}</button>`;
+  const step = () => `<div class="step">${n + 1} з ${total}</div>`;
+  const unique = a => [...new Set(a)];
+  const review = (words, rules) =>
+    (words.length ? `<h3>Слова</h3>${words.map(App.wordRow).join('')}` : '') +
+    (rules.length ? `<h3>Правила</h3><ul class="ext">${rules.map(r => `<li>${App.ruleLink(data, r)}</li>`).join('')}</ul>` : '');
+
+  function end(message) {
+    const list = review(unique(wrong.filter(x => x.w).map(x => x.w)), unique(wrong.filter(x => x.rule).map(x => x.rule)));
+    S.innerHTML = `<div class="big">${message}</div>${list ? `<div class="review"><p>Варто повторити:</p>${list}</div>` : ''}${App.WORD_MODES.includes(mode) ? App.learned(data, select.value, 'Слова') : ''}<div class="row"><button type="button" class="go" id="again">Ще раз</button></div>`;
+    $('again').onclick = () => start(true);
+    S.focus({ preventScroll: true });
+    S.scrollIntoView();
+  }
+  const score = () => end(`${ok} з ${total}. ${ok === total ? 'Чудово!' : ok >= total * 0.7 ? 'Добре! Спробуй ще раз на максимум.' : 'Повтори картки й спробуй ще.'}`);
+
+  const grammarTasks = () => shuffle(data.grammar.filter(g => units().includes(g.unit)));
+  const sentences = () => units().flatMap(u => lesson(u).rules.flatMap((r, i) => r.examples.map(e => ({ en: e[0], uk: e[1], rule: r, id: `${u}-${i + 1}` }))))
+    .filter(e => /^[A-Z][^.?!]*[.?!]$/.test(e.en) && e.en.split(' ').length > 3);
+
+  function start(focus) {
+    App.stop();
+    n = 0; ok = 0; wrong = [];
+    document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
+    store.set('en-ui', { set: select.value, mode });
+    try { history.replaceState(null, '', `?mode=${mode}&set=${select.value}`); } catch (e) { /* file:// */ }
+    if (mode === 'gram') q = grammarTasks().slice(0, 12);
+    else if (mode === 'read') q = units().flatMap(u => lesson(u).story.questions.map((x, i) => ({ ...x, story: lesson(u).story, first: i === 0 })));
+    else if (mode === 'sent') q = shuffle(sentences()).slice(0, 8);
+    else if (mode === 'test') q = shuffle([...grammarTasks().slice(0, 10), ...shuffle(pool()).slice(0, 10).map(w => ({ w }))]);
+    else if (mode === 'cards') q = shuffle(pool());
+    else q = freshFirst(shuffle(pool())).slice(0, mode === 'pairs' ? 6 : 10);
+    total = q.length;
+    GAMES[mode]();
+    if (focus) { S.focus({ preventScroll: true }); S.scrollIntoView(); }
+  }
+  const turn = game => { n++; game(); S.focus({ preventScroll: true }); };
+  const nextButton = game => { const b = $('nx'); b.onclick = () => turn(game); b.focus(); };
+
+  // ---- Картки
+  function cards() {
+    if (!q.length) return end('Усі картки пройдено!');
+    const w = q[0];
+    S.innerHTML = `<div class="step">Залишилось: ${q.length}</div>${pic(w)}<div class="big" lang="en">${esc(w[0])}</div><div>${ipa(w)}</div>
+      <div class="row"><button type="button" data-s="${esc(w[0])}">Послухати</button><button type="button" class="go" id="show">Показати переклад</button></div>`;
+    $('show').onclick = () => {
+      $('show').parentNode.outerHTML = `<div class="big">${esc(w[2])}</div><div class="row"><button type="button" data-s="${esc(w[0])}">Послухати</button><button type="button" id="no">Ще повторю</button><button type="button" class="go" id="yes">Знаю</button></div>`;
+      const move = known => {
+        mark('w', w[0], known, 'cards');
+        q.shift();
+        if (!known) q.push(w);
+        cards();
+        if (q.length) $('show').focus({ preventScroll: true });
+      };
+      $('no').onclick = () => move(false);
+      $('yes').onclick = () => move(true);
+      $('yes').focus({ preventScroll: true });
+    };
+  }
+
+  // ---- Питання з варіантами: спільне для вікторини, граматики, історії та перевірки
+  function ask(head, options, right, note, game, onAnswer) {
+    S.innerHTML = `${step()}${head}<div class="opts">${shuffle(options).map(o => `<button type="button" lang="en">${esc(o)}</button>`).join('')}</div><div class="note" role="status"></div>`;
+    const buttons = [...S.querySelectorAll('.opts button')];
+    buttons.forEach(b => {
+      b.onclick = () => {
+        const yes = b.textContent === right;
+        if (yes) ok++; else b.classList.add('bad');
+        onAnswer(yes);
+        buttons.forEach(c => { c.disabled = true; if (c.textContent === right) c.classList.add('good'); });
+        S.querySelector('.note').innerHTML = `<p><b>${yes ? 'Правильно!' : 'Майже.'}</b> ${note}</p><button type="button" class="go" id="nx">Далі</button>`;
+        nextButton(game);
+      };
+    });
+  }
+  function askWord(w, game) {
+    let others = shuffle(pool().filter(x => x[0] !== w[0])).slice(0, 3);
+    if (others.length < 3) others = others.concat(shuffle(allWords.filter(x => x[0] !== w[0] && !others.includes(x))).slice(0, 3 - others.length));
+    ask(`${pic(w, true)}<div class="big">${esc(w[2])}</div>`, [w, ...others].map(x => x[0]), w[0],
+      `${mixed(w[0])} ${ipa(w)} – ${esc(w[2])}`, game,
+      yes => {
+        const p = S.querySelector('.pic');
+        if (p) { p.disabled = false; p.dataset.s = w[0]; }
+        mark('w', w[0], yes, 'quiz'); if (!yes) wrong.push({ w }); });
+  }
+  function askGrammar(g, game) {
+    const right = g.options[0], full = g.question.includes('___') ? g.question.replace('___', right) : right;
+    ask(sayBig(g.question), g.options, right, `${mixed(g.why)}</p><p>${`<button type="button" class="en" lang="en" data-s="${esc(full)}">${esc(full)}</button>`}`, game,
+      yes => { mark('g', g.question, yes); if (!yes) wrong.push({ rule: g.rule }); });
+  }
+  function quiz() { if (n >= total) return score(); askWord(q[n], quiz); }
+  // Граматика: спершу правила вибраних юнітів, потім завдання; правило можна відкрити й під час відповіді
+  const ruleOf = id => { const [u, i] = id.split('-').map(Number); return lesson(u).rules[i - 1]; };
+  const ruleText = r => `<p>${mixed(r.text)}</p>${r.hint ? `<p class="hint">${mixed(r.hint)}</p>` : ''}${r.examples.map(e => App.line(...e)).join('')}${App.ruleMaps(data, r)}`;
+  function showRules() {
+    const own = units().flatMap(u => lesson(u).rules.map((r, i) => `${u}-${i + 1}`));
+    const ids = unique([...own, ...q.map(g => g.rule)]).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const several = unique(ids.map(id => id.split('-')[0])).length > 1, open = units().length === 1;
+    const go = '<div class="row"><button type="button" class="go" data-go>До завдань</button></div>';
+    S.innerHTML = `<div>${open ? 'Пригадай правила' : 'Натисни на правило, щоб пригадати його'}, а потім виконай завдання</div>${go}
+      <div class="story rules">${ids.map(id => `<details${open ? ' open' : ''}><summary>${several ? `Unit ${id.split('-')[0]}. ` : ''}${esc(ruleOf(id).title)}</summary>${ruleText(ruleOf(id))}</details>`).join('')}</div>${go}`;
+    S.querySelectorAll('[data-go]').forEach(b => {
+      b.onclick = () => { App.stop(); gram(); S.focus({ preventScroll: true }); S.scrollIntoView(); };
+    });
+  }
+  function gram() {
+    if (n >= total) return score();
+    askGrammar(q[n], gram);
+    S.insertAdjacentHTML('beforeend', `<details class="story"><summary>Підглянути в правило</summary>${ruleText(ruleOf(q[n].rule))}</details>`);
+  }
+  // Питання до історії: спершу текст, потім питання; текст можна відкрити й під час відповіді
+  const storyLines = story => story.lines.map(l => App.line(...l)).join('');
+  function read() {
+    if (n >= total) return score();
+    if (q[n].first) tellStory(q[n].story); else askStory();
+  }
+  function tellStory(story) {
+    S.innerHTML = `<div>Прочитай або послухай історію, а потім дай відповіді</div><div class="big" lang="en">${esc(story.title)}</div>
+      <div class="row"><button type="button" id="play">Послухати всю</button><button type="button" id="hide"></button></div>
+      <div class="story">${storyLines(story)}</div><div class="row"><button type="button" class="go" id="toq">До питань</button></div>`;
+    const box = S.querySelector('.story'), rows = [...box.children], play = $('play');
+    const translation = () => {
+      const hidden = store.get('en-hide', false);
+      box.classList.toggle('hide-tr', hidden);
+      $('hide').textContent = hidden ? 'Показати переклад' : 'Сховати переклад';
+    };
+    $('hide').onclick = () => { store.set('en-hide', !store.get('en-hide', false)); translation(); };
+    translation();
+    if (n) S.scrollIntoView();
+    let on = false;
+    const light = i => {
+      on = i >= 0;
+      play.textContent = on ? 'Зупинити' : 'Послухати всю';
+      rows.forEach((r, k) => r.classList.toggle('now', k === i));
+    };
+    play.onclick = () => {
+      if (on) { App.stop(); light(-1); return; }
+      light(0);
+      say(rows.map(r => r.dataset.s), light);
+    };
+    rows.forEach(r => r.addEventListener('click', () => light(-1)));
+    $('toq').onclick = () => { App.stop(); askStory(); S.focus({ preventScroll: true }); S.scrollIntoView(); };
+  }
+  function askStory() {
+    const x = q[n];
+    ask(`<div>Історія <span lang="en">${esc(x.story.title)}</span></div>${sayBig(x.question)}`, x.options, x.options[0], `В історії: ${mixed(x.answer)}`, read, () => {});
+    S.insertAdjacentHTML('beforeend', `<details class="story"><summary>Підглянути в історію</summary>${storyLines(x.story)}</details>`);
+  }
+  function test() {
+    if (n >= total) {
+      store.set('en-tests', [...store.get('en-tests', []), { date: App.today(), set: select.value, ok, total }].slice(-30));
+      return score();
+    }
+    if (q[n].w) askWord(q[n].w, test); else askGrammar(q[n], test);
+  }
+
+  // ---- Склади речення
+  function sent() {
+    if (n >= total) return score();
+    const { en, uk, rule, id } = q[n], words = en.split(' ');
+    let k = 0, miss = false;
+    S.innerHTML = `${step()}<div class="big">${esc(uk)}</div><div class="big built" id="sl" lang="en">&nbsp;</div>
+      <div class="row" id="tl" lang="en">${shuffle(words).map(t => `<button type="button">${esc(t)}</button>`).join('')}</div>
+      <div class="note" id="tip" role="status"></div><div class="row" id="ft"><button type="button" id="skip">Показати речення</button></div>`;
+    const finish = (text, explain) => {
+      $('sl').innerHTML = `<button type="button" class="big say" data-s="${esc(en)}">${esc(en)}</button>`;
+      $('tl').remove();
+      say(en);
+      if (explain) wrong.push({ rule: id });
+      $('tip').innerHTML = `<p><b>${text}</b>${explain ? ' ' + mixed(rule.hint || rule.text) : ''}</p>`;
+      $('ft').innerHTML = '<button type="button" class="go" id="nx">Далі</button>';
+      nextButton(sent);
+    };
+    $('skip').onclick = () => finish('Прочитай уголос.', true);
+    $('tl').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        if (b.textContent !== words[k]) {
+          miss = true;
+          flash([b]);
+          $('tip').innerHTML = `<p>Тут іде слово «${esc(words[k])}».</p>`;
+          return;
+        }
+        k++;
+        b.classList.add('gone');
+        $('tip').innerHTML = '';
+        $('sl').textContent = words.slice(0, k).join(' ');
+        if (k === words.length) { if (!miss) ok++; finish(miss ? 'Готово!' : 'Без помилок!', miss); }
+      };
+    });
+  }
+
+  // ---- Пари
+  const flash = list => list.forEach(b => { b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 600); });
+  function pairs() {
+    let sel = null, left = q.length;
+    const missed = new Set();
+    const tiles = shuffle(q.flatMap((w, i) => [{ i, text: w[0], en: true }, { i, text: w[2], icon: w[3], en: false }]));
+    S.innerHTML = `<div>З’єднай слово з перекладом</div><div class="opts">${tiles.map((t, i) => `<button type="button" data-i="${i}"${t.en ? ' lang="en"' : ''}>${t.icon ? `<span class="tile-pic" aria-hidden="true">${App.icon(t.icon)}</span>` : ''}<span>${esc(t.text)}</span></button>`).join('')}</div><div class="note" role="status"></div>`;
+    const note = S.querySelector('.note');
+    S.querySelectorAll('.opts button').forEach(b => {
+      b.onclick = () => {
+        const t = tiles[b.dataset.i];
+        if (t.en) say(t.text);
+        if (!sel || sel.t.en === t.en) {
+          if (sel) sel.b.classList.remove('sel');
+          sel = sel && sel.b === b ? null : { b, t };
+          if (sel) b.classList.add('sel');
+          return;
+        }
+        const a = sel;
+        sel = null;
+        a.b.classList.remove('sel');
+        if (a.t.i === t.i) {
+          a.b.classList.add('gone');
+          b.classList.add('gone');
+          note.innerHTML = '';
+          if (!missed.has(t.i)) mark('w', q[t.i][0], true, 'pairs');
+          if (!--left) end('Усі пари знайдено!');
+        } else {
+          const w = q[(a.t.en ? a.t : t).i];
+          flash([a.b, b]);
+          missed.add((a.t.en ? a.t : t).i);
+          mark('w', w[0], false, 'pairs');
+          wrong.push({ w });
+          note.innerHTML = `<p><b>Майже.</b> ${mixed(w[0])} – ${esc(w[2])}</p>`;
+        }
+      };
+    });
+  }
+
+  // ---- Склади слово
+  function build() {
+    if (n >= total) return score();
+    const w = q[n], letters = [...w[0]].filter(c => c !== ' ');
+    let got = 0, miss = false;
+    S.innerHTML = `${step()}${pic(w)}<div class="big">${esc(w[2])}</div><div id="sl" lang="en"></div>
+      <div class="row" id="tl" lang="en">${shuffle(letters).map(c => `<button type="button" class="letter">${esc(c)}</button>`).join('')}</div>
+      <div class="note" id="tip" role="status"></div>
+      <div class="row" id="ft"><button type="button" data-s="${esc(w[0])}">Послухати</button><button type="button" id="skip">Показати слово</button></div>`;
+    const draw = () => {
+      let k = 0;
+      $('sl').innerHTML = w[0].split(' ').map(part => `<span class="part">${[...part].map(c => `<span class="slot">${k++ < got ? esc(c) : '&nbsp;'}</span>`).join('')}</span>`).join(' ');
+    };
+    draw();
+    const finish = (text, right) => {
+      got = letters.length;
+      draw();
+      $('tl').remove();
+      say(w[0]);
+      mark('w', w[0], right, 'build');
+      if (!right) wrong.push({ w });
+      $('tip').innerHTML = `<p><b>${text}</b> ${mixed(w[0])} ${ipa(w)}</p>`;
+      $('ft').innerHTML = '<button type="button" class="go" id="nx">Далі</button>';
+      nextButton(build);
+    };
+    $('skip').onclick = () => finish('Запам’ятай це слово.', false);
+    $('tl').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        if (b.textContent !== letters[got]) {
+          miss = true;
+          flash([b]);
+          $('tip').innerHTML = `<p>Тут буква «${esc(letters[got])}».</p>`;
+          return;
+        }
+        got++;
+        b.classList.add('gone');
+        $('tip').innerHTML = '';
+        draw();
+        if (got === letters.length) { if (!miss) ok++; finish(miss ? 'Готово!' : 'Без помилок!', !miss); }
+      };
+    });
+  }
+
+  // ---- Мої результати
+  function results() {
+    const tests = store.get('en-tests', []).slice().reverse(), bad = store.get('en-mistakes', {});
+    const words = allWords.filter(w => bad['w:' + w[0]]);
+    const rules = unique(data.grammar.filter(g => bad['g:' + g.question]).map(g => g.rule));
+    S.innerHTML = `<div class="review"><h2>Перевірки</h2>${tests.length ? `<ul class="scores">${tests.map(t =>
+      `<li><span>${App.shortDate(t.date)}. ${esc(setOk(t.set) ? setName(t.set) : '')}</span><b>${t.ok} з ${t.total}</b><span class="bar" aria-hidden="true"><i style="width:${t.ok / t.total * 100}%"></i></span></li>`).join('')}</ul>` : '<p>Тут з’являться результати гри «Перевірка».</p>'}
+      <h2>Повторити</h2>${words.length || rules.length ? `<p>Слово чи правило зникне звідси після правильної відповіді в грі.</p>${review(words, rules)}` : '<p>Помилок немає.</p>'}</div>`;
+  }
+
+  const GAMES = { cards, quiz, pairs, build, gram: showRules, sent, read, test, results };
+
+  $('tabs').onclick = e => { const m = e.target.dataset.m; if (m) { mode = m; start(true); } };
+  select.onchange = () => { if (mode === 'results') mode = 'cards'; start(false); };
+
+  // ---- Початок: з адреси, інакше – остання гра
+  const last = store.get('en-ui', {}), wantMode = App.param('mode'), wantSet = App.param('set');
+  const set = setOk(wantSet) ? wantSet : setOk(last.set) ? last.set : sets.find(s => /^u\d+$/.test(s[0]))[0];
+  if (!sets.some(s => s[0] === set)) select.insertAdjacentHTML('afterbegin', `<option value="${esc(set)}">${esc(setName(set))}</option>`);
+  select.value = set;
+  mode = GAMES[wantMode] ? wantMode : GAMES[last.mode] ? last.mode : 'cards';
+  start(false);
+  if (GAMES[wantMode]) requestAnimationFrame(() => S.scrollIntoView());
+});

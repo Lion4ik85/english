@@ -1,0 +1,181 @@
+{
+"verbs": [
+  ["play", "plays", "playing", "грати", "played"],
+  ["read", "reads", "reading", "читати"],
+  ["clean", "cleans", "cleaning", "чистити", "cleaned"],
+  ["sleep", "sleeps", "sleeping", "спати"],
+  ["go", "goes", "going", "іти"],
+  ["wash", "washes", "washing", "мити", "washed"],
+  ["study", "studies", "studying", "вивчати", "studied"],
+  ["watch", "watches", "watching", "дивитися", "watched"],
+  ["help", "helps", "helping", "допомагати", "helped"]
+],
+"why": {
+  "go": "Дієслово go закінчується на o. Після o додаємо не -s, а -es: go – goes. Так само do – does. Це не виняток, а правило.",
+  "wash": "Дієслово wash закінчується на sh. Після sh, ch, s, x саму -s важко вимовити, тому додаємо -es: wash – washes.",
+  "watch": "Дієслово watch закінчується на ch. Після sh, ch, s, x саму -s важко вимовити, тому додаємо -es: watch – watches.",
+  "study": "У дієслові study перед y стоїть приголосна. Тоді y змінюється на -ies: study – studies."
+},
+"maps": [
+{"id": "verb", "title": "Звичайне дієслово", "text": "Замість play можна поставити інше дієслово.",
+ "extra": [
+  {"title": "Питальні слова", "red": ["do.ask", "does.ask", "did.ask"],
+   "note": "What – що, Where – де, When – коли, Who – хто, Why – чому, How often – як часто. Питальне слово ставимо перед do, does, did. Who і with разом означають «з ким»: Who do you play with? For fun – заради розваги.",
+   "ask": [
+    {"word": "What", "after": "chess"},
+    {"word": "Where", "after": "at school"},
+    {"word": "When", "after": "on Mondays"},
+    {"word": "Who", "end": "with", "after": "with Mia"},
+    {"word": "Why", "after": "for fun"},
+    {"word": "How often", "after": "twice a week"}
+   ]}
+ ],
+ "times": [
+  {"name": "Майбутнє", "color": "future", "learned": false, "lines": [
+    {"id": "will", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Will", "play?"], "yes": ["will play"], "no": ["will not play"]}]},
+  {"name": "Теперішнє", "color": "now", "learned": true, "lines": [
+    {"id": "do", "who": ["I", "you", "we", "they"], "ask": ["Do", "play?"], "yes": ["play"], "no": ["don’t play"]},
+    {"id": "does", "who": ["he", "she", "it"], "ask": ["Does", "play?"], "yes": ["plays"], "no": ["doesn’t play"]}]},
+  {"name": "Минуле", "color": "past", "learned": true, "lines": [
+    {"id": "did", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Did", "play?"], "yes": ["played"], "no": ["didn’t play"]}]}
+ ]},
+{"id": "be", "title": "To be – бути", "text": "Замість happy можна поставити інше слово: sad, at home, at school.",
+ "times": [
+  {"name": "Майбутнє", "color": "future", "learned": false, "lines": [
+    {"id": "willbe", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Will", "be happy?"], "yes": ["will be happy"], "no": ["will not be happy"]}]},
+  {"name": "Теперішнє", "color": "now", "learned": true, "lines": [
+    {"id": "am", "who": ["I"], "ask": ["Am", "happy?"], "yes": ["am happy"], "no": ["am not happy"]},
+    {"id": "is", "who": ["he", "she", "it"], "ask": ["Is", "happy?"], "yes": ["is happy"], "no": ["isn’t happy"]},
+    {"id": "are", "who": ["you", "we", "they"], "ask": ["Are", "happy?"], "yes": ["are happy"], "no": ["aren’t happy"]}]},
+  {"name": "Минуле", "color": "past", "learned": true, "lines": [
+    {"id": "was", "who": ["I", "he", "she", "it"], "ask": ["Was", "happy?"], "yes": ["was happy"], "no": ["wasn’t happy"]},
+    {"id": "were", "who": ["you", "we", "they"], "ask": ["Were", "happy?"], "yes": ["were happy"], "no": ["weren’t happy"]}]}
+ ]}
+],
+"tables": [
+{"id": "simple", "unit": 1, "title": "Що робимо зазвичай", "text": "Так говоримо про те, що робимо завжди або часто.",
+ "red": ["do.ask", "does.ask", "do.no", "does.no"], "note": "Do і does питають, don’t і doesn’t кажуть «ні». Дієслово після них просте, без -s.",
+ "yellow": ["does.yes"], "note2": "Після he, she, it у реченні з плюсом додаємо -s.",
+ "times": [{"name": "Теперішнє: зазвичай", "color": "now", "learned": true, "lines": [
+  {"id": "do", "who": ["I", "you", "we", "they"], "ask": ["Do", "{v}?"], "yes": ["{v}"], "no": ["don’t {v}"]},
+  {"id": "does", "who": ["he", "she", "it"], "ask": ["Does", "{v}?"], "yes": ["{s}"], "no": ["doesn’t {v}"]}]}]},
+{"id": "continuous", "unit": 1, "title": "Що робимо просто зараз", "text": "Так говоримо про те, що відбувається зараз. Підказка: now.",
+ "red": ["am.ask", "is.ask", "are.ask", "am.no", "is.no", "are.no"], "note": "Щоб запитати, ставимо am, is, are на початок. Щоб сказати «ні», додаємо not.",
+ "yellow": ["am.yes", "is.yes", "are.yes"], "note2": "Беремо am, is або are і дієслово з -ing.",
+ "times": [{"name": "Теперішнє: просто зараз", "color": "now", "learned": true, "lines": [
+  {"id": "am", "who": ["I"], "ask": ["Am", "{ing}?"], "yes": ["am {ing}"], "no": ["am not {ing}"]},
+  {"id": "is", "who": ["he", "she", "it"], "ask": ["Is", "{ing}?"], "yes": ["is {ing}"], "no": ["isn’t {ing}"]},
+  {"id": "are", "who": ["you", "we", "they"], "ask": ["Are", "{ing}?"], "yes": ["are {ing}"], "no": ["aren’t {ing}"]}]}]},
+{"id": "spelling", "unit": 1, "title": "Як додати -s", "text": "Буква перед закінченням підказує, що додати.",
+ "redColumn": 2, "note": "Так змінюється дієслово після he, she, it.",
+ "head": ["Коли", "I, you, we, they", "he, she, it"],
+ "rows": [
+  ["зазвичай + s", "read", "reads"],
+  ["після sh, ch, s, x + es", "wash", "washes"],
+  ["після o + es", "go", "goes"],
+  ["приголосна + y: y → ies", "study", "studies"],
+  ["голосна + y: + s", "play", "plays"]
+ ]},
+{"id": "often", "unit": 2, "title": "Як часто", "text": "Always, usually, sometimes, hardly ever, never відповідають на запитання «як часто?».",
+ "redColumn": 1, "note": "Ці слова стоять перед дієсловом.",
+ "head": ["Скільки", "Слово", "Приклад"],
+ "rows": [
+  ["завжди ●●●●", "always", "I always make my bed."],
+  ["зазвичай ●●●○", "usually", "Dad usually washes up."],
+  ["іноді ●●○○", "sometimes", "We sometimes play chess."],
+  ["майже ніколи ●○○○", "hardly ever", "He hardly ever dusts."],
+  ["ніколи ○○○○", "never", "The cat never tidies up."]
+ ]},
+{"id": "times", "unit": 2, "title": "Скільки разів", "text": "Так відповідаємо на запитання How often…?",
+ "redRows": [0, 1], "note": "Один раз – once, двічі – twice. Далі просто: three times, four times.",
+ "head": ["Разів", "На день", "На тиждень", "На місяць"],
+ "rows": [
+  ["1 раз", "once a day", "once a week", "once a month"],
+  ["2 рази", "twice a day", "twice a week", "twice a month"],
+  ["3 рази", "three times a day", "three times a week", "three times a month"]
+ ]},
+{"id": "be", "unit": 3, "title": "Зараз: am, is, are", "text": "Так говоримо про сьогодні: I am happy today. Підказки: today, now.",
+ "red": ["am.ask", "is.ask", "are.ask"], "note": "Щоб запитати, ставимо am, is, are на початок.",
+ "yellow": ["am.yes", "is.yes", "are.yes"], "note2": "I am, he is, you are: у кожного своє слово.",
+ "times": [{"name": "Теперішнє", "color": "now", "learned": true, "lines": [
+  {"id": "am", "who": ["I"], "ask": ["Am", "happy today?"], "yes": ["am happy today"], "no": ["am not happy today"]},
+  {"id": "is", "who": ["he", "she", "it"], "ask": ["Is", "happy today?"], "yes": ["is happy today"], "no": ["isn’t happy today"]},
+  {"id": "are", "who": ["you", "we", "they"], "ask": ["Are", "happy today?"], "yes": ["are happy today"], "no": ["aren’t happy today"]}]}]},
+{"id": "was", "unit": 3, "title": "Учора: was, were", "text": "Так говоримо про вчора: I was happy yesterday. Підказки: yesterday, last week.",
+ "red": ["was.ask", "were.ask"], "note": "Щоб запитати, ставимо was, were на початок.",
+ "yellow": ["was.yes", "were.yes"], "note2": "З I, he, she, it беремо was. З you, we, they беремо were.",
+ "times": [{"name": "Минуле", "color": "past", "learned": true, "lines": [
+  {"id": "was", "who": ["I", "he", "she", "it"], "ask": ["Was", "happy yesterday?"], "yes": ["was happy yesterday"], "no": ["wasn’t happy yesterday"]},
+  {"id": "were", "who": ["you", "we", "they"], "ask": ["Were", "happy yesterday?"], "yes": ["were happy yesterday"], "no": ["weren’t happy yesterday"]}]}]},
+{"id": "past", "unit": 3, "title": "Що робили вчора: did, -ed", "text": "Так говоримо про вчора.",
+ "red": ["did.ask", "did.no"], "note": "Did питає, didn’t каже «ні». Дієслово після них просте, без -ed.",
+ "yellow": ["did.yes"], "note2": "У реченні з плюсом додаємо -ed. Форма однакова для всіх.",
+ "times": [{"name": "Минуле", "color": "past", "learned": true, "lines": [
+  {"id": "did", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Did", "{v}?"], "yes": ["{ed}"], "no": ["didn’t {v}"]}]}]},
+{"id": "ed", "unit": 3, "title": "Як додати -ed", "text": "Буква в кінці дієслова підказує, що додати.",
+ "redColumn": 2, "color": "past", "note": "Так змінюється дієслово, коли говоримо про вчора.",
+ "head": ["Коли", "Зазвичай", "Учора"],
+ "rows": [
+  ["зазвичай + ed", "watch", "watched"],
+  ["після e + d", "live", "lived"],
+  ["приголосна + y: y → ied", "study", "studied"],
+  ["голосна + y: + ed", "play", "played"]
+ ]},
+{"id": "questions", "unit": 3, "title": "Слова-питання", "text": "Слово-питання підказує, про що питають.",
+ "redColumn": 1, "note": "Слово-питання завжди стоїть на початку.",
+ "head": ["Про що", "Слово", "Приклад"],
+ "rows": [
+  ["що, який", "What", "What was the weather like?"],
+  ["хто", "Who", "Who were you with?"],
+  ["де", "Where", "Where were you yesterday?"],
+  ["коли", "When", "When was the film?"],
+  ["як часто", "How often", "How often do you play chess?"]
+ ]},
+{"id": "place", "unit": 3, "title": "Де це", "text": "Кажемо, де стоїть будинок.",
+ "redColumn": 1, "note": "Слово місця стоїть після is: The bank is next to the café.",
+ "head": ["Де", "Слово", "Приклад"],
+ "rows": [
+  ["поруч із", "next to", "The bank is next to the café."],
+  ["навпроти", "opposite", "The library is opposite the park."],
+  ["позаду", "behind", "The bus stop is behind the hospital."],
+  ["між", "between", "The cinema is between the bank and the café."]
+ ]},
+{"id": "my", "unit": 3, "title": "Хто і чий", "text": "Перше слово каже, хто. Друге каже, чий.",
+ "redColumn": 1, "note": "Слово «чий» стоїть перед предметом: my room.",
+ "head": ["Хто", "Чий", "Приклад"],
+ "rows": [
+  ["I", "my", "my room"],
+  ["you", "your", "your book"],
+  ["we", "our", "our cat"],
+  ["they", "their", "their tent"],
+  ["he", "his", "his hat"],
+  ["she", "her", "her uncle"],
+  ["it", "its", "its plate"]
+ ]},
+{"id": "some", "unit": 4, "title": "Є чи немає: some, any", "text": "Сир і суп не рахуємо, тому is. Оливки й печиво рахуємо, тому are.",
+ "redColumn": 1, "note": "Some кажемо лише тут, у реченні з плюсом. У питанні й коли чогось немає, беремо any.",
+ "head": ["?", "+", "–"],
+ "rows": [
+  ["Is there any cheese?", "There is some cheese.", "There isn’t any cheese."],
+  ["Is there any soup?", "There is some soup.", "There isn’t any soup."],
+  ["Are there any olives?", "There are some olives.", "There aren’t any olives."],
+  ["Are there any biscuits?", "There are some biscuits.", "There aren’t any biscuits."]
+ ]},
+{"id": "many", "unit": 4, "title": "Скільки: much, many", "text": "Оливки можна порахувати, а сир – ні.",
+ "redRows": [0, 2], "note": "Many беремо з тим, що рахуємо, much – з тим, що не рахуємо.",
+ "head": ["Про що", "Рахуємо", "Не рахуємо"],
+ "rows": [
+  ["скільки?", "How many olives are there?", "How much cheese is there?"],
+  ["багато", "There are a lot.", "There is a lot."],
+  ["небагато", "There aren’t many.", "There isn’t much."]
+ ]},
+{"id": "dishes", "unit": 4, "title": "Чашка, тарілка, пляшка", "text": "Чай чи воду поштучно не рахуємо, тому рахуємо посуд.",
+ "redColumn": 2, "note": "Коли посуду два або більше, додаємо -s до нього, а не до чаю: two cups of tea.",
+ "head": ["Посуд", "Один", "Два"],
+ "rows": [
+  ["чашка", "a cup of tea", "two cups of tea"],
+  ["тарілка", "a plate of pasta", "two plates of pasta"],
+  ["пляшка", "a bottle of water", "two bottles of water"]
+ ]}
+]
+}

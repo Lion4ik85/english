@@ -1,0 +1,57 @@
+[
+{"unit": 1,
+ "games": [
+  {"title": "Предмети: з’єднай пари", "url": "https://wordwall.net/resource/23234765/academy-stars-3-unit-1-at-school"},
+  {"title": "Предмети: вікторина", "url": "https://wordwall.net/resource/8688764/academy-stars-3-unit-1at-school", "teacher": true},
+  {"title": "Предмети: пояснення англійською", "url": "https://wordwall.net/resource/28368817/english/academy-stars-3-unit-1-subjects"},
+  {"title": "Граматика: встав слово", "url": "https://wordwall.net/resource/22192031/academy-stars-3-unit-1-grammar"},
+  {"title": "Шкільні фрази: встав слово", "url": "https://wordwall.net/resource/9385451/academy-stars-3-unit1-chant", "teacher": true},
+  {"title": "Перший день у школі: вікторина", "url": "https://wordwall.net/resource/9298594/as-3-unit-1-reading", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig: School Play", "url": "https://www.youtube.com/watch?v=fYR1XlzGBDU", "compilation": true, "task": "Назви 3 дії: She’s singing. He’s running."}
+ ]},
+{"unit": 2,
+ "games": [
+  {"title": "Справи й дозвілля: знайди пару", "url": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2", "teacher": true},
+  {"title": "Слова: шибениця", "url": "https://wordwall.net/resource/36387708/as-3-unit-2-vocabulary"},
+  {"title": "Справи й дозвілля: вікторина", "url": "https://wordwall.net/resource/9385016/academy-stars-3-unit-2-quiz", "teacher": true},
+  {"title": "Справи й дозвілля: картки", "url": "https://wordwall.net/resource/5479922/english/as3-u2-chores", "teacher": true},
+  {"title": "Частини будинку: підпиши малюнок", "url": "https://wordwall.net/resource/9385873/academy-stars-3-unit-2-parts-of-a-house", "teacher": true},
+  {"title": "Дім: встав слово в текст", "url": "https://wordwall.net/resource/11070721/as3-u2-missing-words", "teacher": true},
+  {"title": "Як часто: склади речення", "url": "https://wordwall.net/resource/10451608/academy-stars3-unit-2-frequency-adverbs", "teacher": true},
+  {"title": "How often…? Крути колесо й відповідай", "url": "https://wordwall.net/resource/9386291/academy-stars-3-unit-2-how-often", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig: Peppa and George Tidy Their Room", "url": "https://www.youtube.com/watch?v=s9VoK_TiSvU", "compilation": true, "task": "Скажи, як часто ти це робиш: I sometimes tidy up."}
+ ]},
+{"unit": 3,
+ "games": [
+  {"title": "Місця в місті: вікторина", "url": "https://wordwall.net/resource/10555682/academy-stars-3-unit-3-around-town", "teacher": true},
+  {"title": "Місця: пошук слів", "url": "https://wordwall.net/resource/6097381/as3-unit-3-lesson-1"},
+  {"title": "Where, Who, When: з’єднай", "url": "https://wordwall.net/resource/67728177/english/academy-stars-3-unit-3"},
+  {"title": "was / were: гра Baamboozle", "url": "https://www.baamboozle.com/index.php/game/2465909"},
+  {"title": "Місця в місті: знайди пару", "url": "https://wordwall.net/resource/9441663/academy-stars-3-unit-3-around-town", "teacher": true},
+  {"title": "Які бувають люди: картки", "url": "https://wordwall.net/resource/7321217/english/as3-unit-3-personality", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig: The Library", "url": "https://www.youtube.com/watch?v=FCVNGa5vdOY", "compilation": true, "task": "Після перегляду: Where was Peppa? Who was she with?"},
+  {"title": "Пісня I Was, You Were", "url": "https://www.youtube.com/watch?v=KAsacxmPh1Q", "task": "Підспівуйте й піднімайте руку на was."},
+  {"title": "Where were the kids yesterday?", "url": "https://www.youtube.com/watch?v=Y6-gJvaagow", "task": "Повторюй речення за диктором."}
+ ]},
+{"unit": 4,
+ "games": [
+  {"title": "Усі слова: картки", "url": "https://wordwall.net/resource/74610090/academy-stars-3-unit-4-safari-adventure-all-words"},
+  {"title": "Граматика на LearnEnglish Kids (Британська Рада)", "url": "https://learnenglishkids.britishcouncil.org/grammar-vocabulary/grammar-practice"},
+  {"title": "Усі слова: знайди пару", "url": "https://wordwall.net/resource/11670097/as3-unit-4-vocabulary", "teacher": true},
+  {"title": "Усі слова: вікторина", "url": "https://wordwall.net/resource/11670303/as3-unit-4-vocabulary-quiz", "teacher": true},
+  {"title": "Їжа: пошук слів", "url": "https://wordwall.net/resource/11667655/as3-unit-4-find-the-words", "teacher": true},
+  {"title": "Рахуємо чи не рахуємо: розклади слова", "url": "https://wordwall.net/resource/11072136/as3-unit-4-countable-or-uncountable", "teacher": true},
+  {"title": "How much чи How many: влуч у слово", "url": "https://wordwall.net/resource/6231033/as3-u4-how-much-how-many", "teacher": true},
+  {"title": "Що взяти на Північний полюс", "url": "https://wordwall.net/resource/11666908/as3-unit4-a-north-pole-adventure", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig Makes a Pizza", "url": "https://www.youtube.com/watch?v=FXfOXsGs5LU", "compilation": true, "task": "Склади свою піцу: There are some olives. There isn’t any tuna."},
+  {"title": "Peppa Pig: Shopping", "url": "https://www.youtube.com/watch?v=96YlibcnTxU", "compilation": true, "task": "Запитай: How much? How many?"}
+ ]}
+]

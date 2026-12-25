@@ -1,0 +1,895 @@
+// Створено tools/build-data.ps1 з data/*.json. Не редагуйте вручну.
+window.SITE_DATA = {
+"lessons": [
+{
+"unit": 1,
+"name": "У школі",
+"rules": [
+  {"title": "Завжди чи зараз?",
+   "map": [{"table": "verb", "red": ["do.yes", "does.yes"], "note": "Звична дія: просто дієслово, а для he, she, it – із -s."}, {"table": "be", "red": ["am.yes", "is.yes", "are.yes"], "word": ["playing", "playing"], "unlearned": ["past"], "note": "Дія зараз: am, is, are і дієслово з -ing: He is playing."}],
+   "text": "Звичну дію кажемо просто: play. Для he, she, it додаємо -s: plays. Якщо дія відбувається просто зараз, беремо am / is / are і дієслово з -ing: is playing.",
+   "hint": "Підказки. Звична дія: always, every day, on Mondays. Зараз: now, Look!",
+   "examples": [
+     ["I play chess every day.", "Я граю в шахи щодня."],
+     ["She plays chess on Mondays.", "Вона грає в шахи щопонеділка."],
+     ["Look! She is playing chess now.", "Дивись! Вона зараз грає в шахи."],
+     ["Tom reads comics every evening.", "Том читає комікси щовечора."],
+     ["We are reading now.", "Ми зараз читаємо."]
+   ]},
+  {"title": "Як додати -s",
+   "map": [{"table": "verb", "red": ["does.yes"], "note": "Буква -s з’являється лише тут."}],
+   "text": "Зазвичай просто -s: read – reads. Після sh, ch, s, x та o додаємо -es: wash – washes, go – goes. Якщо перед y стоїть приголосна, y змінюється на -ies: study – studies.",
+   "examples": [
+     ["He goes to school at eight.", "Він іде до школи о восьмій."],
+     ["Mum washes the car.", "Мама миє машину."],
+     ["Anna studies English.", "Анна вивчає англійську."]
+   ]},
+  {"title": "Запитання і «ні»",
+   "map": [{"table": "verb", "red": ["do.ask", "does.ask", "do.no", "does.no"], "note": "Питаємо з do, does. Кажемо «ні» з don’t, doesn’t."}],
+   "text": "Про звичну дію питаємо з do, а для he, she, it – з does. Кажемо «ні»: don’t або doesn’t. Після does і doesn’t буква -s уже не потрібна.",
+   "examples": [
+     ["Do you like maths?", "Ти любиш математику?"],
+     ["Does he like art?", "Він любить малювання?"],
+     ["I don’t like soup.", "Я не люблю суп."],
+     ["She doesn’t play football.", "Вона не грає у футбол."]
+   ]},
+  {"title": "Good at: у мене добре виходить",
+   "map": [{"table": "be", "red": ["am.yes", "is.yes", "are.yes", "am.no", "is.no", "are.no"], "word": ["good at", "good at maths"], "note": "Good at стоїть після am, is, are: I am good at maths."}],
+   "text": "Кажемо good at, а якщо не виходить – not good at.",
+   "examples": [
+     ["I’m good at maths.", "У мене добре з математикою."],
+     ["He’s not good at art.", "У нього погано з малюванням."],
+     ["Are you good at PE?", "У тебе добре з фізкультурою?"]
+   ]},
+  {"title": "Що спочатку, що потім",
+   "text": "First – спочатку, then – потім, before – перед, after – після.",
+   "examples": [
+     ["First, I have English.", "Спочатку в мене англійська."],
+     ["Then I have music.", "Потім у мене музика."],
+     ["We wash our hands before lunch.", "Ми миємо руки перед обідом."],
+     ["I do my homework after school.", "Я роблю домашнє завдання після школи."]
+   ]}
+],
+"story": {"title": "Robo at school",
+  "lines": [
+    ["Robo is a school robot.", "Робо – шкільний робот."],
+    ["He always comes to school at eight o’clock.", "Він завжди приходить до школи о восьмій годині."],
+    ["First, he has maths. He is good at maths.", "Спочатку в нього математика. Математика в нього виходить добре."],
+    ["Then he has art. He isn’t good at art.", "Потім у нього малювання. Малювання виходить погано."],
+    ["His cats look like potatoes!", "Його коти схожі на картоплю!"],
+    ["After art, it is break time.", "Після малювання перерва."],
+    ["Look! The children are playing football now.", "Дивись! Діти зараз грають у футбол."],
+    ["Robo is playing too, but he is kicking an apple!", "Робо теж грає, але б’є по яблуку!"],
+    ["Everybody is laughing.", "Усі сміються."]
+  ],
+  "questions": [
+    {"question": "What is Robo good at?", "options": ["Maths", "Art", "Music"], "answer": "He is good at maths."},
+    {"question": "What do his cats look like?", "options": ["Potatoes", "Apples", "Robots"], "answer": "His cats look like potatoes!"},
+    {"question": "When is break time?", "options": ["After art", "Before maths", "Before school"], "answer": "After art, it is break time."},
+    {"question": "What is Robo kicking?", "options": ["An apple", "A ball", "A book"], "answer": "He is kicking an apple!"}
+  ]},
+"dialogue": {"title": "На уроці",
+  "lines": [
+    ["Teacher", "Good morning! What are you doing, Max?", "Доброго ранку! Що ти робиш, Максе?"],
+    ["Max", "I’m looking for my pen.", "Шукаю свою ручку."],
+    ["Teacher", "Is it under your book?", "Вона під твоєю книжкою?"],
+    ["Max", "Yes, it is! Thank you. Could you repeat the question, please?", "Так! Дякую. Повторіть, будь ласка, запитання."],
+    ["Teacher", "Of course. How do you say «перерва» in English?", "Звісно. Як англійською «перерва»?"],
+    ["Max", "Break time! Is that correct?", "Break time! Правильно?"],
+    ["Teacher", "Yes, well done!", "Так, молодець!"]
+  ]},
+"about": [
+  "I’m good at …",
+  "I’m not good at …",
+  "First, I have … Then I have …",
+  "On Mondays I …",
+  "Now I’m …"
+],
+"sounds": {"text": "ee та ea читаємо як довге «і»",
+  "words": [
+    ["three", "три"],
+    ["green", "зелений"],
+    ["sleep", "спати"],
+    ["clean", "чистий, чистити"],
+    ["read", "читати"],
+    ["teacher", "учитель"]
+  ]}
+},
+{
+"unit": 2,
+"name": "Удома разом",
+"rules": [
+  {"title": "Як часто?",
+   "map": [{"table": "verb", "red": ["do.yes", "does.yes"], "often": ["always", "usually", "sometimes", "hardly ever", "never"], "note": "Always – завжди, usually – зазвичай, sometimes – іноді, hardly ever – майже ніколи, never – ніколи. Ці слова стають між I, you, he та дієсловом: He always plays."}],
+   "text": "Always – завжди, usually – зазвичай, sometimes – іноді, hardly ever – майже ніколи, never – ніколи. Ці слова стоять перед дієсловом.",
+   "hint": "Для he та she не забуваємо -s: Dad always cooks. З am / is / are навпаки, слово стоїть після: I am always happy.",
+   "examples": [
+     ["I always make my bed.", "Я завжди застеляю ліжко."],
+     ["Dad usually washes up.", "Тато зазвичай миє посуд."],
+     ["We sometimes play chess.", "Ми іноді граємо в шахи."],
+     ["He hardly ever dusts.", "Він майже ніколи не витирає пил."],
+     ["The cat never tidies up.", "Кіт ніколи не прибирає."]
+   ]},
+  {"title": "How often…?",
+   "map": [{"table": "verb", "red": ["do.ask", "does.ask"], "ask": [{"word": "How often"}], "note": "How often – як часто. Ставимо перед do, does: How often do you play?"}],
+   "text": "Питаємо How often do you…? або How often does he…? Відповідаємо: once – один раз, twice – двічі, three times – тричі. Далі a day, a week або a month.",
+   "examples": [
+     ["How often do you clean your room?", "Як часто ти прибираєш кімнату?"],
+     ["Twice a week.", "Двічі на тиждень."],
+     ["How often does she watch a film?", "Як часто вона дивиться фільм?"],
+     ["Once a month.", "Раз на місяць."],
+     ["I brush my teeth twice a day.", "Я чищу зуби двічі на день."]
+   ]}
+],
+"story": {"title": "Pixel never helps",
+  "lines": [
+    ["Hi! I’m Nina. We live on the top floor.", "Привіт! Я Ніна. Ми живемо на верхньому поверсі."],
+    ["Mum always makes the beds in the morning.", "Мама завжди застеляє ліжка вранці."],
+    ["Dad usually washes up.", "Тато зазвичай миє посуд."],
+    ["My brother Leo sometimes sweeps the floor.", "Мій брат Лео іноді підмітає підлогу."],
+    ["I tidy up my room twice a week.", "Я прибираю у своїй кімнаті двічі на тиждень."],
+    ["And our cat Pixel? Pixel never helps!", "А наш кіт Піксель? Піксель ніколи не допомагає!"],
+    ["She hardly ever gets up before lunch.", "Вона майже ніколи не встає до обіду."],
+    ["On Saturdays we play chess.", "По суботах ми граємо в шахи."],
+    ["Pixel always sleeps on the chess board.", "Піксель завжди спить на шахівниці."]
+  ],
+  "questions": [
+    {"question": "Who usually washes up?", "options": ["Dad", "Mum", "Leo"], "answer": "Dad usually washes up."},
+    {"question": "How often does Nina tidy up her room?", "options": ["Twice a week", "Once a week", "Every day"], "answer": "I tidy up my room twice a week."},
+    {"question": "Who never helps?", "options": ["Pixel", "Leo", "Nina"], "answer": "Pixel never helps!"},
+    {"question": "Where does Pixel sleep on Saturdays?", "options": ["On the chess board", "On the roof", "In the basement"], "answer": "Pixel always sleeps on the chess board."}
+  ]},
+"dialogue": {"title": "Інтерв’ю про хатні справи",
+  "lines": [
+    ["Mia", "How often do you wash up?", "Як часто ти миєш посуд?"],
+    ["Sam", "Three times a week.", "Тричі на тиждень."],
+    ["Mia", "Do you make your bed?", "Ти застеляєш ліжко?"],
+    ["Sam", "Yes, I always make my bed. And you?", "Так, я завжди застеляю ліжко. А ти?"],
+    ["Mia", "I sometimes make my bed. I never dust!", "Я іноді застеляю. Я ніколи не витираю пил!"],
+    ["Sam", "What do you do in your free time?", "Що ти робиш у вільний час?"],
+    ["Mia", "I usually read comics.", "Зазвичай читаю комікси."]
+  ]},
+"about": [
+  "I always …",
+  "I usually …",
+  "I sometimes …",
+  "I never …",
+  "I … twice a week."
+],
+"sounds": {"text": "oa та ow часто читаємо як «оу»",
+  "words": [
+    ["coat", "пальто"],
+    ["boat", "човен"],
+    ["toast", "тост"],
+    ["yellow", "жовтий"],
+    ["window", "вікно"],
+    ["snow", "сніг"]
+  ]}
+},
+{
+"unit": 3,
+"name": "У місті",
+"rules": [
+  {"title": "Зараз чи вчора: was, were",
+   "map": [{"table": "be", "red": ["am.yes", "is.yes", "are.yes", "was.yes", "were.yes"], "note": "Зараз – am, is, are. Учора – was, were."}],
+   "text": "Про «зараз» кажемо am, is, are. Про «вчора» кажемо was або were. I, he, she, it – was. You, we, they – were.",
+   "hint": "Підказки минулого: yesterday – вчора, last week – минулого тижня.",
+   "examples": [
+     ["Today she is happy.", "Сьогодні вона весела."],
+     ["Yesterday she was sad.", "Учора вона була сумна."],
+     ["We are at home now.", "Ми зараз удома."],
+     ["We were at the cinema yesterday.", "Учора ми були в кінотеатрі."],
+     ["It was cold last week.", "Минулого тижня було холодно."]
+   ]},
+  {"title": "«Не був»: wasn’t, weren’t",
+   "map": [{"table": "be", "red": ["was.no", "were.no"], "note": "Учора й «ні»: wasn’t, weren’t."}],
+   "text": "Щоб сказати «ні», додаємо not: was not = wasn’t, were not = weren’t.",
+   "examples": [
+     ["I wasn’t at school on Sunday.", "У неділю я не був у школі."],
+     ["They weren’t at the bank.", "Вони не були в банку."],
+     ["Was he at the library? Yes, he was.", "Він був у бібліотеці? Так."],
+     ["Were you at the park? No, I wasn’t.", "Ти був у парку? Ні."]
+   ]},
+  {"title": "Where, Who, When, What",
+   "map": [{"table": "be", "red": ["was.ask", "were.ask"], "ask": [{"word": "Where", "end": "", "answer": "at home"}, {"word": "Who", "end": "with", "answer": "with Mia"}, {"word": "When", "end": "there", "answer": "there at ten"}, {"word": "What", "end": "like", "answer": "kind"}], "note": "Where – де, Who – хто, When – коли, What – що або який. Слово-питання ставимо перед was, were: Where were you?"}],
+   "text": "Where – де, Who – хто, When – коли, What – що або який. Після слова-питання одразу стоїть was або were.",
+   "examples": [
+     ["Where were you yesterday?", "Де ти був учора?"],
+     ["Who were you with?", "З ким ти був?"],
+     ["When was the film?", "Коли був фільм?"],
+     ["What was the weather like?", "Яка була погода?"]
+   ]},
+  {"title": "Де це?",
+   "text": "Next to – поруч із, opposite – навпроти, behind – позаду, between – між.",
+   "examples": [
+     ["The bank is next to the café.", "Банк поруч із кафе."],
+     ["The library is opposite the park.", "Бібліотека навпроти парку."],
+     ["The bus stop is behind the hospital.", "Зупинка позаду лікарні."],
+     ["The cinema is between the bank and the café.", "Кінотеатр між банком і кафе."]
+   ]},
+  {"title": "Правила в місті",
+   "text": "Щоб сказати «роби», починаємо з дієслова. «Не роби» – Don’t.",
+   "examples": [
+     ["Be quiet in the library.", "Будь тихим у бібліотеці."],
+     ["Be careful!", "Обережно!"],
+     ["Don’t run near the pool.", "Не бігай біля басейну."],
+     ["Wait at the bus stop.", "Чекай на зупинці."]
+   ]},
+  {"title": "Що робили вчора: -ed",
+   "map": [{"table": "verb", "red": ["did.yes"], "note": "Минуле: дієслово з -ed, однаково для всіх: I played, he played."}],
+   "text": "Щоб сказати, що робили вчора, додаємо до дієслова -ed: play – played, watch – watched. Форма однакова для всіх: I played, she played. Якщо перед y стоїть приголосна, y змінюється на -ied: study – studied.",
+   "hint": "Підказки минулого: yesterday, last week. Деякі дієслова, наприклад go, змінюються інакше. Їх вивчимо пізніше.",
+   "examples": [
+     ["Yesterday I played chess.", "Учора я грав у шахи."],
+     ["She watched a film yesterday.", "Учора вона дивилася фільм."],
+     ["We cleaned the room last week.", "Минулого тижня ми прибирали кімнату."],
+     ["Dad washed the car yesterday.", "Учора тато мив машину."],
+     ["Tom studied English yesterday.", "Учора Том вивчав англійську."]
+   ]},
+  {"title": "Did: питання і «ні»",
+   "map": [{"table": "verb", "red": ["did.ask", "did.no"], "note": "Питаємо з Did, кажемо «ні» з didn’t. Дієслово тут без -ed."}],
+   "text": "Про вчора питаємо з did. Кажемо «ні»: didn’t. Did однакове для всіх: I, you, he, she, they. Після did і didn’t закінчення -ed уже не потрібне.",
+   "hint": "Did уже показує минуле, тому дієслово просте: Did you play?",
+   "examples": [
+     ["Did you play chess yesterday?", "Ти грав учора в шахи?"],
+     ["Yes, I did.", "Так."],
+     ["No, I didn’t.", "Ні."],
+     ["Did she watch a film?", "Вона дивилася фільм?"],
+     ["I didn’t clean my room.", "Я не прибирав у своїй кімнаті."],
+     ["He didn’t help Mum yesterday.", "Учора він не допомагав мамі."]
+   ]}
+],
+"story": {"title": "Where is my hat?",
+  "lines": [
+    ["Uncle Tom is sad today. His red hat isn’t at home.", "Дядько Том сьогодні сумний. Його червоного капелюха немає вдома."],
+    ["“Where were you yesterday?” asks Mia.", "«Де ти був учора?» – питає Мія."],
+    ["“In the morning I was at the bank.", "«Уранці я був у банку."],
+    ["Then I was at the library. It was very quiet there.”", "Потім я був у бібліотеці. Там було дуже тихо»."],
+    ["“Who were you with?”", "«З ким ти був?»"],
+    ["“I was with Aunt Rosa. We were at the café in the afternoon.”", "«З тіткою Розою. Вдень ми були в кафе»."],
+    ["“What was the weather like?” “It was windy!”", "«Яка була погода?» – «Було вітряно!»"],
+    ["Mia looks at the big tree opposite the café.", "Мія дивиться на велике дерево навпроти кафе."],
+    ["The red hat is in the tree! A bird is sleeping in it.", "Червоний капелюх на дереві! У ньому спить пташка."]
+  ],
+  "questions": [
+    {"question": "Where was Uncle Tom in the morning?", "options": ["At the bank", "At the café", "At the cinema"], "answer": "In the morning I was at the bank."},
+    {"question": "Who was he with?", "options": ["Aunt Rosa", "Mia", "A bird"], "answer": "I was with Aunt Rosa."},
+    {"question": "What was the weather like?", "options": ["Windy", "Sunny", "Foggy"], "answer": "It was windy!"},
+    {"question": "Where is the hat now?", "options": ["In the tree", "At the library", "At home"], "answer": "The red hat is in the tree!"}
+  ]},
+"dialogue": {"title": "Як пройти?",
+  "lines": [
+    ["Leo", "Excuse me! Where’s the library?", "Перепрошую! Де бібліотека?"],
+    ["Ann", "It’s next to the supermarket.", "Поруч із супермаркетом."],
+    ["Leo", "And where’s the supermarket?", "А де супермаркет?"],
+    ["Ann", "It’s opposite the train station.", "Навпроти вокзалу."],
+    ["Leo", "Thank you! You are very kind.", "Дякую! Ви дуже добрі."],
+    ["Ann", "You’re welcome. Be careful, the road is busy!", "Будь ласка. Обережно, на дорозі багато машин!"]
+  ]},
+"about": [
+  "Yesterday I was …",
+  "I was with …",
+  "The weather was …",
+  "Today I am …",
+  "My … is next to …"
+],
+"sounds": {"text": "oo та ue часто читаємо як довге «у»",
+  "words": [
+    ["moon", "місяць"],
+    ["spoon", "ложка"],
+    ["school", "школа"],
+    ["blue", "синій"],
+    ["glue", "клей"],
+    ["true", "правдивий"]
+  ]}
+},
+{
+"unit": 4,
+"name": "Сафарі та їжа",
+"rules": [
+  {"title": "Рахуємо чи не рахуємо?",
+   "text": "Оливки можна порахувати: one olive, two olives. Воду, сир чи суп поштучно не рахуємо. Якщо рахуємо і їх багато – there are. Якщо не рахуємо – there is.",
+   "examples": [
+     ["There are two olives.", "Є дві оливки."],
+     ["There is soup in the pot.", "У каструлі є суп."],
+     ["There are five biscuits on the plate.", "На тарілці п’ять печив."],
+     ["There is water in the bottle.", "У пляшці є вода."]
+   ]},
+  {"title": "Some чи any?",
+   "text": "У звичайному реченні кажемо some – трохи, кілька. У запитанні та в «ні» кажемо any.",
+   "hint": "Some – плюс. Any – мінус і питання.",
+   "examples": [
+     ["There is some cheese.", "Є трохи сиру."],
+     ["There are some peppers.", "Є кілька перців."],
+     ["There isn’t any tea.", "Чаю немає."],
+     ["There aren’t any mushrooms.", "Грибів немає."],
+     ["Is there any juice?", "Чи є сік?"],
+     ["Are there any biscuits?", "Чи є печиво?"]
+   ]},
+  {"title": "Much чи many?",
+   "text": "Обидва означають «скільки» або «багато». Many – для того, що рахуємо. Much – для того, що не рахуємо.",
+   "hint": "Слово закінчується на -s? Тоді many і are. Немає -s? Тоді much і is.",
+   "examples": [
+     ["How many olives are there?", "Скільки там оливок?"],
+     ["There are a lot.", "Багато."],
+     ["How much spinach is there?", "Скільки там шпинату?"],
+     ["There isn’t much.", "Небагато."],
+     ["There aren’t many.", "Небагато (про те, що рахуємо)."]
+   ]},
+  {"title": "Чашка, тарілка, пляшка",
+   "text": "Щоб порахувати чай чи воду, рахуємо посуд: a cup of, a plate of, a bottle of.",
+   "examples": [
+     ["a cup of tea", "чашка чаю"],
+     ["two bottles of water", "дві пляшки води"],
+     ["a plate of pasta", "тарілка пасти"]
+   ]},
+  {"title": "Запрошуємо разом",
+   "text": "Let’s – «давай». Далі одразу дієслово.",
+   "examples": [
+     ["Let’s make a pizza!", "Давай приготуємо піцу!"],
+     ["Let’s go on safari!", "Давай поїдемо на сафарі!"]
+   ]}
+],
+"story": {"title": "Who is eating?",
+  "lines": [
+    ["Ben and Zoe are on safari. It is night.", "Бен і Зоя на сафарі. Ніч."],
+    ["They are in their tent. Ben is hungry.", "Вони в наметі. Бен голодний."],
+    ["“Is there any food in the backpack?” he asks.", "«У рюкзаку є якась їжа?» – питає він."],
+    ["“There is some cheese and there are some biscuits.”", "«Є трохи сиру і печиво»."],
+    ["“How many biscuits are there?” “There are a lot!”", "«Скільки там печива?» – «Багато!»"],
+    ["Crunch, crunch! “Ben, are you eating?” “No, I’m not!”", "Хрум, хрум! «Бене, ти їси?» – «Ні!»"],
+    ["Zoe takes the torch and looks at the plate.", "Зоя бере ліхтарик і дивиться на тарілку."],
+    ["There aren’t any biscuits now!", "Печива вже немає!"],
+    ["A small lizard is sitting on the plate. It is very happy.", "На тарілці сидить маленька ящірка. Вона дуже задоволена."]
+  ],
+  "questions": [
+    {"question": "Where are Ben and Zoe?", "options": ["In a tent", "In a café", "At school"], "answer": "They are in their tent."},
+    {"question": "What food is there in the backpack?", "options": ["Cheese and biscuits", "Soup and salad", "Pasta and tea"], "answer": "There is some cheese and there are some biscuits."},
+    {"question": "What does Zoe take?", "options": ["The torch", "The cup", "The bottle"], "answer": "Zoe takes the torch."},
+    {"question": "Who is on the plate?", "options": ["A lizard", "A leopard", "A cat"], "answer": "A small lizard is sitting on the plate."}
+  ]},
+"dialogue": {"title": "Готуємо салат",
+  "lines": [
+    ["Dad", "Let’s make a salad!", "Давай зробимо салат!"],
+    ["Eva", "Good idea! Are there any peppers?", "Гарна ідея! Є перець?"],
+    ["Dad", "Yes, there are. There are three peppers.", "Так. Є три перці."],
+    ["Eva", "How much cheese is there?", "Скільки є сиру?"],
+    ["Dad", "There isn’t much, but there are a lot of olives.", "Небагато, зате багато оливок."],
+    ["Eva", "Is there any tuna?", "А тунець є?"],
+    ["Dad", "No, there isn’t. The cat is very happy today!", "Немає. Кіт сьогодні дуже задоволений!"]
+  ]},
+"about": [
+  "In my fridge there is some …",
+  "There are some …",
+  "There isn’t any …",
+  "There aren’t any …",
+  "Let’s make …"
+],
+"sounds": {"text": "air та ear можна читати однаково, приблизно як «еа»",
+  "words": [
+    ["chair", "стілець"],
+    ["hair", "волосся"],
+    ["stairs", "сходи"],
+    ["bear", "ведмідь"],
+    ["pear", "груша"],
+    ["wear", "носити (одяг)"]
+  ]}
+}
+],
+"words": [
+{"id": "subjects", "unit": 1, "topic": "Шкільні предмети", "words": [
+  ["science", "ˈsaɪəns", "природничі науки", "🔬"],
+  ["English", "ˈɪŋɡlɪʃ", "англійська", "🔤"],
+  ["computer studies", "kəmˈpjuːtə ˈstʌdiz", "інформатика", "👩‍💻"],
+  ["music", "ˈmjuːzɪk", "музика", "🎵"],
+  ["maths", "mæθs", "математика", "🔢"],
+  ["social studies", "ˈsəʊʃl ˈstʌdiz", "суспільствознавство", "👥🌍"],
+  ["PE", "ˌpiː ˈiː", "фізкультура", "🤸"],
+  ["art", "ɑːt", "малювання", "🎨"]
+]},
+{"id": "school", "unit": 1, "topic": "У школі", "words": [
+  ["break time", "ˈbreɪk taɪm", "перерва", "🔔⚽"],
+  ["homework", "ˈhəʊmwɜːk", "домашнє завдання", "🏠📝"],
+  ["computer room", "kəmˈpjuːtə ruːm", "комп’ютерний клас", "🚪🖥️"],
+  ["music room", "ˈmjuːzɪk ruːm", "кабінет музики", "🚪🎹"],
+  ["difficult", "ˈdɪfɪkəlt", "важкий, складний", "🧩😖"],
+  ["laugh", "lɑːf", "сміятися", "😂"],
+  ["think", "θɪŋk", "думати", "🤔"]
+]},
+{"id": "order", "unit": 1, "topic": "Порядок", "words": [
+  ["first", "fɜːst", "спочатку, перший", "1️⃣"],
+  ["second", "ˈsekənd", "другий", "2️⃣"],
+  ["then", "ðen", "потім", ""],
+  ["before", "bɪˈfɔː", "до, перед", ""],
+  ["after", "ˈɑːftə", "після", ""]
+]},
+{"id": "chores", "unit": 2, "topic": "Хатні справи", "words": [
+  ["make the bed", "meɪk ðə bed", "застеляти ліжко", "🛏️"],
+  ["wash up", "wɒʃ ˈʌp", "мити посуд", "🧽🍽️"],
+  ["tidy up", "ˈtaɪdi ʌp", "прибирати, складати речі", "🧸📦"],
+  ["dust", "dʌst", "витирати пил", "img/dust.svg"],
+  ["clean", "kliːn", "чистити", "🧼✨"],
+  ["sweep the floor", "swiːp ðə flɔː", "підмітати підлогу", "🧹"]
+]},
+{"id": "freetime", "unit": 2, "topic": "Дозвілля", "words": [
+  ["read a comic", "riːd ə ˈkɒmɪk", "читати комікс", "🦸📖"],
+  ["watch a film", "wɒtʃ ə fɪlm", "дивитися фільм", "🍿📺"],
+  ["play chess", "pleɪ tʃes", "грати в шахи", "♟️"],
+  ["play computer games", "pleɪ kəmˈpjuːtə ɡeɪmz", "грати в комп’ютерні ігри", "🎮"]
+]},
+{"id": "home", "unit": 2, "topic": "Дім і сніданок", "words": [
+  ["basement", "ˈbeɪsmənt", "підвал", "img/basement.svg"],
+  ["roof", "ruːf", "дах", "img/roof.svg"],
+  ["lift", "lɪft", "ліфт", "🛗"],
+  ["top floor", "tɒp flɔː", "верхній поверх", "img/top-floor.svg"],
+  ["cereal", "ˈsɪəriəl", "пластівці", "🥣"],
+  ["toast", "təʊst", "тост", "img/toast.svg"]
+]},
+{"id": "often", "unit": 2, "topic": "Як часто", "words": [
+  ["always", "ˈɔːlweɪz", "завжди", ""],
+  ["usually", "ˈjuːʒuəli", "зазвичай", ""],
+  ["sometimes", "ˈsʌmtaɪmz", "іноді", ""],
+  ["hardly ever", "ˈhɑːdli ˈevə", "майже ніколи", ""],
+  ["never", "ˈnevə", "ніколи", ""],
+  ["once a month", "wʌns ə mʌnθ", "раз на місяць", ""],
+  ["twice a week", "twaɪs ə wiːk", "двічі на тиждень", ""],
+  ["three times a day", "θriː taɪmz ə deɪ", "тричі на день", ""]
+]},
+{"id": "places", "unit": 3, "topic": "Місця в місті", "words": [
+  ["café", "ˈkæfeɪ", "кафе", "☕🍰"],
+  ["train station", "ˈtreɪn ˌsteɪʃn", "вокзал", "🚉"],
+  ["cinema", "ˈsɪnəmə", "кінотеатр", "🎬"],
+  ["bus stop", "ˈbʌs stɒp", "автобусна зупинка", "🚏"],
+  ["shopping centre", "ˈʃɒpɪŋ ˌsentə", "торговий центр", "🛍️"],
+  ["swimming pool", "ˈswɪmɪŋ puːl", "басейн", "🏊"],
+  ["library", "ˈlaɪbrəri", "бібліотека", "📚"],
+  ["hospital", "ˈhɒspɪtl", "лікарня", "🏥"],
+  ["supermarket", "ˈsuːpəmɑːkɪt", "супермаркет", "🛒"],
+  ["bank", "bæŋk", "банк", "🏦"]
+]},
+{"id": "people", "unit": 3, "topic": "Які бувають люди", "words": [
+  ["careful", "ˈkeəfl", "обережний", "⚠️"],
+  ["kind", "kaɪnd", "добрий", "🤗"],
+  ["loud", "laʊd", "гучний", "📢"],
+  ["naughty", "ˈnɔːti", "неслухняний", "😜"],
+  ["patient", "ˈpeɪʃnt", "терплячий", "⏳🙂"],
+  ["quiet", "ˈkwaɪət", "тихий", "🤫"]
+]},
+{"id": "family", "unit": 3, "topic": "Сім’я", "words": [
+  ["aunt", "ɑːnt", "тітка", "👩"],
+  ["uncle", "ˈʌŋkl", "дядько", "👨"],
+  ["cousin", "ˈkʌzn", "двоюрідний брат або сестра", "🧒"],
+  ["parents", "ˈpeərənts", "батьки", "👫"],
+  ["grandparents", "ˈɡrænpeərənts", "бабуся й дідусь", "👵👴"]
+]},
+{"id": "weather", "unit": 3, "topic": "Погода", "words": [
+  ["cold", "kəʊld", "холодно", "🥶"],
+  ["warm", "wɔːm", "тепло", "🌡️🙂"],
+  ["hot", "hɒt", "спекотно", "🥵"],
+  ["sunny", "ˈsʌni", "сонячно", "☀️"],
+  ["raining", "ˈreɪnɪŋ", "іде дощ", "🌧️"],
+  ["foggy", "ˈfɒɡi", "туманно", "🌫️"],
+  ["cloudy", "ˈklaʊdi", "хмарно", "☁️"],
+  ["snowing", "ˈsnəʊɪŋ", "іде сніг", "🌨️"],
+  ["windy", "ˈwɪndi", "вітряно", "💨"]
+]},
+{"id": "food", "unit": 4, "topic": "Їжа", "words": [
+  ["soup", "suːp", "суп", "🍲"],
+  ["sandwich", "ˈsænwɪtʃ", "сендвіч", "🥪"],
+  ["tea", "tiː", "чай", "🫖"],
+  ["cheese", "tʃiːz", "сир", "🧀"],
+  ["biscuit", "ˈbɪskɪt", "печиво", "🍪"],
+  ["pasta", "ˈpæstə", "паста, макарони", "🍝"],
+  ["salad", "ˈsæləd", "салат", "🥗"],
+  ["mushrooms", "ˈmʌʃruːmz", "гриби", "🍄"],
+  ["olives", "ˈɒlɪvz", "оливки", "🫒"],
+  ["peppers", "ˈpepəz", "солодкі перці", "🫑"],
+  ["spinach", "ˈspɪnɪtʃ", "шпинат", "🥬"],
+  ["tuna", "ˈtjuːnə", "тунець", "🐟"]
+]},
+{"id": "dishes", "unit": 4, "topic": "Посуд", "words": [
+  ["plate", "pleɪt", "тарілка", "🍽️"],
+  ["cup", "kʌp", "чашка", "☕"],
+  ["bottle", "ˈbɒtl", "пляшка", "img/bottle.svg"]
+]},
+{"id": "safari", "unit": 4, "topic": "Сафарі", "words": [
+  ["backpack", "ˈbækpæk", "рюкзак", "🎒"],
+  ["leopard", "ˈlepəd", "леопард", "🐆"],
+  ["lizard", "ˈlɪzəd", "ящірка", "🦎"],
+  ["tent", "tent", "намет", "⛺"],
+  ["torch", "tɔːtʃ", "ліхтарик", "🔦"]
+]}
+],
+"grammar": [
+{"unit": 1, "rule": "1-1", "question": "He always ___ football on Mondays.", "options": ["plays", "is playing", "play"], "why": "Always – звична дія. Для he додаємо -s."},
+{"unit": 1, "rule": "1-1", "question": "Look! She ___ a book now.", "options": ["is reading", "reads", "read"], "why": "Now – дія просто зараз: is + -ing."},
+{"unit": 1, "rule": "1-1", "question": "We ___ to school every day.", "options": ["go", "are going", "goes"], "why": "Every day – звична дія. Для we без -s."},
+{"unit": 1, "rule": "1-1", "question": "They ___ music now.", "options": ["are playing", "play", "is playing"], "why": "Now і they: are + -ing."},
+{"unit": 1, "rule": "1-4", "question": "I’m good ___ maths.", "options": ["at", "in", "on"], "why": "Кажемо good at."},
+{"unit": 1, "rule": "1-1", "question": "What ___ you doing now?", "options": ["are", "do", "is"], "why": "Запитання про зараз: are you + -ing."},
+{"unit": 1, "rule": "1-2", "question": "My brother ___ TV every evening.", "options": ["watches", "watch", "is watching"], "why": "Every evening – звична дія. He watches."},
+{"unit": 1, "rule": "1-5", "question": "Break time is 11:00. Art is 11:30. Art is ___ break time.", "options": ["after", "before", "first"], "why": "11:30 пізніше, отже after – після."},
+{"unit": 2, "rule": "2-1", "question": "I love toast! I eat it every day. I ___ eat toast.", "options": ["always", "never", "hardly ever"], "why": "Кожен день – always."},
+{"unit": 2, "rule": "2-1", "question": "Dad doesn’t dust. He ___ dusts.", "options": ["never", "always", "usually"], "why": "Зовсім не робить – never."},
+{"unit": 2, "rule": "2-2", "question": "How ___ do you make your bed?", "options": ["often", "many", "much"], "why": "How often – як часто."},
+{"unit": 2, "rule": "2-2", "question": "Monday and Friday: I play chess ___ a week.", "options": ["twice", "once", "three times"], "why": "Два рази – twice."},
+{"unit": 2, "rule": "2-1", "question": "Choose the correct sentence.", "options": ["She sometimes washes up.", "She washes sometimes up.", "Sometimes she wash up."], "why": "Sometimes стоїть перед дієсловом, а для she потрібне -es."},
+{"unit": 2, "rule": "2-2", "question": "I clean the car one time a month. I clean it ___ a month.", "options": ["once", "twice", "never"], "why": "Один раз – once."},
+{"unit": 2, "rule": "2-2", "question": "How often ___ you watch a film?", "options": ["do", "are", "is"], "why": "How often do you…?"},
+{"unit": 2, "rule": "1-2", "question": "She ___ up her toys every day.", "options": ["tidies", "tidy", "is tidying"], "why": "She і every day: tidy → tidies."},
+{"unit": 3, "rule": "3-1", "question": "Yesterday she ___ sad.", "options": ["was", "is", "were"], "why": "Yesterday – минуле. She was."},
+{"unit": 3, "rule": "3-1", "question": "Today we ___ at the café.", "options": ["are", "were", "was"], "why": "Today – зараз. We are."},
+{"unit": 3, "rule": "3-1", "question": "Yesterday they ___ at the library.", "options": ["were", "was", "are"], "why": "Yesterday і they: were."},
+{"unit": 3, "rule": "3-3", "question": "___ were you on Saturday? – At the park.", "options": ["Where", "Who", "When"], "why": "Відповідь – місце, тому Where."},
+{"unit": 3, "rule": "3-3", "question": "___ were you with? – My uncle.", "options": ["Who", "What", "Where"], "why": "Відповідь – людина, тому Who."},
+{"unit": 3, "rule": "3-3", "question": "___ were you there? – In the afternoon.", "options": ["When", "Who", "What"], "why": "Відповідь – час, тому When."},
+{"unit": 3, "rule": "3-1", "question": "What ___ the weather like yesterday?", "options": ["was", "were", "is"], "why": "The weather – одне, минуле: was."},
+{"unit": 3, "rule": "3-1", "question": "Yesterday I ___ at the bank.", "options": ["was", "were", "am"], "why": "I was."},
+{"unit": 3, "rule": "3-6", "question": "Yesterday I ___ chess.", "options": ["played", "play", "plays"], "why": "Yesterday – минуле, тому додаємо -ed: played."},
+{"unit": 3, "rule": "3-6", "question": "She ___ a film last week.", "options": ["watched", "watches", "is watching"], "why": "Last week – минуле: watched."},
+{"unit": 3, "rule": "3-6", "question": "We ___ the car yesterday.", "options": ["washed", "wash", "are washing"], "why": "Yesterday – минуле: washed."},
+{"unit": 3, "rule": "3-6", "question": "Tom ___ English yesterday.", "options": ["studied", "studyed", "studies"], "why": "Перед y стоїть приголосна, тому y змінюється на -ied: studied."},
+{"unit": 3, "rule": "3-7", "question": "___ you play chess yesterday?", "options": ["Did", "Do", "Are"], "why": "Yesterday – минуле, тому питаємо з did."},
+{"unit": 3, "rule": "3-7", "question": "Did she ___ her room?", "options": ["clean", "cleaned", "cleans"], "why": "Після did дієслово просте, без -ed."},
+{"unit": 3, "rule": "3-7", "question": "I ___ play computer games yesterday.", "options": ["didn’t", "don’t", "doesn’t"], "why": "Yesterday і «ні»: didn’t."},
+{"unit": 3, "rule": "3-7", "question": "He didn’t ___ football yesterday.", "options": ["play", "played", "plays"], "why": "Після didn’t дієслово просте, без -ed."},
+{"unit": 4, "rule": "4-1", "question": "There ___ some water.", "options": ["is", "are", "aren’t"], "why": "Water не рахуємо, тому is."},
+{"unit": 4, "rule": "4-2", "question": "There are ___ olives.", "options": ["some", "any", "much"], "why": "Стверджувальне речення – some."},
+{"unit": 4, "rule": "4-2", "question": "There isn’t ___ cheese.", "options": ["any", "some", "many"], "why": "Заперечення – any."},
+{"unit": 4, "rule": "4-3", "question": "How ___ spinach is there?", "options": ["much", "many", "often"], "why": "Spinach не рахуємо – much."},
+{"unit": 4, "rule": "4-3", "question": "How ___ mushrooms are there?", "options": ["many", "much", "often"], "why": "Mushrooms рахуємо – many."},
+{"unit": 4, "rule": "4-2", "question": "Are there ___ biscuits?", "options": ["any", "much", "a"], "why": "Запитання – any."},
+{"unit": 4, "rule": "4-3", "question": "How much tuna ___ there?", "options": ["is", "are", "do"], "why": "How much… is there?"},
+{"unit": 4, "rule": "4-3", "question": "How many peppers are there? – There are a ___.", "options": ["lot", "much", "any"], "why": "A lot – багато."}
+],
+"plan": [
+{"date": "2026-12-26", "title": "Unit 1: слова", "words": "subjects,school",
+ "grammar": [
+  {"text": "Правило Good at: у мене добре виходить", "href": "unit.html?u=1#rule-4"}
+ ],
+ "tasks": [
+  {"text": "Історія Robo at school: слухати й читати вголос", "href": "unit.html?u=1#story"}
+ ],
+ "film": {"unit": 1, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
+{"date": "2026-12-27", "title": "Зараз чи завжди", "words": "order",
+ "grammar": [
+  {"text": "Урок Unit 1: перші три правила", "href": "unit.html?u=1#rules"},
+  {"text": "Правило «Що спочатку, що потім»", "href": "unit.html?u=1#rule-5"},
+  {"text": "Гра «Граматика», Unit 1", "href": "games.html?mode=gram&set=u1"}
+ ],
+ "film": {"unit": 1, "n": 1}},
+{"date": "2026-12-28", "title": "Unit 2: слова", "words": "chores,freetime,home",
+ "grammar": [
+  {"text": "Правило «Як часто?»", "href": "unit.html?u=2#rule-1"}
+ ],
+ "tasks": [
+  {"text": "Гра зі школи на Wordwall", "href": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2"},
+  {"text": "Історія Pixel never helps і питання до неї", "href": "unit.html?u=2#story"}
+ ],
+ "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
+{"date": "2026-12-29", "title": "Як часто", "words": "often",
+ "grammar": [
+  {"text": "Правило How often…?", "href": "unit.html?u=2#rule-2"},
+  {"text": "Гра «Склади речення», Unit 2", "href": "games.html?mode=sent&set=u2"}
+ ],
+ "tasks": [
+  {"text": "«Скажи про себе»: 5 речень", "href": "unit.html?u=2#about"}
+ ],
+ "film": {"unit": 2, "n": 1}},
+{"date": "2026-12-30", "title": "Перевірка Units 1–2", "words": "u1,u2",
+ "grammar": [
+  {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"}
+ ],
+ "tasks": [
+  {"text": "Гра «Перевірка», Units 1–2", "href": "games.html?mode=test&set=u1,u2"}
+ ],
+ "film": "choice"},
+{"date": "2026-12-31", "title": "Легкий день",
+ "tasks": [
+  {"text": "Одна гра на вибір", "href": "games.html"},
+  {"text": "Сказати рідним 3 речення англійською", "href": "unit.html?u=2#about"}
+ ],
+ "film": "choice"},
+{"date": "2027-01-01", "title": "Відпочинок",
+ "tasks": [
+  {"text": "Нічого не вчимо"}
+ ]},
+{"date": "2027-01-02", "title": "Unit 3: місто", "words": "places,people",
+ "grammar": [
+  {"text": "Правило «Де це?»", "href": "unit.html?u=3#rule-4"},
+  {"text": "Правила в місті", "href": "unit.html?u=3#rule-5"}
+ ],
+ "tasks": [
+  {"text": "Діалог «Як пройти?» в ролях", "href": "unit.html?u=3#dialogue"}
+ ],
+ "film": {"unit": 3, "n": 1}},
+{"date": "2027-01-03", "title": "Was, were", "words": "places,people",
+ "grammar": [
+  {"text": "Урок Unit 3: перші два правила", "href": "unit.html?u=3#rules"},
+  {"text": "Урок Unit 3: правила про did і -ed", "href": "unit.html?u=3#rule-6"},
+  {"text": "Гра «Граматика», Unit 3", "href": "games.html?mode=gram&set=u3"}
+ ],
+ "film": {"unit": 3, "n": 2}},
+{"date": "2027-01-04", "title": "Де ти був?", "words": "family,weather",
+ "grammar": [
+  {"text": "Правило Where, Who, When, What", "href": "unit.html?u=3#rule-3"}
+ ],
+ "tasks": [
+  {"text": "Історія Where is my hat? і питання до неї", "href": "unit.html?u=3#story"},
+  {"text": "«Скажи про себе»: де я був учора", "href": "unit.html?u=3#about"}
+ ],
+ "film": {"unit": 3, "n": 3}},
+{"date": "2027-01-05", "title": "Unit 4: їжа", "words": "food,dishes,safari",
+ "grammar": [
+  {"text": "Правило «Чашка, тарілка, пляшка»", "href": "unit.html?u=4#rule-4"}
+ ],
+ "film": {"unit": 4, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
+{"date": "2027-01-06", "title": "Some, any", "words": "food,dishes,safari",
+ "grammar": [
+  {"text": "Урок Unit 4: перші два правила", "href": "unit.html?u=4#rules"},
+  {"text": "Гра «Граматика», Unit 4", "href": "games.html?mode=gram&set=u4"}
+ ],
+ "tasks": [
+  {"text": "Зазирнути в холодильник: There is some…", "href": "unit.html?u=4#about"}
+ ],
+ "film": {"unit": 4, "n": 1}},
+{"date": "2027-01-07", "title": "Much, many", "words": "food,dishes,safari",
+ "grammar": [
+  {"text": "Правило «Much чи many?»", "href": "unit.html?u=4#rule-3"},
+  {"text": "Правило «Запрошуємо разом»", "href": "unit.html?u=4#rule-5"}
+ ],
+ "tasks": [
+  {"text": "Діалог «Готуємо салат» в ролях", "href": "unit.html?u=4#dialogue"},
+  {"text": "Історія Who is eating? і питання до неї", "href": "unit.html?u=4#story"}
+ ],
+ "film": {"unit": 4, "n": 2}},
+{"date": "2027-01-08", "title": "Підсумок", "words": "all",
+ "grammar": [
+  {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"}
+ ],
+ "tasks": [
+  {"text": "Гра «Перевірка», Units 3–4", "href": "games.html?mode=test&set=u3,u4"},
+  {"text": "Гра «Перевірка», усі слова", "href": "games.html?mode=test&set=all"},
+  {"text": "Порівняти з 30 грудня", "href": "games.html?mode=results"}
+ ],
+ "film": "choice"}
+],
+"links": [
+{"unit": 1,
+ "games": [
+  {"title": "Предмети: з’єднай пари", "url": "https://wordwall.net/resource/23234765/academy-stars-3-unit-1-at-school"},
+  {"title": "Предмети: вікторина", "url": "https://wordwall.net/resource/8688764/academy-stars-3-unit-1at-school", "teacher": true},
+  {"title": "Предмети: пояснення англійською", "url": "https://wordwall.net/resource/28368817/english/academy-stars-3-unit-1-subjects"},
+  {"title": "Граматика: встав слово", "url": "https://wordwall.net/resource/22192031/academy-stars-3-unit-1-grammar"},
+  {"title": "Шкільні фрази: встав слово", "url": "https://wordwall.net/resource/9385451/academy-stars-3-unit1-chant", "teacher": true},
+  {"title": "Перший день у школі: вікторина", "url": "https://wordwall.net/resource/9298594/as-3-unit-1-reading", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig: School Play", "url": "https://www.youtube.com/watch?v=fYR1XlzGBDU", "compilation": true, "task": "Назви 3 дії: She’s singing. He’s running."}
+ ]},
+{"unit": 2,
+ "games": [
+  {"title": "Справи й дозвілля: знайди пару", "url": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2", "teacher": true},
+  {"title": "Слова: шибениця", "url": "https://wordwall.net/resource/36387708/as-3-unit-2-vocabulary"},
+  {"title": "Справи й дозвілля: вікторина", "url": "https://wordwall.net/resource/9385016/academy-stars-3-unit-2-quiz", "teacher": true},
+  {"title": "Справи й дозвілля: картки", "url": "https://wordwall.net/resource/5479922/english/as3-u2-chores", "teacher": true},
+  {"title": "Частини будинку: підпиши малюнок", "url": "https://wordwall.net/resource/9385873/academy-stars-3-unit-2-parts-of-a-house", "teacher": true},
+  {"title": "Дім: встав слово в текст", "url": "https://wordwall.net/resource/11070721/as3-u2-missing-words", "teacher": true},
+  {"title": "Як часто: склади речення", "url": "https://wordwall.net/resource/10451608/academy-stars3-unit-2-frequency-adverbs", "teacher": true},
+  {"title": "How often…? Крути колесо й відповідай", "url": "https://wordwall.net/resource/9386291/academy-stars-3-unit-2-how-often", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig: Peppa and George Tidy Their Room", "url": "https://www.youtube.com/watch?v=s9VoK_TiSvU", "compilation": true, "task": "Скажи, як часто ти це робиш: I sometimes tidy up."}
+ ]},
+{"unit": 3,
+ "games": [
+  {"title": "Місця в місті: вікторина", "url": "https://wordwall.net/resource/10555682/academy-stars-3-unit-3-around-town", "teacher": true},
+  {"title": "Місця: пошук слів", "url": "https://wordwall.net/resource/6097381/as3-unit-3-lesson-1"},
+  {"title": "Where, Who, When: з’єднай", "url": "https://wordwall.net/resource/67728177/english/academy-stars-3-unit-3"},
+  {"title": "was / were: гра Baamboozle", "url": "https://www.baamboozle.com/index.php/game/2465909"},
+  {"title": "Місця в місті: знайди пару", "url": "https://wordwall.net/resource/9441663/academy-stars-3-unit-3-around-town", "teacher": true},
+  {"title": "Які бувають люди: картки", "url": "https://wordwall.net/resource/7321217/english/as3-unit-3-personality", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig: The Library", "url": "https://www.youtube.com/watch?v=FCVNGa5vdOY", "compilation": true, "task": "Після перегляду: Where was Peppa? Who was she with?"},
+  {"title": "Пісня I Was, You Were", "url": "https://www.youtube.com/watch?v=KAsacxmPh1Q", "task": "Підспівуйте й піднімайте руку на was."},
+  {"title": "Where were the kids yesterday?", "url": "https://www.youtube.com/watch?v=Y6-gJvaagow", "task": "Повторюй речення за диктором."}
+ ]},
+{"unit": 4,
+ "games": [
+  {"title": "Усі слова: картки", "url": "https://wordwall.net/resource/74610090/academy-stars-3-unit-4-safari-adventure-all-words"},
+  {"title": "Граматика на LearnEnglish Kids (Британська Рада)", "url": "https://learnenglishkids.britishcouncil.org/grammar-vocabulary/grammar-practice"},
+  {"title": "Усі слова: знайди пару", "url": "https://wordwall.net/resource/11670097/as3-unit-4-vocabulary", "teacher": true},
+  {"title": "Усі слова: вікторина", "url": "https://wordwall.net/resource/11670303/as3-unit-4-vocabulary-quiz", "teacher": true},
+  {"title": "Їжа: пошук слів", "url": "https://wordwall.net/resource/11667655/as3-unit-4-find-the-words", "teacher": true},
+  {"title": "Рахуємо чи не рахуємо: розклади слова", "url": "https://wordwall.net/resource/11072136/as3-unit-4-countable-or-uncountable", "teacher": true},
+  {"title": "How much чи How many: влуч у слово", "url": "https://wordwall.net/resource/6231033/as3-u4-how-much-how-many", "teacher": true},
+  {"title": "Що взяти на Північний полюс", "url": "https://wordwall.net/resource/11666908/as3-unit4-a-north-pole-adventure", "teacher": true}
+ ],
+ "films": [
+  {"title": "Peppa Pig Makes a Pizza", "url": "https://www.youtube.com/watch?v=FXfOXsGs5LU", "compilation": true, "task": "Склади свою піцу: There are some olives. There isn’t any tuna."},
+  {"title": "Peppa Pig: Shopping", "url": "https://www.youtube.com/watch?v=96YlibcnTxU", "compilation": true, "task": "Запитай: How much? How many?"}
+ ]}
+],
+"tables": {
+"verbs": [
+  ["play", "plays", "playing", "грати", "played"],
+  ["read", "reads", "reading", "читати"],
+  ["clean", "cleans", "cleaning", "чистити", "cleaned"],
+  ["sleep", "sleeps", "sleeping", "спати"],
+  ["go", "goes", "going", "іти"],
+  ["wash", "washes", "washing", "мити", "washed"],
+  ["study", "studies", "studying", "вивчати", "studied"],
+  ["watch", "watches", "watching", "дивитися", "watched"],
+  ["help", "helps", "helping", "допомагати", "helped"]
+],
+"why": {
+  "go": "Дієслово go закінчується на o. Після o додаємо не -s, а -es: go – goes. Так само do – does. Це не виняток, а правило.",
+  "wash": "Дієслово wash закінчується на sh. Після sh, ch, s, x саму -s важко вимовити, тому додаємо -es: wash – washes.",
+  "watch": "Дієслово watch закінчується на ch. Після sh, ch, s, x саму -s важко вимовити, тому додаємо -es: watch – watches.",
+  "study": "У дієслові study перед y стоїть приголосна. Тоді y змінюється на -ies: study – studies."
+},
+"maps": [
+{"id": "verb", "title": "Звичайне дієслово", "text": "Замість play можна поставити інше дієслово.",
+ "extra": [
+  {"title": "Питальні слова", "red": ["do.ask", "does.ask", "did.ask"],
+   "note": "What – що, Where – де, When – коли, Who – хто, Why – чому, How often – як часто. Питальне слово ставимо перед do, does, did. Who і with разом означають «з ким»: Who do you play with? For fun – заради розваги.",
+   "ask": [
+    {"word": "What", "after": "chess"},
+    {"word": "Where", "after": "at school"},
+    {"word": "When", "after": "on Mondays"},
+    {"word": "Who", "end": "with", "after": "with Mia"},
+    {"word": "Why", "after": "for fun"},
+    {"word": "How often", "after": "twice a week"}
+   ]}
+ ],
+ "times": [
+  {"name": "Майбутнє", "color": "future", "learned": false, "lines": [
+    {"id": "will", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Will", "play?"], "yes": ["will play"], "no": ["will not play"]}]},
+  {"name": "Теперішнє", "color": "now", "learned": true, "lines": [
+    {"id": "do", "who": ["I", "you", "we", "they"], "ask": ["Do", "play?"], "yes": ["play"], "no": ["don’t play"]},
+    {"id": "does", "who": ["he", "she", "it"], "ask": ["Does", "play?"], "yes": ["plays"], "no": ["doesn’t play"]}]},
+  {"name": "Минуле", "color": "past", "learned": true, "lines": [
+    {"id": "did", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Did", "play?"], "yes": ["played"], "no": ["didn’t play"]}]}
+ ]},
+{"id": "be", "title": "To be – бути", "text": "Замість happy можна поставити інше слово: sad, at home, at school.",
+ "times": [
+  {"name": "Майбутнє", "color": "future", "learned": false, "lines": [
+    {"id": "willbe", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Will", "be happy?"], "yes": ["will be happy"], "no": ["will not be happy"]}]},
+  {"name": "Теперішнє", "color": "now", "learned": true, "lines": [
+    {"id": "am", "who": ["I"], "ask": ["Am", "happy?"], "yes": ["am happy"], "no": ["am not happy"]},
+    {"id": "is", "who": ["he", "she", "it"], "ask": ["Is", "happy?"], "yes": ["is happy"], "no": ["isn’t happy"]},
+    {"id": "are", "who": ["you", "we", "they"], "ask": ["Are", "happy?"], "yes": ["are happy"], "no": ["aren’t happy"]}]},
+  {"name": "Минуле", "color": "past", "learned": true, "lines": [
+    {"id": "was", "who": ["I", "he", "she", "it"], "ask": ["Was", "happy?"], "yes": ["was happy"], "no": ["wasn’t happy"]},
+    {"id": "were", "who": ["you", "we", "they"], "ask": ["Were", "happy?"], "yes": ["were happy"], "no": ["weren’t happy"]}]}
+ ]}
+],
+"tables": [
+{"id": "simple", "unit": 1, "title": "Що робимо зазвичай", "text": "Так говоримо про те, що робимо завжди або часто.",
+ "red": ["do.ask", "does.ask", "do.no", "does.no"], "note": "Do і does питають, don’t і doesn’t кажуть «ні». Дієслово після них просте, без -s.",
+ "yellow": ["does.yes"], "note2": "Після he, she, it у реченні з плюсом додаємо -s.",
+ "times": [{"name": "Теперішнє: зазвичай", "color": "now", "learned": true, "lines": [
+  {"id": "do", "who": ["I", "you", "we", "they"], "ask": ["Do", "{v}?"], "yes": ["{v}"], "no": ["don’t {v}"]},
+  {"id": "does", "who": ["he", "she", "it"], "ask": ["Does", "{v}?"], "yes": ["{s}"], "no": ["doesn’t {v}"]}]}]},
+{"id": "continuous", "unit": 1, "title": "Що робимо просто зараз", "text": "Так говоримо про те, що відбувається зараз. Підказка: now.",
+ "red": ["am.ask", "is.ask", "are.ask", "am.no", "is.no", "are.no"], "note": "Щоб запитати, ставимо am, is, are на початок. Щоб сказати «ні», додаємо not.",
+ "yellow": ["am.yes", "is.yes", "are.yes"], "note2": "Беремо am, is або are і дієслово з -ing.",
+ "times": [{"name": "Теперішнє: просто зараз", "color": "now", "learned": true, "lines": [
+  {"id": "am", "who": ["I"], "ask": ["Am", "{ing}?"], "yes": ["am {ing}"], "no": ["am not {ing}"]},
+  {"id": "is", "who": ["he", "she", "it"], "ask": ["Is", "{ing}?"], "yes": ["is {ing}"], "no": ["isn’t {ing}"]},
+  {"id": "are", "who": ["you", "we", "they"], "ask": ["Are", "{ing}?"], "yes": ["are {ing}"], "no": ["aren’t {ing}"]}]}]},
+{"id": "spelling", "unit": 1, "title": "Як додати -s", "text": "Буква перед закінченням підказує, що додати.",
+ "redColumn": 2, "note": "Так змінюється дієслово після he, she, it.",
+ "head": ["Коли", "I, you, we, they", "he, she, it"],
+ "rows": [
+  ["зазвичай + s", "read", "reads"],
+  ["після sh, ch, s, x + es", "wash", "washes"],
+  ["після o + es", "go", "goes"],
+  ["приголосна + y: y → ies", "study", "studies"],
+  ["голосна + y: + s", "play", "plays"]
+ ]},
+{"id": "often", "unit": 2, "title": "Як часто", "text": "Always, usually, sometimes, hardly ever, never відповідають на запитання «як часто?».",
+ "redColumn": 1, "note": "Ці слова стоять перед дієсловом.",
+ "head": ["Скільки", "Слово", "Приклад"],
+ "rows": [
+  ["завжди ●●●●", "always", "I always make my bed."],
+  ["зазвичай ●●●○", "usually", "Dad usually washes up."],
+  ["іноді ●●○○", "sometimes", "We sometimes play chess."],
+  ["майже ніколи ●○○○", "hardly ever", "He hardly ever dusts."],
+  ["ніколи ○○○○", "never", "The cat never tidies up."]
+ ]},
+{"id": "times", "unit": 2, "title": "Скільки разів", "text": "Так відповідаємо на запитання How often…?",
+ "redRows": [0, 1], "note": "Один раз – once, двічі – twice. Далі просто: three times, four times.",
+ "head": ["Разів", "На день", "На тиждень", "На місяць"],
+ "rows": [
+  ["1 раз", "once a day", "once a week", "once a month"],
+  ["2 рази", "twice a day", "twice a week", "twice a month"],
+  ["3 рази", "three times a day", "three times a week", "three times a month"]
+ ]},
+{"id": "be", "unit": 3, "title": "Зараз: am, is, are", "text": "Так говоримо про сьогодні: I am happy today. Підказки: today, now.",
+ "red": ["am.ask", "is.ask", "are.ask"], "note": "Щоб запитати, ставимо am, is, are на початок.",
+ "yellow": ["am.yes", "is.yes", "are.yes"], "note2": "I am, he is, you are: у кожного своє слово.",
+ "times": [{"name": "Теперішнє", "color": "now", "learned": true, "lines": [
+  {"id": "am", "who": ["I"], "ask": ["Am", "happy today?"], "yes": ["am happy today"], "no": ["am not happy today"]},
+  {"id": "is", "who": ["he", "she", "it"], "ask": ["Is", "happy today?"], "yes": ["is happy today"], "no": ["isn’t happy today"]},
+  {"id": "are", "who": ["you", "we", "they"], "ask": ["Are", "happy today?"], "yes": ["are happy today"], "no": ["aren’t happy today"]}]}]},
+{"id": "was", "unit": 3, "title": "Учора: was, were", "text": "Так говоримо про вчора: I was happy yesterday. Підказки: yesterday, last week.",
+ "red": ["was.ask", "were.ask"], "note": "Щоб запитати, ставимо was, were на початок.",
+ "yellow": ["was.yes", "were.yes"], "note2": "З I, he, she, it беремо was. З you, we, they беремо were.",
+ "times": [{"name": "Минуле", "color": "past", "learned": true, "lines": [
+  {"id": "was", "who": ["I", "he", "she", "it"], "ask": ["Was", "happy yesterday?"], "yes": ["was happy yesterday"], "no": ["wasn’t happy yesterday"]},
+  {"id": "were", "who": ["you", "we", "they"], "ask": ["Were", "happy yesterday?"], "yes": ["were happy yesterday"], "no": ["weren’t happy yesterday"]}]}]},
+{"id": "past", "unit": 3, "title": "Що робили вчора: did, -ed", "text": "Так говоримо про вчора.",
+ "red": ["did.ask", "did.no"], "note": "Did питає, didn’t каже «ні». Дієслово після них просте, без -ed.",
+ "yellow": ["did.yes"], "note2": "У реченні з плюсом додаємо -ed. Форма однакова для всіх.",
+ "times": [{"name": "Минуле", "color": "past", "learned": true, "lines": [
+  {"id": "did", "who": ["I", "you", "we", "they", "he", "she", "it"], "ask": ["Did", "{v}?"], "yes": ["{ed}"], "no": ["didn’t {v}"]}]}]},
+{"id": "ed", "unit": 3, "title": "Як додати -ed", "text": "Буква в кінці дієслова підказує, що додати.",
+ "redColumn": 2, "color": "past", "note": "Так змінюється дієслово, коли говоримо про вчора.",
+ "head": ["Коли", "Зазвичай", "Учора"],
+ "rows": [
+  ["зазвичай + ed", "watch", "watched"],
+  ["після e + d", "live", "lived"],
+  ["приголосна + y: y → ied", "study", "studied"],
+  ["голосна + y: + ed", "play", "played"]
+ ]},
+{"id": "questions", "unit": 3, "title": "Слова-питання", "text": "Слово-питання підказує, про що питають.",
+ "redColumn": 1, "note": "Слово-питання завжди стоїть на початку.",
+ "head": ["Про що", "Слово", "Приклад"],
+ "rows": [
+  ["що, який", "What", "What was the weather like?"],
+  ["хто", "Who", "Who were you with?"],
+  ["де", "Where", "Where were you yesterday?"],
+  ["коли", "When", "When was the film?"],
+  ["як часто", "How often", "How often do you play chess?"]
+ ]},
+{"id": "place", "unit": 3, "title": "Де це", "text": "Кажемо, де стоїть будинок.",
+ "redColumn": 1, "note": "Слово місця стоїть після is: The bank is next to the café.",
+ "head": ["Де", "Слово", "Приклад"],
+ "rows": [
+  ["поруч із", "next to", "The bank is next to the café."],
+  ["навпроти", "opposite", "The library is opposite the park."],
+  ["позаду", "behind", "The bus stop is behind the hospital."],
+  ["між", "between", "The cinema is between the bank and the café."]
+ ]},
+{"id": "my", "unit": 3, "title": "Хто і чий", "text": "Перше слово каже, хто. Друге каже, чий.",
+ "redColumn": 1, "note": "Слово «чий» стоїть перед предметом: my room.",
+ "head": ["Хто", "Чий", "Приклад"],
+ "rows": [
+  ["I", "my", "my room"],
+  ["you", "your", "your book"],
+  ["we", "our", "our cat"],
+  ["they", "their", "their tent"],
+  ["he", "his", "his hat"],
+  ["she", "her", "her uncle"],
+  ["it", "its", "its plate"]
+ ]},
+{"id": "some", "unit": 4, "title": "Є чи немає: some, any", "text": "Сир і суп не рахуємо, тому is. Оливки й печиво рахуємо, тому are.",
+ "redColumn": 1, "note": "Some кажемо лише тут, у реченні з плюсом. У питанні й коли чогось немає, беремо any.",
+ "head": ["?", "+", "–"],
+ "rows": [
+  ["Is there any cheese?", "There is some cheese.", "There isn’t any cheese."],
+  ["Is there any soup?", "There is some soup.", "There isn’t any soup."],
+  ["Are there any olives?", "There are some olives.", "There aren’t any olives."],
+  ["Are there any biscuits?", "There are some biscuits.", "There aren’t any biscuits."]
+ ]},
+{"id": "many", "unit": 4, "title": "Скільки: much, many", "text": "Оливки можна порахувати, а сир – ні.",
+ "redRows": [0, 2], "note": "Many беремо з тим, що рахуємо, much – з тим, що не рахуємо.",
+ "head": ["Про що", "Рахуємо", "Не рахуємо"],
+ "rows": [
+  ["скільки?", "How many olives are there?", "How much cheese is there?"],
+  ["багато", "There are a lot.", "There is a lot."],
+  ["небагато", "There aren’t many.", "There isn’t much."]
+ ]},
+{"id": "dishes", "unit": 4, "title": "Чашка, тарілка, пляшка", "text": "Чай чи воду поштучно не рахуємо, тому рахуємо посуд.",
+ "redColumn": 2, "note": "Коли посуду два або більше, додаємо -s до нього, а не до чаю: two cups of tea.",
+ "head": ["Посуд", "Один", "Два"],
+ "rows": [
+  ["чашка", "a cup of tea", "two cups of tea"],
+  ["тарілка", "a plate of pasta", "two plates of pasta"],
+  ["пляшка", "a bottle of water", "two bottles of water"]
+ ]}
+]
+}
+};
