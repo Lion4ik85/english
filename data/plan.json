@@ -12,7 +12,7 @@
   {"text": "Завжди чи зараз, як додати -s, do і does: правила і вправи", "href": "games.html?mode=gram&set=u1&rule=1-1,1-2,1-3"},
   {"text": "Що спочатку, що потім: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-5"}
  ],
- "film": {"unit": 1, "n": 1}},
+ "film": {"unit": 1, "n": 2}},
 {"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель"], "title": "Unit 2: слова", "words": "chores,freetime,home",
  "grammar": [
   {"text": "Як часто: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-1"}
@@ -30,7 +30,7 @@
  "tasks": [
   {"text": "«Скажи про себе»: 5 речень", "href": "unit.html?u=2#about"}
  ],
- "film": {"unit": 2, "n": 1}},
+ "film": {"unit": 2, "n": 2}},
 {"date": "2026-12-30", "sticker": ["🦁", "a brave lion", "хоробрий лев"], "title": "Перевірка Units 1–2", "words": "u1,u2",
  "grammar": [
   {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"},
@@ -85,7 +85,7 @@
  "tasks": [
   {"text": "Зазирнути в холодильник: There is some…", "href": "unit.html?u=4#about"}
  ],
- "film": {"unit": 4, "n": 1}},
+ "film": {"unit": 4, "n": 3}},
 {"date": "2027-01-07", "sticker": ["🐆", "a fast leopard", "швидкий леопард"], "title": "Much, many", "words": "food,dishes,safari",
  "grammar": [
   {"text": "Much чи many, let’s: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-3,4-5"}

@@ -37,7 +37,7 @@ button, select, .btn {
   background: var(--card); border: 2px solid var(--line); border-radius: 14px; cursor: pointer; touch-action: manipulation;
 }
 .sun button, .sun .btn, .sun select { border-color: transparent; }
-@media (hover: hover) { button:hover:not(:disabled), .btn:hover, .unit:hover { border-color: var(--ink); } }
+@media (hover: hover) { button:hover:not(:disabled), .btn:hover { border-color: var(--ink); } }
 button:disabled { cursor: default; color: var(--ink); opacity: 1; }
 .go, .sun .go, .tabs [aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; margin: 14px 0 0; }
@@ -69,10 +69,6 @@ button:disabled { cursor: default; color: var(--ink); opacity: 1; }
 .count { margin-bottom: 6px; }
 .bar { display: block; height: 12px; max-width: 560px; background: var(--card); border: 2px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 14px; }
 .bar i { display: block; height: 100%; background: var(--ok); }
-.units { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
-.unit { display: block; padding: 14px 16px; border: 2px solid var(--line); border-radius: 14px; text-decoration: none; }
-.unit span { display: block; font-weight: 500; }
-.unit b { font-size: 21px; font-weight: 900; line-height: 1.2; }
 
 /* Рядки, що озвучуються */
 .ln, .word { display: block; width: 100%; min-height: 48px; padding: 8px 4px 8px 32px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; position: relative; line-height: 1.4; }
@@ -392,3 +388,9 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .duel { font-size: 20px; }
 .duel p { margin: 0 auto 4px; }
 .duel p:nth-child(2) b { margin-right: 14px; font-size: 28px; }
+
+/* План на головній */
+.plan { list-style: none; margin: 0; padding: 0; max-width: 680px; }
+.plan a { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border-bottom: 1px solid var(--line); line-height: 1.3; text-decoration: none; font-weight: 500; }
+.plan .state { color: var(--ok); font-weight: 900; }
+.plan [aria-current] { background: var(--card); border: 2px solid var(--ink); border-radius: 14px; }

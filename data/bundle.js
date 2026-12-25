@@ -668,7 +668,7 @@ window.SITE_DATA = {
   {"text": "Завжди чи зараз, як додати -s, do і does: правила і вправи", "href": "games.html?mode=gram&set=u1&rule=1-1,1-2,1-3"},
   {"text": "Що спочатку, що потім: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-5"}
  ],
- "film": {"unit": 1, "n": 1}},
+ "film": {"unit": 1, "n": 2}},
 {"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель"], "title": "Unit 2: слова", "words": "chores,freetime,home",
  "grammar": [
   {"text": "Як часто: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-1"}
@@ -686,7 +686,7 @@ window.SITE_DATA = {
  "tasks": [
   {"text": "«Скажи про себе»: 5 речень", "href": "unit.html?u=2#about"}
  ],
- "film": {"unit": 2, "n": 1}},
+ "film": {"unit": 2, "n": 2}},
 {"date": "2026-12-30", "sticker": ["🦁", "a brave lion", "хоробрий лев"], "title": "Перевірка Units 1–2", "words": "u1,u2",
  "grammar": [
   {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"},
@@ -741,7 +741,7 @@ window.SITE_DATA = {
  "tasks": [
   {"text": "Зазирнути в холодильник: There is some…", "href": "unit.html?u=4#about"}
  ],
- "film": {"unit": 4, "n": 1}},
+ "film": {"unit": 4, "n": 3}},
 {"date": "2027-01-07", "sticker": ["🐆", "a fast leopard", "швидкий леопард"], "title": "Much, many", "words": "food,dishes,safari",
  "grammar": [
   {"text": "Much чи many, let’s: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-3,4-5"}
@@ -774,7 +774,8 @@ window.SITE_DATA = {
   {"title": "Перший день у школі: вікторина", "url": "https://wordwall.net/resource/9298594/as-3-unit-1-reading", "teacher": true}
  ],
  "films": [
-  {"title": "Peppa Pig: School Play", "url": "https://www.youtube.com/watch?v=fYR1XlzGBDU", "compilation": true, "task": "Назви 3 дії: She’s singing. He’s running."}
+  {"title": "Peppa Pig: School Play", "url": "https://www.youtube.com/watch?v=fYR1XlzGBDU", "compilation": true, "task": "Назви 3 дії: She’s singing. He’s running."},
+  {"title": "Kipper: Cakes and Tails", "url": "https://www.youtube.com/watch?v=6oCYjefDpjs", "task": "Песик Кіппер і тістечка. 9 хвилин, без завдань: просто дивись і відпочивай."}
  ]},
 {"unit": 2,
  "games": [
@@ -788,7 +789,9 @@ window.SITE_DATA = {
   {"title": "How often…? Крути колесо й відповідай", "url": "https://wordwall.net/resource/9386291/academy-stars-3-unit-2-how-often", "teacher": true}
  ],
  "films": [
-  {"title": "Peppa Pig: Peppa and George Tidy Their Room", "url": "https://www.youtube.com/watch?v=s9VoK_TiSvU", "compilation": true, "task": "Скажи, як часто ти це робиш: I sometimes tidy up."}
+  {"title": "Peppa Pig: Peppa and George Tidy Their Room", "url": "https://www.youtube.com/watch?v=s9VoK_TiSvU", "compilation": true, "task": "Скажи, як часто ти це робиш: I sometimes tidy up."},
+  {"title": "Kipper: The Farm", "url": "https://www.youtube.com/watch?v=nYdtbD90W-c", "task": "Песик Кіппер на фермі. 9 хвилин, без завдань: просто дивись і відпочивай."},
+  {"title": "Kipper Gets a Visitor", "url": "https://www.youtube.com/watch?v=OIktUIEbbHA", "task": "До Кіппера приходить гість. 9 хвилин, без завдань: просто дивись і відпочивай."}
  ]},
 {"unit": 3,
  "games": [
@@ -802,7 +805,9 @@ window.SITE_DATA = {
  "films": [
   {"title": "Peppa Pig: The Library", "url": "https://www.youtube.com/watch?v=FCVNGa5vdOY", "compilation": true, "task": "Після перегляду: Where was Peppa? Who was she with?"},
   {"title": "Пісня I Was, You Were", "url": "https://www.youtube.com/watch?v=KAsacxmPh1Q", "task": "Підспівуйте й піднімайте руку на was."},
-  {"title": "Where were the kids yesterday?", "url": "https://www.youtube.com/watch?v=Y6-gJvaagow", "task": "Повторюй речення за диктором."}
+  {"title": "Where were the kids yesterday?", "url": "https://www.youtube.com/watch?v=Y6-gJvaagow", "task": "Повторюй речення за диктором."},
+  {"title": "Kipper: The Swimming Pool", "url": "https://www.youtube.com/watch?v=rD5RdBnGEuI", "task": "Песик Кіппер і басейн. 9 хвилин, без завдань: просто дивись і відпочивай."},
+  {"title": "Kipper: Big Owl’s Bath", "url": "https://www.youtube.com/watch?v=xGQ5Z-Pa9eI", "task": "Велика Сова купається. 9 хвилин, без завдань: просто дивись і відпочивай."}
  ]},
 {"unit": 4,
  "games": [
@@ -817,7 +822,8 @@ window.SITE_DATA = {
  ],
  "films": [
   {"title": "Peppa Pig Makes a Pizza", "url": "https://www.youtube.com/watch?v=FXfOXsGs5LU", "compilation": true, "task": "Склади свою піцу: There are some olives. There isn’t any tuna."},
-  {"title": "Peppa Pig: Shopping", "url": "https://www.youtube.com/watch?v=96YlibcnTxU", "compilation": true, "task": "Запитай: How much? How many?"}
+  {"title": "Peppa Pig: Shopping", "url": "https://www.youtube.com/watch?v=96YlibcnTxU", "compilation": true, "task": "Запитай: How much? How many?"},
+  {"title": "Kipper: The Camping Trip", "url": "https://www.youtube.com/watch?v=rO_yUb0w_QY", "task": "Песик Кіппер у поході з наметом. 9 хвилин, без завдань: просто дивись і відпочивай."}
  ]}
 ],
 "tables": {

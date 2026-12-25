@@ -67,18 +67,23 @@ App.page((data, main) => {
       ${test ? `<p>Остання перевірка: ${test.ok} з ${test.total}. <a href="games.html?mode=results">Усі результати</a></p>` : ''}`;
   }
 
+  function schedule() {
+    const days = App.days();
+    return `<h2>План</h2>
+      <ol class="plan">${plan.map(d => `<li><a href="plan.html#day-${d.date}"${d.date === today ? ' aria-current="date"' : ''}><span>${App.shortDate(d.date)}</span><b>${esc(d.title)}</b><span class="state">${days[d.date] ? '<span aria-hidden="true">✓</span><span class="vh">виконано</span>' : d.date === today ? 'сьогодні' : ''}</span></a></li>`).join('')}</ol>`;
+  }
+
   main.innerHTML = `<section class="sun"><div class="wrap" id="hero"></div><div class="wrap" id="prize" role="status"></div></section>
     <section class="soft"><div class="wrap" id="album"></div></section>
     <section><div class="wrap" id="progress"></div></section>
-    <section class="soft"><div class="wrap"><h2>Ігри</h2><p>Слова й правила з усіх юнітів.</p>${App.gameButtons('all')}</div></section>
-    <section><div class="wrap"><h2>Уроки</h2><p>Правила, історії та діалоги. Підручник не потрібен.</p>
-      <div class="units">${data.lessons.map(l => `<a class="unit" href="unit.html?u=${l.unit}"><span>Unit ${l.unit}</span><b>${esc(l.name)}</b></a>`).join('')}</div></div></section>`;
+    <section class="soft"><div class="wrap" id="plan"></div></section>`;
 
   const draw = () => {
     document.getElementById('hero').innerHTML = hero();
     document.getElementById('prize').innerHTML = prize();
     document.getElementById('album').innerHTML = album();
     document.getElementById('progress').innerHTML = progress();
+    document.getElementById('plan').innerHTML = schedule();
   };
   const fresh = App.earnStickers(data);
   draw();
