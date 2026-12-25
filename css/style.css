@@ -386,3 +386,9 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .clue { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 18px; }
 #stage .clue button { min-height: 44px; min-width: 44px; padding: 4px 9px; font-size: 17px; }
 .clue b { padding: 0 4px; color: var(--ok); }
+
+/* Картка досягнень і виклик */
+.card img { display: block; width: auto; max-width: 100%; max-height: calc(100vh - 210px); margin: 0 auto 12px; border-radius: 16px; }
+.duel { font-size: 20px; }
+.duel p { margin: 0 auto 4px; }
+.duel p:nth-child(2) b { margin-right: 14px; font-size: 28px; }

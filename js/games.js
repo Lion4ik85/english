@@ -23,6 +23,7 @@ App.page((data, main) => {
   select.innerHTML = sets.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('');
 
   let only = null; // вправи до окремих правил: games.html?mode=gram&set=u1&rule=1-1,1-2
+  let duel = null, played = []; // виклик друга з посилання; слова цієї гри, щоб кинути виклик
   let timer = 0; // відлік «Швидкої хвилинки»
   let mode = 'cards', q = [], n = 0, ok = 0, total = 0, wrong = [];
   const chosen = () => select.value.split(',');
@@ -58,10 +59,23 @@ App.page((data, main) => {
     const text = r => `${r.ok} з ${r.total}`;
     return `<div class="won">${App.starRow(App.stars(now))}</div>${was && mode !== 'cards' ? `<p>${better ? `<b>Новий рекорд!</b> Було ${text(was)}, стало ${text(now)}.` : part(now) === 1 ? 'Рекорд повторено!' : `Твій рекорд: ${text(was)}.`}</p>` : ''}<p>Усього зірок: <b>${App.allStars()}</b></p>`;
   }
+  // ---- Виклик друга
+  function versus({ ok: mine }) {
+    const { vs } = duel, title = mine > vs ? 'Твоя перемога! 🏆' : mine === vs ? 'Нічия! 🤝' : 'Цього разу друг попереду.';
+    return `<div class="duel"><p><b>${title}</b></p><p>Ти: <b>${mine}</b> Друг: <b>${vs}</b></p>${mine < vs ? '<p>Спробуй ще раз.</p>' : ''}</div>`;
+  }
+  function invite() {
+    S.innerHTML = `<div class="big">Тобі виклик!</div><p>Гра «${App.MODES.find(m => m[0] === mode)[1]}». Результат друга: <b>${duel.vs} з ${total}</b>. Слова в тебе будуть ті самі.</p>
+      <div class="row"><button type="button" class="go" id="accept">Прийняти виклик</button></div>`;
+    $('accept').onclick = () => { duel.on = true; GAMES[mode](); S.focus({ preventScroll: true }); S.scrollIntoView(); };
+  }
   function end(message, result, extra = '') {
-    if (result && result.total) extra = reward(result);
+    const dare = result && result.ok && App.canDuel(mode);
+    if (duel && result) extra = versus(result); // набір слів чужий, тому зірок за виклик немає
+    else if (result && result.total) extra = reward(result);
     const list = review(unique(wrong.filter(x => x.w).map(x => x.w)), unique(wrong.filter(x => x.rule).map(x => x.rule)));
-    S.innerHTML = `<div class="big">${message}</div>${extra}${list ? `<div class="review"><p>Варто повторити:</p>${list}</div>` : ''}${App.WORD_MODES.includes(mode) ? App.learned(data, select.value, 'Слова') : ''}<div class="row"><button type="button" class="go" id="again">Ще раз</button></div>`;
+    S.innerHTML = `<div class="big">${message}</div>${extra}${list ? `<div class="review"><p>Варто повторити:</p>${list}</div>` : ''}${App.WORD_MODES.includes(mode) && !duel ? App.learned(data, select.value, 'Слова') : ''}<div class="row"><button type="button" class="go" id="again">Ще раз</button>${dare ? `<button type="button" id="dare">${duel ? 'Відповісти викликом' : 'Кинути виклик другові'}</button>` : ''}</div>`;
+    if (dare) $('dare').onclick = () => App.sendDuel(allWords, { mode, set: select.value, vs: result.ok, words: played });
     $('again').onclick = () => start(true);
     S.focus({ preventScroll: true });
     S.scrollIntoView();
@@ -90,16 +104,18 @@ App.page((data, main) => {
     clearInterval(timer);
     n = 0; ok = 0; wrong = [];
     document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
-    store.set('en-ui', { set: select.value, mode });
-    try { history.replaceState(null, '', `?mode=${mode}&set=${select.value}${only ? `&rule=${only}` : ''}`); } catch (e) { /* file:// */ }
-    if (mode === 'gram') q = grammarTasks(12);
+    if (!duel) store.set('en-ui', { set: select.value, mode });
+    try { history.replaceState(null, '', duel ? `?${App.duelQuery(allWords, { ...duel, set: select.value })}` : `?mode=${mode}&set=${select.value}${only ? `&rule=${only}` : ''}`); } catch (e) { /* file:// */ }
+    if (duel) q = shuffle(duel.words);
+    else if (mode === 'gram') q = grammarTasks(12);
     else if (mode === 'read') q = units().flatMap(u => lesson(u).story.questions.map((x, i) => ({ ...x, story: lesson(u).story, first: i === 0 })));
     else if (mode === 'sent') q = shuffle(sentences()).slice(0, 8);
     else if (mode === 'test') q = shuffle([...grammarTasks(10), ...shuffle(pool()).slice(0, 10).map(w => ({ w }))]);
     else if (mode === 'cards') q = shuffle(pool());
     else q = freshFirst(shuffle(pool())).slice(0, mode === 'pairs' ? 6 : 10);
     total = q.length;
-    GAMES[mode]();
+    played = [...q];
+    if (duel && !duel.on) invite(); else GAMES[mode]();
     if (focus) { S.focus({ preventScroll: true }); S.scrollIntoView(); }
   }
   const turn = game => { n++; game(); S.focus({ preventScroll: true }); };
@@ -436,6 +452,7 @@ App.page((data, main) => {
     const done = Object.keys(best).filter(key => { try { return nameOf(key); } catch (e) { return false; } });
     S.innerHTML = `<div class="review"><h2>Зірки й рекорди</h2>
       <p>Усього зірок: <b>${App.allStars()}</b>. «Швидка хвилинка»: ${fastBest ? `<b>${wordsText(fastBest)}</b>` : 'рекорду ще немає'}.</p>
+      <p>${App.shareButton(data)}</p>
       ${done.length ? `<ul class="scores">${done.map(key => `<li><span>${esc(nameOf(key))}</span>${App.starRow(App.stars(best[key]))}</li>`).join('')}</ul>` : ''}
       <h2>Перевірки</h2>${tests.length ? `<ul class="scores">${tests.map(t =>
       `<li><span>${App.shortDate(t.date)}. ${esc(setOk(t.set) ? setName(t.set) : '')}</span><b>${t.ok} з ${t.total}</b><span class="bar" aria-hidden="true"><i style="width:${t.ok / t.total * 100}%"></i></span></li>`).join('')}</ul>` : '<p>Тут з’являться результати гри «Перевірка».</p>'}
@@ -444,8 +461,8 @@ App.page((data, main) => {
 
   const GAMES = { cards, quiz, pairs, build, gram: () => only ? gram() : showRules(), sent, read, test, fast, results };
 
-  $('tabs').onclick = e => { const m = e.target.dataset.m; if (m) { mode = m; only = null; start(true); } };
-  select.onchange = () => { only = null; if (mode === 'results') mode = 'cards'; start(false); };
+  $('tabs').onclick = e => { const m = e.target.dataset.m; if (m) { mode = m; only = duel = null; start(true); } };
+  select.onchange = () => { only = duel = null; if (mode === 'results') mode = 'cards'; start(false); };
 
   // ---- Початок: з адреси, інакше – остання гра
   const last = store.get('en-ui', {}), wantMode = App.param('mode'), wantSet = App.param('set');
@@ -455,6 +472,7 @@ App.page((data, main) => {
   mode = GAMES[wantMode] ? wantMode : GAMES[last.mode] ? last.mode : 'cards';
   const rules = (App.param('rule') || '').split(',').filter(id => data.grammar.some(g => g.rule === id));
   if (mode === 'gram' && rules.length) only = rules;
+  duel = App.readDuel(allWords);
   start(false);
   if (GAMES[wantMode]) requestAnimationFrame(() => S.scrollIntoView());
 });

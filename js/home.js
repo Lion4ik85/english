@@ -46,7 +46,8 @@ App.page((data, main) => {
       ${n ? '<p><b>Натисни на наліпку, і вона оживе.</b></p>' : ''}
       <div class="album">${plan.map(d => App.hasSticker(data, d)
     ? App.stickerButton(d, `<span lang="en">${esc(d.sticker[1])}</span>`)
-    : `<a href="plan.html#day-${d.date}" aria-label="Наліпка за ${App.shortDate(d.date)}, ще закрита">${App.stickerShut(d)}<span>${App.shortDate(d.date)}</span></a>`).join('')}</div>`;
+    : `<a href="plan.html#day-${d.date}" aria-label="Наліпка за ${App.shortDate(d.date)}, ще закрита">${App.stickerShut(d)}<span>${App.shortDate(d.date)}</span></a>`).join('')}</div>
+      <p class="after">${App.shareButton(data)}</p>`;
   }
 
   function progress() {

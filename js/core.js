@@ -81,7 +81,7 @@
 
   // ---- Повідомлення внизу екрана
   let toastTimer;
-  const toast = text => {
+  const toast = App.toast = text => {
     let el = document.getElementById('toast');
     if (!el) {
       el = document.createElement('div');
