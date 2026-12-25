@@ -43,7 +43,8 @@ App.page((data, main) => {
     document.addEventListener('click', e => { if (shown.isConnected && !e.target.closest('[data-s]')) say(w[0]); }, { once: true });
   };
   const sayBig = en => `<button type="button" class="big say" lang="en" data-s="${esc(en)}">${esc(en)}</button>`;
-  const step = () => `<div class="step">${n + 1} з ${total}</div>`;
+  // Після помилки в граматиці додається ще одне речення на те саме правило (extra), у рахунок воно не йде
+  const step = () => `<div class="step">${q[n].extra ? 'Ще одне речення на це правило' : `${q.slice(0, n + 1).filter(x => !x.extra).length} з ${total}`}</div>`;
   const unique = a => [...new Set(a)];
   const review = (words, rules) =>
     (words.length ? `<h3>Слова</h3>${words.map(App.wordRow).join('')}` : '') +
@@ -68,13 +69,18 @@ App.page((data, main) => {
   }
   const score = () => end(`${ok} з ${total}. ${ok === total ? 'Чудово!' : ok >= total * 0.7 ? 'Добре! Спробуй ще раз на максимум.' : mode === 'gram' || mode === 'sent' ? 'Повтори правило й спробуй ще.' : 'Повтори картки й спробуй ще.'}`, { ok, total });
 
-  // Завдання впереміш, але порівну з кожного правила
-  const grammarTasks = () => {
-    const byRule = {};
-    shuffle(data.grammar.filter(g => only ? only.includes(g.rule) : units().includes(+g.rule[0]))).forEach(g => (byRule[g.rule] = byRule[g.rule] || []).push(g));
-    const lists = shuffle(Object.values(byRule)), mixed = [];
-    for (let i = 0; lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i]) mixed.push(l[i]); });
-    return mixed;
+  // Нові речення, порівну з кожного правила
+  const allRules = unique(data.grammar.map(g => g.rule));
+  const grammarTasks = count => {
+    const ids = shuffle(only || allRules.filter(id => units().includes(+id.split('-')[0])));
+    const each = Math.min(8, Math.ceil(count / ids.length));
+    const lists = ids.map(id => App.makeTasks(data, id, each)), mixed = [];
+    for (let i = 0; i < each; i++) lists.forEach(l => { if (l[i]) mixed.push(l[i]); });
+    const list = shuffle(mixed.slice(0, count));
+    // Питання про слово-підказку – у половині завдань, де така підказка є
+    const withClue = shuffle(list.filter(t => t.clue));
+    withClue.slice(Math.ceil(withClue.length / 2)).forEach(t => { delete t.clue; });
+    return list;
   };
   const sentences = () => units().flatMap(u => lesson(u).rules.flatMap((r, i) => r.examples.map(e => ({ en: e[0], uk: e[1], rule: r, id: `${u}-${i + 1}` }))))
     .filter(e => /^[A-Z][^.?!]*[.?!]$/.test(e.en) && e.en.split(' ').length > 3);
@@ -86,10 +92,10 @@ App.page((data, main) => {
     document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
     store.set('en-ui', { set: select.value, mode });
     try { history.replaceState(null, '', `?mode=${mode}&set=${select.value}${only ? `&rule=${only}` : ''}`); } catch (e) { /* file:// */ }
-    if (mode === 'gram') q = shuffle(grammarTasks().slice(0, 12));
+    if (mode === 'gram') q = grammarTasks(12);
     else if (mode === 'read') q = units().flatMap(u => lesson(u).story.questions.map((x, i) => ({ ...x, story: lesson(u).story, first: i === 0 })));
     else if (mode === 'sent') q = shuffle(sentences()).slice(0, 8);
-    else if (mode === 'test') q = shuffle([...grammarTasks().slice(0, 10), ...shuffle(pool()).slice(0, 10).map(w => ({ w }))]);
+    else if (mode === 'test') q = shuffle([...grammarTasks(10), ...shuffle(pool()).slice(0, 10).map(w => ({ w }))]);
     else if (mode === 'cards') q = shuffle(pool());
     else q = freshFirst(shuffle(pool())).slice(0, mode === 'pairs' ? 6 : 10);
     total = q.length;
@@ -122,19 +128,40 @@ App.page((data, main) => {
   }
 
   // ---- Питання з варіантами: спільне для вікторини, граматики, історії та перевірки
-  function ask(head, options, right, note, game, onAnswer) {
+  function ask(head, options, right, note, game, onAnswer, clue) {
     S.innerHTML = `${step()}${head}<div class="opts">${shuffle(options).map(o => `<button type="button" lang="en">${esc(o)}</button>`).join('')}</div><div class="note" role="status"></div>`;
     const buttons = [...S.querySelectorAll('.opts button')];
     buttons.forEach(b => {
       b.onclick = () => {
         const yes = b.textContent === right;
-        if (yes) ok++; else b.classList.add('bad');
+        if (yes && !q[n].extra) ok++;
+        if (!yes) b.classList.add('bad');
         onAnswer(yes);
         buttons.forEach(c => { c.disabled = true; if (c.textContent === right) c.classList.add('good'); });
-        S.querySelector('.note').innerHTML = `<p><b>${yes ? 'Правильно!' : 'Майже.'}</b> ${note}</p><button type="button" class="go" id="nx">Далі</button>`;
-        nextButton(game);
+        const explain = title => {
+          S.querySelector('.note').innerHTML = `<p><b>${title}</b> ${note}</p><button type="button" class="go" id="nx">Далі</button>`;
+          nextButton(game);
+        };
+        if (yes && clue) askClue(clue, right, explain); else explain(yes ? 'Правильно!' : 'Майже.');
       };
     });
+  }
+  // Яке слово підказало відповідь? На рахунок не впливає, але без нього далі не підеш. Після двох промахів показуємо
+  function askClue(clue, right, explain) {
+    const plain = t => t.toLowerCase().replace(/[^a-z’]/g, ''), good = clue.words.map(plain), box = S.querySelector('.note');
+    box.innerHTML = `<p><b>Правильно! ${esc(clue.ask)}</b> Натисни на нього.</p><div class="clue" lang="en">${q[n].question.split(' ').map(t =>
+      t.includes('___') ? `<b>${esc(t.replace('___', right))}</b>` : /[a-z]/i.test(t) ? `<button type="button">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('')}</div>`;
+    let misses = 0;
+    box.querySelectorAll('.clue button').forEach(b => {
+      b.onclick = () => {
+        if (good.includes(plain(b.textContent))) return explain('Так, саме воно!');
+        b.disabled = true;
+        b.classList.add('bad');
+        if (++misses === 2) explain(`Підказка тут: «${esc(clue.words.join(' '))}».`);
+      };
+    });
+    box.scrollIntoView({ block: 'nearest' });
+    S.focus({ preventScroll: true });
   }
   function askWord(w, game) {
     let others = shuffle(pool().filter(x => x[0] !== w[0])).slice(0, 3);
@@ -150,7 +177,16 @@ App.page((data, main) => {
   function askGrammar(g, game) {
     const right = g.options[0], full = g.question.includes('___') ? g.question.replace('___', right) : right;
     ask(sayBig(g.question), g.options, right, `${mixed(g.why)}</p><p>${`<button type="button" class="en" lang="en" data-s="${esc(full)}">${esc(full)}</button>`}`, game,
-      yes => { mark('g', g.question, yes); if (!yes) wrong.push({ rule: g.rule }); });
+      yes => {
+        if (yes) {
+          // Правило зникає зі списку «Повторити», лише коли в цій грі з ним немає помилок
+          if (!wrong.some(x => x.rule === g.rule)) [g.rule, ...data.grammar.filter(x => x.rule === g.rule).map(x => x.question)].forEach(key => mark('g', key, true));
+        } else {
+          mark('g', g.rule, false);
+          wrong.push({ rule: g.rule });
+          if (mode === 'gram' && (g.extra || 0) < 2) q.splice(n + 1, 0, { ...App.makeTasks(data, g.rule, 1, g.kind)[0], extra: (g.extra || 0) + 1 });
+        }
+      }, mode === 'gram' && g.clue);
   }
   function quiz() { if (n >= total) return score(); askWord(q[n], quiz); }
   // Граматика: спершу правила вибраних юнітів, потім завдання; правило можна відкрити й під час відповіді
@@ -168,7 +204,7 @@ App.page((data, main) => {
     });
   }
   function gram() {
-    if (n >= total) return score();
+    if (n >= q.length) return score();
     askGrammar(q[n], gram);
     if (only) S.insertAdjacentHTML('afterbegin', `<div><b>${only.length > 1 ? 'Правила' : 'Правило'}:</b> ${only.map(id => esc(ruleOf(id).title)).join('; ')}</div>`);
     S.insertAdjacentHTML('beforeend', `<details class="story"><summary>Підглянути в правило</summary>${ruleText(ruleOf(q[n].rule))}</details>`);
@@ -391,7 +427,7 @@ App.page((data, main) => {
   function results() {
     const tests = store.get('en-tests', []).slice().reverse(), bad = store.get('en-mistakes', {});
     const words = allWords.filter(w => bad['w:' + w[0]]);
-    const rules = unique(data.grammar.filter(g => bad['g:' + g.question]).map(g => g.rule));
+    const rules = unique(data.grammar.filter(g => bad['g:' + g.rule] || bad['g:' + g.question]).map(g => g.rule));
     const best = App.best(), fastBest = store.get('en-fast', 0);
     const nameOf = key => {
       const [m, what] = key.split(':'), game = (App.MODES.find(x => x[0] === m) || ['', m])[1];
@@ -403,7 +439,7 @@ App.page((data, main) => {
       ${done.length ? `<ul class="scores">${done.map(key => `<li><span>${esc(nameOf(key))}</span>${App.starRow(App.stars(best[key]))}</li>`).join('')}</ul>` : ''}
       <h2>Перевірки</h2>${tests.length ? `<ul class="scores">${tests.map(t =>
       `<li><span>${App.shortDate(t.date)}. ${esc(setOk(t.set) ? setName(t.set) : '')}</span><b>${t.ok} з ${t.total}</b><span class="bar" aria-hidden="true"><i style="width:${t.ok / t.total * 100}%"></i></span></li>`).join('')}</ul>` : '<p>Тут з’являться результати гри «Перевірка».</p>'}
-      <h2>Повторити</h2>${words.length || rules.length ? `<p>Слово чи правило зникне звідси після правильної відповіді в грі.</p>${review(words, rules)}` : '<p>Помилок немає.</p>'}</div>`;
+      <h2>Повторити</h2>${words.length || rules.length ? `<p>Слово чи правило зникне звідси після гри без помилок із ним.</p>${review(words, rules)}` : '<p>Помилок немає.</p>'}</div>`;
   }
 
   const GAMES = { cards, quiz, pairs, build, gram: () => only ? gram() : showRules(), sent, read, test, fast, results };
