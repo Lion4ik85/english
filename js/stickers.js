@@ -14,15 +14,17 @@
         name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`, ok, tried: ok || played(m)
       }); });
     }
-    [...day.grammar || [], ...day.tasks || []].forEach(t => {
-      const key = App.gameKey(t.href || '');
-      if (key) needs.push({ name: t.text, href: t.href, ok: App.stars(App.bestOf(key)) === 3, tried: !!App.bestOf(key) });
-    });
-    return needs;
+    return [...needs, ...games([...day.grammar || [], ...day.tasks || []])];
   };
+  const games = tasks => tasks.filter(t => App.gameKey(t.href || '')).map(t => {
+    const best = App.bestOf(App.gameKey(t.href));
+    return { name: t.text, href: t.href, ok: App.stars(best) === 3, tried: !!best };
+  });
+
+  // Перевірка (day.check) потрібна для зарахування, але не для наліпки.
   // День зараховується, коли кожну вправу, яку сайт може перевірити, зроблено хоча б раз. Повертає, чого бракує, або порожньо
   App.dayMissing = (data, day) => {
-    const needs = App.dayNeeds(data, day), left = needs.filter(n => !n.tried);
+    const needs = [...App.dayNeeds(data, day), ...games(day.check || [])], left = needs.filter(n => !n.tried);
     return left.length ? `<p><b>Ще не все: зроблено ${needs.length - left.length} з ${needs.length}.</b> Пройди кожну вправу хоча б раз, помилки не завадять. Лишилося:</p><ul>${left.map(n => `<li><a href="${esc(n.href)}">${esc(n.name)}</a></li>`).join('')}</ul>` : '';
   };
   // Здобута наліпка лишається назавжди: en-stickers { дата: true }. У день без таких вправ вона належить позначці «виконано».

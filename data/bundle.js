@@ -663,12 +663,18 @@ window.SITE_DATA = {
  "tasks": [
   {"text": "Історія Robo at school і питання до неї", "href": "games.html?mode=read&set=u1"}
  ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=subjects,school&rule=1-4"}
+ ],
  "film": {"unit": 1, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2026-12-27", "sticker": ["🦉", "a clever owl", "розумна сова"], "title": "Зараз чи завжди", "words": "order",
  "grammar": [
   {"text": "Завжди чи зараз, як додати -s, do і does: правила і вправи", "href": "games.html?mode=gram&set=u1&rule=1-1,1-2,1-3"},
   {"text": "Що спочатку, що потім: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-5"},
   {"text": "Склади речення: зараз, завжди, спочатку, потім", "href": "games.html?mode=sent&set=u1&rule=1-1,1-2,1-3,1-5"}
+ ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=order&rule=1-1,1-2,1-3,1-5"}
  ],
  "film": {"unit": 1, "n": 2}},
 {"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель"], "title": "Unit 2: слова", "words": "chores,freetime,home",
@@ -680,6 +686,9 @@ window.SITE_DATA = {
   {"text": "Гра зі школи на Wordwall", "href": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2"},
   {"text": "Історія Pixel never helps і питання до неї", "href": "games.html?mode=read&set=u2"}
  ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=chores,freetime,home&rule=2-1"}
+ ],
  "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець"], "title": "Як часто", "words": "often",
  "grammar": [
@@ -689,6 +698,9 @@ window.SITE_DATA = {
  "tasks": [
   {"text": "«Скажи про себе»: 5 речень", "href": "unit.html?u=2#about"}
  ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=often&rule=2-2"}
+ ],
  "film": {"unit": 2, "n": 2}},
 {"date": "2026-12-30", "sticker": ["🦁", "a brave lion", "хоробрий лев"], "title": "Перевірка Units 1–2", "words": "u1,u2",
  "grammar": [
@@ -696,8 +708,8 @@ window.SITE_DATA = {
   {"text": "Гра «Граматика», Units 1–2", "href": "games.html?mode=gram&set=u1,u2"},
   {"text": "Склади речення: Units 1–2", "href": "games.html?mode=sent&set=u1,u2"}
  ],
- "tasks": [
-  {"text": "Гра «Перевірка», Units 1–2", "href": "games.html?mode=test&set=u1,u2"}
+ "check": [
+  {"text": "Перевірка: Units 1–2", "href": "games.html?mode=test&set=u1,u2"}
  ],
  "film": "choice"},
 {"date": "2026-12-31", "sticker": ["⛄", "a happy snowman", "веселий сніговик"], "title": "Легкий день",
@@ -718,12 +730,18 @@ window.SITE_DATA = {
  "tasks": [
   {"text": "Діалог «Як пройти?» в ролях", "href": "unit.html?u=3#dialogue"}
  ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=places,people&rule=3-4,3-5"}
+ ],
  "film": {"unit": 3, "n": 1}},
 {"date": "2027-01-03", "sticker": ["🐭", "a quiet mouse", "тиха мишка"], "title": "Was, were", "words": "places,people",
  "grammar": [
   {"text": "Was, were: правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-1,3-2"},
   {"text": "Did і -ed: правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-6,3-7"},
   {"text": "Склади речення: was, were, did", "href": "games.html?mode=sent&set=u3&rule=3-1,3-2,3-6,3-7"}
+ ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=places,people&rule=3-1,3-2,3-6,3-7"}
  ],
  "film": {"unit": 3, "n": 2}},
 {"date": "2027-01-04", "sticker": ["🐦", "a little bird", "маленька пташка"], "title": "Де ти був?", "words": "family,weather",
@@ -735,11 +753,17 @@ window.SITE_DATA = {
   {"text": "Історія Where is my hat? і питання до неї", "href": "games.html?mode=read&set=u3"},
   {"text": "«Скажи про себе»: де я був учора", "href": "unit.html?u=3#about"}
  ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=family,weather&rule=3-3"}
+ ],
  "film": {"unit": 3, "n": 3}},
 {"date": "2027-01-05", "sticker": ["🦎", "a tiny lizard", "крихітна ящірка"], "title": "Unit 4: їжа", "words": "food,dishes,safari",
  "grammar": [
   {"text": "Чашка, тарілка, пляшка: правило і вправи", "href": "games.html?mode=gram&set=u4&rule=4-4"},
   {"text": "Склади речення: чашка, тарілка, пляшка", "href": "games.html?mode=sent&set=u4&rule=4-4"}
+ ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes,safari&rule=4-4"}
  ],
  "film": {"unit": 4, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2027-01-06", "sticker": ["🐻", "a hungry bear", "голодний ведмідь"], "title": "Some, any", "words": "food,dishes,safari",
@@ -749,6 +773,9 @@ window.SITE_DATA = {
  ],
  "tasks": [
   {"text": "Зазирнути в холодильник: There is some…", "href": "unit.html?u=4#about"}
+ ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes,safari&rule=4-1,4-2"}
  ],
  "film": {"unit": 4, "n": 3}},
 {"date": "2027-01-07", "sticker": ["🐆", "a fast leopard", "швидкий леопард"], "title": "Much, many", "words": "food,dishes,safari",
@@ -760,6 +787,9 @@ window.SITE_DATA = {
   {"text": "Діалог «Готуємо салат» в ролях", "href": "unit.html?u=4#dialogue"},
   {"text": "Історія Who is eating? і питання до неї", "href": "games.html?mode=read&set=u4"}
  ],
+ "check": [
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes,safari&rule=4-3,4-5"}
+ ],
  "film": {"unit": 4, "n": 2}},
 {"date": "2027-01-08", "sticker": ["🐉", "a golden dragon", "золотий дракон"], "title": "Підсумок", "words": "all",
  "grammar": [
@@ -768,9 +798,11 @@ window.SITE_DATA = {
   {"text": "Склади речення: усі правила", "href": "games.html?mode=sent&set=all"}
  ],
  "tasks": [
-  {"text": "Гра «Перевірка», Units 3–4", "href": "games.html?mode=test&set=u3,u4"},
-  {"text": "Гра «Перевірка», усі слова", "href": "games.html?mode=test&set=all"},
   {"text": "Порівняти з 30 грудня", "href": "games.html?mode=results"}
+ ],
+ "check": [
+  {"text": "Перевірка: Units 3–4", "href": "games.html?mode=test&set=u3,u4"},
+  {"text": "Перевірка: усі юніти", "href": "games.html?mode=test&set=all"}
  ],
  "film": "choice"}
 ],

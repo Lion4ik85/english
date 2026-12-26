@@ -235,9 +235,9 @@
     const p = new URLSearchParams(/^games\.html\?/.test(href) ? href.split('?')[1] : ''), mode = p.get('mode');
     return !mode || mode === 'results' || mode === 'fast' ? '' : `${mode}:${p.get('rule') || p.get('set')}`;
   };
-  // Найкращий результат вправи дня. Граматика, речення та історія залежать лише від юніта, тому та сама гра,
+  // Найкращий результат вправи дня. Граматика, речення, історія та перевірка охоплюють увесь юніт, тому та сама гра,
   // відкрита з будь-яким набором цього юніта ('sent:u1', 'sent:subjects,school'), теж рахується: у ній є всі його правила.
-  const UNIT_MODES = ['gram', 'sent', 'read'], isRule = what => /^\d+-\d/.test(what);
+  const UNIT_MODES = ['gram', 'sent', 'read', 'test'], isRule = what => /^\d+-\d/.test(what);
   const unitsOf = what => [...new Set(what.split(',').flatMap(p =>
     p === 'all' ? App.data.lessons.map(l => l.unit)
       : /^u?\d/.test(p) ? parseInt(p.replace('u', ''), 10)
@@ -287,7 +287,8 @@
     const parts = [
       day.words && ['Слова', App.learned(data, day.words, 'Слова дня')],
       day.grammar && ['Граматика', list(day.grammar)],
-      day.tasks && ['Інші вправи', list(day.tasks)]
+      day.tasks && ['Інші вправи', list(day.tasks)],
+      day.check && ['Перевірка', '<p>Для наліпки не потрібна.</p>' + list(day.check)]
     ].filter(Boolean);
     return parts.map(([name, html], i) => (parts.length > 1 ? `<h3 class="part">${i + 1}. ${name}</h3>` : '') + html).join('') + dayFilm(data, day);
   };

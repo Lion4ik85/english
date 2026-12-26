@@ -34,7 +34,7 @@ foreach ($d in $data.plan) {
     if (-not $l -or $d.film.n -lt 1 -or $d.film.n -gt @($l.films).Count) { $bad += "plan.json: $($d.date) – немає такого відео" }
   }
 }
-foreach ($d in $data.plan) { foreach ($t in @($d.grammar) + @($d.tasks) | Where-Object { $_ }) {
+foreach ($d in $data.plan) { foreach ($t in @($d.grammar) + @($d.tasks) + @($d.check) | Where-Object { $_ }) {
   if ($t.href -match 'set=([^&#]+)') { foreach ($s in $Matches[1] -split ',') { if ($sets -notcontains $s) { $bad += "plan.json: $($d.date) – немає набору $s" } } }
   if (@($d.sticker).Count -ne 3) { $bad += "plan.json: $($d.date) – потрібна наліпка з трьох полів" }
   if ($t.href -match 'rule=([^&#]+)') { foreach ($r in $Matches[1] -split ',') { if (@($data.grammar | ForEach-Object { $_.rule }) -notcontains $r) { $bad += "plan.json: $($d.date) – немає завдань до правила $r" } } }

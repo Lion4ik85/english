@@ -22,7 +22,7 @@ App.page((data, main) => {
   const $ = id => document.getElementById(id), S = $('stage'), select = $('set');
   select.innerHTML = sets.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('');
 
-  let only = null; // вправи до окремих правил: games.html?mode=gram&set=u1&rule=1-1,1-2 (так само mode=sent)
+  let only = null; // вправи до окремих правил: games.html?mode=gram&set=u1&rule=1-1,1-2 (так само mode=sent і mode=test)
   let straight = App.param('start') === '1'; // з уроку: правило щойно прочитали, тому одразу до завдань
   let duel = null, played = []; // виклик друга з посилання; слова цієї гри, щоб кинути виклик
   let timer = 0; // відлік «Швидкої хвилинки»
@@ -198,7 +198,8 @@ App.page((data, main) => {
         const p = S.querySelector('.pic');
         if (p) { p.disabled = false; p.dataset.s = w[0]; }
         say(w[0]);
-        mark('w', w[0], yes, 'quiz'); if (!yes) wrong.push({ w }); });
+        // Помилка в «Перевірці» не скидає вивчене слово: воно лише йде в «Повторити»
+        mark('w', w[0], yes, yes || mode !== 'test' ? 'quiz' : 'test'); if (!yes) wrong.push({ w }); });
   }
   function askGrammar(g, game) {
     const right = g.options[0], full = g.question.includes('___') ? g.question.replace('___', right) : right;
@@ -493,7 +494,7 @@ App.page((data, main) => {
   select.value = set;
   mode = GAMES[wantMode] ? wantMode : GAMES[last.mode] ? last.mode : 'cards';
   const rules = (App.param('rule') || '').split(',').filter(id => data.grammar.some(g => g.rule === id));
-  if ((mode === 'gram' || mode === 'sent') && rules.length) only = rules;
+  if (['gram', 'sent', 'test'].includes(mode) && rules.length) only = rules;
   duel = App.readDuel(allWords);
   start(false);
   if (GAMES[wantMode]) requestAnimationFrame(() => S.scrollIntoView());
