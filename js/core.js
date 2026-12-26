@@ -235,11 +235,20 @@
     const p = new URLSearchParams(/^games\.html\?/.test(href) ? href.split('?')[1] : ''), mode = p.get('mode');
     return !mode || mode === 'results' || mode === 'fast' ? '' : `${mode}:${p.get('rule') || p.get('set')}`;
   };
-  // Результат вправи до правил ('sent:1-4'). Та сама гра за весь юніт ('sent:u1') містить усі його правила, тому теж рахується: береться кращий
+  // Найкращий результат вправи дня. Граматика, речення та історія залежать лише від юніта, тому та сама гра,
+  // відкрита з будь-яким набором цього юніта ('sent:u1', 'sent:subjects,school'), теж рахується: у ній є всі його правила.
+  const UNIT_MODES = ['gram', 'sent', 'read'], isRule = what => /^\d+-\d/.test(what);
+  const unitsOf = what => [...new Set(what.split(',').flatMap(p =>
+    p === 'all' ? App.data.lessons.map(l => l.unit)
+      : /^u?\d/.test(p) ? parseInt(p.replace('u', ''), 10)
+        : (App.data.words.find(t => t.id === p) || {}).unit))].sort().join();
   App.bestOf = key => {
-    const all = App.best(), [mode, what] = key.split(':'), units = new Set(what.split(',').map(r => r.split('-')[0]));
-    const whole = /^\d+-\d/.test(what) && units.size === 1 ? all[`${mode}:u${[...units][0]}`] : null, own = all[key];
-    return own && whole ? (whole.ok / whole.total > own.ok / own.total ? whole : own) : own || whole;
+    const all = App.best(), [mode, what] = key.split(':'), part = r => r.ok / r.total;
+    const same = k => {
+      const [m, w = ''] = k.split(':');
+      return m === mode && UNIT_MODES.includes(m) && !isRule(w) && unitsOf(w) === unitsOf(what);
+    };
+    return Object.keys(all).filter(k => k === key || same(k)).map(k => all[k]).sort((a, b) => part(b) - part(a))[0];
   };
   App.linkStars = href => { const key = App.gameKey(href); return key && App.starRow(App.stars(App.bestOf(key))); };
 
