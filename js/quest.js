@@ -1,5 +1,5 @@
 /* Гра «Пригоди Пікселя» для дня відпочинку: шість сцен зі словами й правилами Units 1–2.
-   Балів, часу й зірок немає. Помилка – це короткий мультик, після якого можна спробувати ще.
+   Балів, часу й зірок немає. Після відповіді видно ✓ або ✗ і пояснення українською, а помилка – ще й короткий мультик; далі можна спробувати ще.
    Щоразу інші місця, звірі, код і жарти. */
 App.page((data, main) => {
   const { esc, shuffle, store, say } = App;
@@ -23,10 +23,10 @@ App.page((data, main) => {
     ['top', 'on the top floor', 'на верхньому поверсі', '😴', [['Shh! Dad is sleeping.', 'Тсс! Тато спить.'], ['And his nose is playing music!', 'А його ніс грає музику!']],
       () => toon([it('😴', 18, 24, 'pulse', { f: '64px', t: '1.2s', n: 4 }), it('🎺', 40, 34, 'shake', { t: '.3s', n: 16, r: '180deg' }),
         it('🎵', 52, 80, 'rise', { f: '26px', t: '1.2s', n: 4 }), it('🎶', 62, 70, 'rise', { f: '26px', t: '1.2s', d: '.5s', n: 4 }), it(CAT, 80, 22, 'push', { t: '1.2s', n: 4 })])],
-    ['lift', 'in the lift', 'у ліфті', '🌀', [['Up! Down! Up! Down!', 'Вгору! Вниз! Вгору! Вниз!'], ['Stop! My tummy is dancing!', 'Стоп! Мій живіт танцює!']],
+    ['lift', 'in the lift', 'в ліфті', '🌀', [['Up! Down! Up! Down!', 'Вгору! Вниз! Вгору! Вниз!'], ['Stop! My tummy is dancing!', 'Стоп! Мій живіт танцює!']],
       () => toon([it('🔼', 22, 84, 'pulse', { f: '30px', t: '.7s', n: 5 }), it('🔽', 22, 34, 'pulse', { f: '30px', t: '.7s', d: '.35s', n: 5 }),
         it(CAT, 52, 14, 'lift', { t: '1.4s', n: 3 }), it('💫', 52, 66, 'spin', { f: '30px', t: '1s', d: '4.2s', n: 4 })], 'q-shaft')],
-    ['basement', 'in the basement', 'у підвалі', '🐭', [['Help! A mouse is running after me!', 'Рятуйте! За мною біжить миша!'], ['Go home, mouse! I am the cat here!', 'Іди додому, мишо! Це я тут кіт!']],
+    ['basement', 'in the basement', 'в підвалі', '🐭', [['Help! A mouse is running after me!', 'Рятуйте! За мною біжить миша!'], ['Go home, mouse! I am the cat here!', 'Іди додому, мишо! Це я тут кіт!']],
       () => toon([it(CAT, 34, 22, 'run', { t: '1.3s', n: 4 }), it('💨', 50, 26, 'run', { f: '28px', t: '1.3s', n: 4 }), it('🐁', 66, 20, 'run', { f: '40px', t: '1.3s', n: 4 })], 'q-dark')]
   ];
 
@@ -108,7 +108,8 @@ App.page((data, main) => {
     chest: () => toon([it('🧰', 50, 12, 'pulse', { f: '66px', t: '.4s', n: 3 }), it('🎁', 50, 80, 'from', { f: '50px', fy: '70px', d: '.7s', t: '.6s' }), it(CAT, 82, 18, 'hop', { t: '.5s', d: '.9s', n: 5 }), ...spark(.9)], 'q-glow')
   };
 
-  const OFTEN = { always: ['завжди', 7], usually: ['зазвичай', 5], sometimes: ['іноді', 2], never: ['ніколи не', 0] };
+  // слово частоти: переклад у реченні, скільки днів, переклад окремо, скільки разів на тиждень
+  const OFTEN = { always: ['завжди', 7, 'завжди', 'всі 7 днів'], usually: ['зазвичай', 5, 'зазвичай', '5 днів із 7'], sometimes: ['іноді', 2, 'іноді', '2 дні з 7'], never: ['ніколи не', 0, 'ніколи', 'жодного дня'] };
   const LESSONS = ['science', 'music', 'maths', 'PE', 'art', 'English'];
   // Кінцівки: id, картинка, вибір, переклад, мультик (звір 1, звір 2), що сталося
   const dancers = (a, b, t) => [it(a, 14, 24, 'dance', { f: '50px', t, n: 30 }), it(b, 86, 24, 'dance', { f: '50px', t, d: '.3s', n: 30 })];
@@ -132,14 +133,23 @@ App.page((data, main) => {
   // ---- Спільне для сцен. Репліка: [англійською, українською]; переклад відкриває сама дитина
   const bubble = (who, lines) => `<div class="q-say"><span class="q-who" aria-hidden="true">${who}</span><div>${lines.map(l => App.line(...l)).join('')}</div></div>`;
   const read = lines => say(lines.map(l => l[0]));
-  // Відповідь гри на вибір: мультик і репліки [хто, рядки]
-  const tell = (picture, ...parts) => {
+  // Відповідь гри на вибір: правильно чи ні й чому (українською), мультик, репліки [хто, рядки] одразу з перекладом
+  const tell = (ok, why, picture, ...parts) => {
     const box = S.querySelector('.q-out');
-    box.innerHTML = picture + parts.map(p => bubble(...p)).join('');
+    box.innerHTML = `<div class="q-verdict ${ok ? 'yes' : 'no'}"><b>${ok ? '✓ Правильно!' : '✗ Неправильно'}</b><div>${App.mixed(why)}</div></div>` + picture + parts.map(p => bubble(...p)).join('') + (ok ? '' : '<button type="button" class="go" id="retry">Спробувати ще</button>');
+    if (!ok) document.getElementById('retry').onclick = () => { App.stop(); box.innerHTML = ''; S.focus({ preventScroll: true }); S.scrollIntoView(); }; // назад до підказки
     read(parts.flatMap(p => p[1]));
-    box.scrollIntoView({ block: 'nearest' });
+    box.scrollIntoView({ block: box.offsetHeight > innerHeight * .8 ? 'start' : 'nearest' }); // ✓ чи ✗ має бути на екрані
   };
-  const oops = b => { b.classList.remove('q-no'); void b.offsetWidth; b.classList.add('q-no'); }; // кнопка здригається
+  const oops = b => { // кнопка здригається й лишається з хрестиком
+    S.querySelectorAll('.q-last').forEach(x => x.classList.remove('q-last'));
+    b.classList.remove('q-no');
+    void b.offsetWidth;
+    b.classList.add('q-no', 'q-last');
+  };
+  // Підсвічує речення сцени, у якому є відповідь: номер рядка або нічого
+  const look = i => S.querySelector('.q-say').querySelectorAll('.ln').forEach((l, n) => l.classList.toggle('q-look', n === i));
+
   function scene({ title, who, lines, body, mood = '' }) {
     App.stop();
     S.innerHTML = `<div class="q-steps" role="img" aria-label="Сцена ${step} з 6">${[1, 2, 3, 4, 5, 6].map(i => `<i${i <= step ? ' class="on"' : ''}>🐾</i>`).join('')}<b style="--to:${step};--was:${shown}">🐈</b></div>
@@ -173,7 +183,7 @@ App.page((data, main) => {
     const found = Object.keys(store.get('en-quest', {})).length;
     S.innerHTML = `${toon([it(CAT, 40, 24, 'patrol', { f: '64px', t: '4s', n: 6 }), it('🎁', 82, 20, 'gone', { o: 0, f: '50px', t: '1.4s' }), it('💨', 82, 24, 'pop', { f: '40px', d: '1.3s' }), it('❓', 40, 92, 'pop', { f: '36px', d: '1.7s' })])}<div class="big">Подарунок Пікселя зник!</div>
       <div>Допоможи його знайти. Читай або слухай підказки: натисни на речення, і воно прозвучить.</div>
-      <div>Балів немає. Помилишся – подивишся, що станеться, і спробуєш ще раз.</div>
+      <div>Балів немає. Помилишся – гра пояснить чому, і можна спробувати ще раз.</div>
       ${found ? `<div><b>Знайдено кінцівок: ${found} з ${ENDS.length}.</b></div>` : ''}
       <div class="row"><button type="button" class="go" id="go">Почати</button></div>`;
     document.getElementById('go').onclick = () => { step = 1; house(); };
@@ -191,12 +201,19 @@ App.page((data, main) => {
     box.onclick = e => {
       const b = e.target.closest('[data-p]');
       if (!b) return;
-      box.querySelectorAll('[data-p] span').forEach(s => { s.textContent = ''; });
+      box.querySelectorAll('[data-p]').forEach(x => { x.firstElementChild.textContent = x.classList.contains('q-no') ? '❌' : ''; });
       const p = PLACES.find(x => x[0] === b.dataset.p), ok = p === right;
-      b.firstElementChild.textContent = ok ? '🐈📝' : '🐈' + p[3];
-      if (!ok) { tell(p[5](), ['🐈', [...p[4], ['The note is not here.', 'Записки тут немає.']]]); return; }
+      b.firstElementChild.textContent = ok ? '🐈📝' : '🐈❌';
+      if (!ok) {
+        b.disabled = true;
+        oops(b);
+        look(1 + others.indexOf(p));
+        tell(false, `Записки тут немає. Перечитай: It is not ${p[1]}. Це означає «не ${p[2]}».`, p[5](), ['🐈', p[4]]);
+        return;
+      }
+      look();
       lock(box);
-      tell(WIN.note(), ['🐈', [[`Yes! The note is ${p[1]}.`, `Так! Записка ${p[2]}.`]]]);
+      tell(true, `Три місця не підходять, тож записка ${p[2]}.`, WIN.note(), ['🐈', [[`Yes! The note is ${p[1]}.`, `Так! Записка ${p[2]}.`]]]);
       next(who);
     };
   }
@@ -220,12 +237,14 @@ App.page((data, main) => {
       if (c.a !== friend) {
         b.disabled = true;
         oops(b);
-        tell(c.act[5](c.a[0]), [c.a[0], c.act[4]]);
+        look(1);
+        tell(false, c.act === acts[1] ? 'Це друг робить usually – зазвичай. А треба знайти, що він робить now – зараз.' : 'Про це в записці немає. Перечитай, що друг робить now – зараз.', c.act[5](c.a[0]), [c.a[0], c.act[4]]);
         return;
       }
       lock(box);
       b.classList.add('good');
-      tell(WIN.hug(c.a[0]), [c.a[0], [['Yes, it is me! Hello, Pixel!', 'Так, це я! Привіт, Пікселю!'], ['Ask me a question.', 'Постав мені питання.']]]);
+      look();
+      tell(true, `Now – зараз. Друг зараз ${c.act[3]}.`, WIN.hug(c.a[0]), [c.a[0], [['Yes, it is me! Hello, Pixel!', 'Так, це я! Привіт, Пікселю!'], ['Ask me a question.', 'Постав мені питання.']]]);
       next(ask);
     };
   }
@@ -234,8 +253,8 @@ App.page((data, main) => {
   function ask() {
     const other = `the ${witness[1]}`;
     const rounds = [
-      { q: 'you have the key?', uk: 'У тебе є ключ?', right: 'Do', hint: 'You любить слово Do.', yes: [['No, I don’t.', 'Ні.'], [`Ask about ${other}.`, `Запитай про іншого звіра: ${witness[2]}.`]] },
-      { q: `${other} have the key?`, uk: `Ключ має ${witness[2]}?`, right: 'Does', hint: `${cap(other)} – це he або she, тому Does.`, yes: [[`Yes! ${cap(other)} has the key.`, `Так! Ключ має ${witness[2]}.`], ['Here it is!', 'Ось він!']] }
+      { q: 'you have the key?', uk: 'У тебе є ключ?', right: 'Do', hint: 'З you питаємо Do.', yes: [['No, I don’t.', 'Ні.'], [`Ask about ${other}.`, `Запитай про іншого звіра: ${witness[2]}.`]] },
+      { q: `${other} have the key?`, uk: `Ключ має ${witness[2]}?`, right: 'Does', hint: `${cap(other)} – це he або she, тому питаємо Does.`, yes: [[`Yes! ${cap(other)} has the key.`, `Так! Ключ має ${witness[2]}.`], ['Here it is!', 'Ось він!']] }
     ];
     let i = 0;
     const round = () => {
@@ -253,14 +272,13 @@ App.page((data, main) => {
           const [says, cat, picture] = wrongGift();
           b.disabled = true;
           oops(b);
-          tell(picture(friend[0]), [friend[0], [says]], ['🐈', [cat]]);
-          S.querySelector('.q-out').insertAdjacentHTML('beforeend', `<div class="q-hint">Підказка: ${App.mixed(r.hint)}</div>`);          S.querySelector('.q-hint').scrollIntoView({ block: 'nearest' });
+          tell(false, b.textContent === 'Is' ? 'Звір не зрозумів. У питанні є дія have, тому Is не підходить. Вибери Do або Does.' : `Звір не зрозумів. ${r.hint}`, picture(friend[0]), [friend[0], [says]], ['🐈', [cat]]);
           return;
         }
         lock(box);
         b.classList.add('good');
         document.getElementById('gap').textContent = r.right;
-        tell(i ? WIN.key(witness[0]) : WIN.chat(friend[0]), [friend[0], r.yes]);
+        tell(true, r.hint, i ? WIN.key(witness[0]) : WIN.chat(friend[0]), [friend[0], r.yes]);
         if (i) next(door); else { next(() => { step--; i = 1; round(); }); }
       };
     };
@@ -290,12 +308,13 @@ App.page((data, main) => {
           const [says, cat, picture] = wrongTruth();
           b.disabled = true;
           oops(b);
-          tell(picture(), ['🚪', [says]], ['🐈', [cat, ['Look at the week again.', 'Подивися на тиждень ще раз.']]]);
+          S.querySelector('.q-week').classList.add('q-look');
+          tell(false, `${cap(b.dataset.f)} – ${OFTEN[b.dataset.f][2]}. А Піксель ${count ? 'робить це' : 'не робить цього'} ${OFTEN[often][3]}. Порахуй малюнки.`, picture(), ['🚪', [says]], ['🐈', [cat]]);
           return;
         }
         lock(box);
         b.classList.add('good');
-        tell(i ? WIN.open() : WIN.nod(), ['🚪', [[`Yes! Pixel ${often} ${act[2]}.`, `Так! Піксель ${OFTEN[often][0]} ${act[3]}.`], i ? ['Come in!', 'Заходь!'] : ['Ha-ha-ha! I know this cat!', 'Ха-ха-ха! Знаю я цього кота!']]]);
+        tell(true, `${cap(often)} – ${OFTEN[often][2]}: ${OFTEN[often][3]}.`, i ? WIN.open() : WIN.nod(), ['🚪', [[`Yes! Pixel ${often} ${act[2]}.`, `Так! Піксель ${OFTEN[often][0]} ${act[3]}.`], i ? ['Come in!', 'Заходь!'] : ['Ha-ha-ha! I know this cat!', 'Ха-ха-ха! Знаю я цього кота!']]]);
         if (i) next(chest); else next(() => { step--; i = 1; round(); });
       };
     };
@@ -306,9 +325,9 @@ App.page((data, main) => {
   function chest() {
     const word = name => data.words.flatMap(t => t.words).find(w => w[0] === name);
     const code = shuffle(LESSONS).slice(0, 4), [a, b, c, d] = code, uk = code.map(x => word(x)[2]);
-    const lines = pick([
-      [[`First, I have ${a}.`, `Спочатку в мене ${uk[0]}.`], [`Then I have ${b}.`, `Потім у мене ${uk[1]}.`], [`After ${b}, I have ${c}.`, `Після уроку «${uk[1]}» у мене ${uk[2]}.`], [`After ${c}, I have ${d}.`, `Після уроку «${uk[2]}» у мене ${uk[3]}.`]],
-      [[`First, I have ${a}.`, `Спочатку в мене ${uk[0]}.`], [`I have ${b} before ${c}.`, `Урок «${uk[1]}» перед уроком «${uk[2]}».`], [`I have ${d} after ${c}.`, `Урок «${uk[3]}» після уроку «${uk[2]}».`]]
+    const [lines, clue] = pick([ // речення й номер речення-підказки до кожного уроку
+      [[[`First, I have ${a}.`, `Спочатку в мене ${uk[0]}.`], [`Then I have ${b}.`, `Потім у мене ${uk[1]}.`], [`After ${b}, I have ${c}.`, `Після уроку «${uk[1]}» у мене ${uk[2]}.`], [`After ${c}, I have ${d}.`, `Після уроку «${uk[2]}» у мене ${uk[3]}.`]], [1, 2, 3, 4]],
+      [[[`First, I have ${a}.`, `Спочатку в мене ${uk[0]}.`], [`I have ${b} before ${c}.`, `Урок «${uk[1]}» перед уроком «${uk[2]}».`], [`I have ${d} after ${c}.`, `Урок «${uk[3]}» після уроку «${uk[2]}».`]], [1, 2, 2, 3]]
     ]);
     scene({
       title: 'Натисни малюнки по черзі, і скриня відчиниться', who: '🧰', mood: 'q-rattle',
@@ -321,19 +340,22 @@ App.page((data, main) => {
       const btn = e.target.closest('[data-w]');
       if (!btn) return;
       if (btn.dataset.w !== code[k]) {
-        const [says, cat, picture] = wrongCode();
+        const [says, cat, picture] = wrongCode(), why = k ? `Після уроку «${uk[k - 1]}» іде інший. Перечитай підсвічене речення й почни спочатку.` : 'Перший урок інший. First – спочатку. Перечитай підсвічене речення.';
+        look(clue[k]);
         k = 0;
         slots.forEach(s => { s.textContent = '?'; s.classList.remove('in'); });
         box.querySelectorAll('button').forEach(x => { x.disabled = false; });
         oops(btn);
-        tell(picture(), ['🧰', [says]], ['🐈', [cat, ['Start again.', 'Почни спочатку.']]]);
+        tell(false, why, picture(), ['🧰', [says]], ['🐈', [cat, ['Start again.', 'Почни спочатку.']]]);
         return;
       }
+      S.querySelectorAll('.q-no').forEach(x => x.classList.remove('q-no', 'q-last'));
+      look();
       btn.disabled = true;
       slots[k].textContent = word(code[k])[3];
       slots[k].classList.add('in');
       if (++k < code.length) { S.querySelector('.q-out').innerHTML = ''; say(btn.dataset.w); return; }
-      tell(WIN.chest(), ['🧰', [['Click! I am open!', 'Клац! Я відчинилася!']]]);
+      tell(true, 'Усі уроки по порядку, скриня відчинилася.', WIN.chest(), ['🧰', [['Click! I am open!', 'Клац! Я відчинилася!']]]);
       next(present);
     };
   }

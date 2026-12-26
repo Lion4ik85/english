@@ -425,7 +425,23 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .q-out:empty { display: none; }
 .q-out { display: grid; gap: 12px; justify-items: center; scroll-margin-bottom: 12px; }
 .q-out .q-say { width: 100%; }
-.q-hint, .q-uk { font-size: 16px; }
+.q-uk { font-size: 16px; }
+.q-out .tr { display: block !important; }
+.q-verdict { width: 100%; padding: 10px 14px; border: 3px solid var(--v); border-radius: 16px; background: var(--card); line-height: 1.4; }
+.q-verdict b { display: block; color: var(--v); font-size: 21px; font-weight: 900; }
+.q-verdict .en { font-weight: 900; }
+.q-verdict.yes { --v: var(--ok); }
+.q-verdict.no { --v: var(--hot); }
+.quest .ln.q-look, .q-week.q-look { background: #ffd23f; color: #2a1a5e; border-radius: 10px; }
+.quest .ln.q-look::before { background: #2a1a5e; }
+.q-week.q-look div { background: #fff3c4; }
+.quest .q-no { border-color: var(--hot) !important; }
+.q-opts .q-no::before { content: "✗"; margin-right: 6px; color: var(--hot); font-weight: 900; }
+.q-opts .good::before { content: "✓"; margin-right: 6px; color: var(--ok); font-weight: 900; }
+.q-cards button { position: relative; }
+.q-cards .q-no::after, .q-cards .good::after { position: absolute; top: -6px; right: -2px; width: 26px; height: 26px; border-radius: 50%; color: var(--bg); font-size: 17px; line-height: 26px; }
+.q-cards .q-no::after { content: "✗"; background: var(--hot); }
+.q-cards .good::after { content: "✓"; background: var(--ok); }
 .q-opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .q-long { display: grid; }
 .q-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -461,7 +477,7 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .q-snow i { position: absolute; top: 0; font-style: normal; font-size: 15px; color: #9fd4ff; text-shadow: 0 0 2px #2a1a5e; }
 
 /* Мультики: предмет стоїть у --qx, --qy, рух задає --qa. Кінець руху – це спокійне положення, тому без анімацій картинка теж зрозуміла */
-.q-toon { position: relative; container-type: inline-size; width: 100%; height: 156px; overflow: hidden; border-radius: 18px; background: linear-gradient(#a9dcff 0 80%, #8ed081 80%); color: #2a1a5e; }
+.q-toon { position: relative; container-type: inline-size; width: 100%; height: 150px; overflow: hidden; border-radius: 18px; background: linear-gradient(#a9dcff 0 80%, #8ed081 80%); color: #2a1a5e; }
 .q-toon i { position: absolute; left: calc(var(--qx) * 1%); bottom: var(--qy); width: 1.3em; margin-left: -.65em; font-size: var(--qf, 48px); font-style: normal; line-height: 1.1; text-align: center; opacity: var(--qo, 1); rotate: var(--qr, 0deg); scale: var(--qs, 1); }
 .q-toon.q-dark { background: linear-gradient(#4b3f72 0 80%, #6b5344 80%); }
 .q-toon.q-shaft { background: linear-gradient(90deg, #d9c9f5 0 36%, #9fb0c3 36% 37%, #cfd8e3 37% 67%, #9fb0c3 67% 68%, #d9c9f5 68%); }
@@ -498,7 +514,8 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
   .q-week div { animation: q-pop .4s backwards; }
   .q-code .in { animation: q-pop .4s; }
   .quest .good { animation: q-bounce .5s 2; }
-  .q-no { animation: q-no .4s; }
+  .q-last { animation: q-no .4s; }
+  .q-verdict { animation: q-pop .35s; }
   .q-house button span:not(:empty) { display: inline-block; animation: q-bob .5s ease-in-out 5; }
   .q-house .q-lift::after { animation: q-cabin 4s ease-in-out infinite; }
   .q-house .q-basement::after { animation: q-tilt 1.8s ease-in-out infinite; }
