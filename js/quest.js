@@ -1,12 +1,10 @@
 /* Гра «Пригоди Пікселя» для дня відпочинку: шість сцен зі словами й правилами Units 1–2.
-   Балів, часу й зірок немає. Після відповіді видно ✓ або ✗ і пояснення українською, а помилка – ще й короткий мультик; далі можна спробувати ще.
-   Щоразу інші місця, звірі, код і жарти. */
+   Балів, часу й зірок немає. Після відповіді видно ✓ або ✗, пояснення українською й коротка сценка: що там відбувається зараз. Далі можна спробувати ще.
+   Щоразу інші місця, звірі й код. */
 App.page((data, main) => {
   const { esc, shuffle, store, say } = App;
   const pick = list => list[Math.floor(Math.random() * list.length)];
   const cap = s => s[0].toUpperCase() + s.slice(1);
-  // Жарти йдуть по черзі впереміш: не повторюються, доки не покажемо всі
-  const deck = list => { let left = []; return () => { if (!left.length) left = shuffle(list); return left.pop(); }; };
 
   // ---- Мультик: герої та предмети на маленькій сцені. Рухи – keyframes q-… у css/style.css.
   // it(картинка, x у %, y у px, рух, налаштування): t – тривалість, d – затримка, n – повтори, f – розмір, r – поворот, s – масштаб,
@@ -15,86 +13,46 @@ App.page((data, main) => {
   const toon = (items, cls = '') => `<div class="q-toon ${cls}" aria-hidden="true">${items.join('')}</div>`;
   const CAT = '🐈';
 
-  // ---- 1. Будинок: [id, де це, переклад, картинка в кімнаті, репліки, мультик], якщо записки тут немає
+  // ---- 1. Будинок: [id, де це, переклад, що там відбувається, якщо записки немає]. Сценка: [англійською, українською, малюнок]
   const PLACES = [
-    ['roof', 'on the roof', 'на даху', '❄️', [['Brr! Help! I am a snowman now!', 'Брр! Рятуйте! Тепер я сніговик!']],
-      () => toon([[12, 0], [30, .2], [66, .1], [84, .35], [48, .3]].map(([x, d]) => it('❄️', x, 8, 'from', { f: '30px', fy: '-150px', t: '1.1s', d: d + 's', n: 2 }))
-        .concat(it(CAT, 50, 26, 'gone', { o: 0, t: '1.2s' }), it('⛄', 50, 22, 'pop', { f: '76px', d: '1.1s' })))],
-    ['top', 'on the top floor', 'на верхньому поверсі', '😴', [['Shh! Dad is sleeping.', 'Тсс! Тато спить.'], ['And his nose is playing music!', 'А його ніс грає музику!']],
-      () => toon([it('😴', 18, 24, 'pulse', { f: '64px', t: '1.2s', n: 4 }), it('🎺', 40, 34, 'shake', { t: '.3s', n: 16, r: '180deg' }),
-        it('🎵', 52, 80, 'rise', { f: '26px', t: '1.2s', n: 4 }), it('🎶', 62, 70, 'rise', { f: '26px', t: '1.2s', d: '.5s', n: 4 }), it(CAT, 80, 22, 'push', { t: '1.2s', n: 4 })])],
-    ['lift', 'in the lift', 'в ліфті', '🌀', [['Up! Down! Up! Down!', 'Вгору! Вниз! Вгору! Вниз!'], ['Stop! My tummy is dancing!', 'Стоп! Мій живіт танцює!']],
-      () => toon([it('🔼', 22, 84, 'pulse', { f: '30px', t: '.7s', n: 5 }), it('🔽', 22, 34, 'pulse', { f: '30px', t: '.7s', d: '.35s', n: 5 }),
-        it(CAT, 52, 14, 'lift', { t: '1.4s', n: 3 }), it('💫', 52, 66, 'spin', { f: '30px', t: '1s', d: '4.2s', n: 4 })], 'q-shaft')],
-    ['basement', 'in the basement', 'в підвалі', '🐭', [['Help! A mouse is running after me!', 'Рятуйте! За мною біжить миша!'], ['Go home, mouse! I am the cat here!', 'Іди додому, мишо! Це я тут кіт!']],
-      () => toon([it(CAT, 34, 22, 'run', { t: '1.3s', n: 4 }), it('💨', 50, 26, 'run', { f: '28px', t: '1.3s', n: 4 }), it('🐁', 66, 20, 'run', { f: '40px', t: '1.3s', n: 4 })], 'q-dark')]
+    ['roof', 'on the roof', 'на даху', [
+      ['The birds are singing here.', 'Тут співають пташки.', () => [it('🐦', 24, 24, 'hop', { f: '44px', t: '.6s', n: 5 }), it('🐦', 44, 24, 'hop', { f: '44px', t: '.6s', d: '.3s', n: 5 }), it('🎵', 32, 78, 'rise', { f: '26px', t: '1.4s', n: 4 }), it('🎶', 48, 84, 'rise', { f: '26px', t: '1.4s', d: '.5s', n: 4 })]],
+      ['The owl is sleeping here.', 'Тут спить сова.', () => [it('🦉', 32, 22, 'pulse', { f: '58px', t: '2s', n: 4 }), it('💤', 46, 80, 'rise', { f: '28px', t: '2s', n: 4 })]]
+    ]],
+    ['top', 'on the top floor', 'на верхньому поверсі', [
+      ['Mum is making the bed here.', 'Тут мама застеляє ліжко.', () => [it('👩', 22, 26, 'swing', { f: '52px', t: '1s', n: 4 }), it('🛏️', 46, 18, 'pulse', { f: '58px', t: '1s', d: '.3s', n: 4 })]],
+      ['Dad is reading a book here.', 'Тут тато читає книжку.', () => [it('👨', 24, 28, 'shake', { f: '54px', t: '1.6s', n: 3 }), it('📖', 42, 22, 'pulse', { f: '40px', t: '1.6s', n: 3 })]]
+    ]],
+    ['lift', 'in the lift', 'в ліфті', [
+      ['Anna is going up in the lift.', 'Анна їде ліфтом угору.', () => [it('🔼', 12, 58, 'pulse', { f: '30px', t: '.7s', n: 6 }), it('👧', 52, 78, 'from', { f: '50px', fy: '70px', t: '2.6s' })]],
+      ['Leo is going down in the lift.', 'Лео їде ліфтом униз.', () => [it('🔽', 12, 58, 'pulse', { f: '30px', t: '.7s', n: 6 }), it('👦', 52, 10, 'from', { f: '50px', fy: '-76px', t: '2.6s' })]]
+    ], 'q-shaft'],
+    ['basement', 'in the basement', 'в підвалі', [
+      ['Dad is sweeping the floor here.', 'Тут тато підмітає підлогу.', () => [it('👨', 24, 28, 'shake', { f: '54px', t: '1s', n: 5 }), it('🧹', 42, 18, 'sweep', { f: '48px', t: '1s', n: 5 })]],
+      ['A mouse is eating toast here.', 'Тут миша їсть тост.', () => [it('🐭', 24, 22, 'pulse', { f: '50px', t: '.5s', n: 9 }), it('🍞', 42, 20, 'shake', { f: '38px', t: '.5s', n: 9 })]]
+    ], 'q-dark']
   ];
+  const elsewhere = (items, cls) => toon([...items, it(CAT, 82, 22, 'from', { fx: '24cqw', t: '.9s' }), it('❓', 82, 80, 'pop', { f: '26px', d: '.9s' })], cls);
 
-  // ---- 2. Звірі та їхні справи: [картинка, зараз, зазвичай, переклад, репліки «це не я», мультик]
+  // ---- 2. Звірі та їхні справи: [картинка, зараз, зазвичай, переклад, предмет сценки]
   const ANIMALS = [['🦉', 'owl', 'сова'], ['🐧', 'penguin', 'пінгвін'], ['🦊', 'fox', 'лисиця'], ['🐻', 'bear', 'ведмідь'], ['🐭', 'mouse', 'миша'], ['🦁', 'lion', 'лев']];
+  const thing = (e, move = 'shake', set = {}) => it(e, 44, 22, move, { f: '42px', t: '.7s', n: 6, ...set });
   const ACTIONS = [
-    ['🍞', 'eating toast', 'eats toast', 'їсть тости', [['Not me! I am eating toast.', 'Це не я! Я їм тости.'], ['Mmm! And your note!', 'Ням! І твою записку!']],
-      a => toon([it(a, 22, 22, 'pulse', { f: '60px', t: '.4s', d: '.9s', n: 5 }), it('📝', 40, 44, 'gone', { o: 0, f: '34px', t: '1.1s' }), it('📝', 38, 44, 'arc', { f: '34px', fx: '38cqw', fy: '0px', s: .55 }), it('💥', 36, 60, 'pop', { f: '24px', d: '1s' }), it(CAT, 80, 22, 'hop', { t: '.5s', d: '1s', n: 4 })])],
-    ['📖', 'reading a comic', 'reads a comic', 'читає комікс', [['Not me! I am reading a comic about a silly cat.', 'Це не я! Я читаю комікс про кумедного кота.'], ['Oh! Hello, silly cat!', 'О! Привіт, кумедний коте!']],
-      a => toon([it(a, 18, 22, 'shake', { f: '58px', t: '.5s', n: 5 }), it('📖', 46, 18, '', { f: '48px' }), it('🐈', 46, 68, 'pop', { f: '34px', d: '.7s', t: '.8s' }), it('⭐', 60, 90, 'pop', { f: '22px', d: '1.3s' }), it(CAT, 82, 22, 'hop', { t: '.6s', d: '1.4s', n: 3 })])],
-    ['♟️', 'playing chess', 'plays chess', 'грає в шахи', [['Not me! I am playing chess with a potato.', 'Це не я! Я граю в шахи з картоплею.'], ['Oh no! The potato is good at chess!', 'О ні! Картопля добре грає в шахи!']],
-      a => toon([it(a, 18, 22, 'shake', { f: '58px', t: '.4s', d: '1.4s', n: 6 }), it('♟️', 42, 20, 'hop', { f: '34px', t: '.7s', n: 2 }), it('♟️', 56, 20, 'from', { f: '34px', r: '90deg', fr: '-90deg', d: '1.2s', t: '.4s' }), it('🥔', 80, 20, 'hop', { f: '52px', t: '.5s', d: '1.4s', n: 6 }), it('👑', 80, 68, 'from', { f: '34px', fy: '-120px', d: '1.3s', t: '.6s' })])],
-    ['🧹', 'sweeping the floor', 'sweeps the floor', 'підмітає підлогу', [['Not me! I am sweeping the floor.', 'Це не я! Я підмітаю підлогу.'], ['Bye-bye, cat!', 'Бувай, коте!']],
-      a => toon([it(a, 36, 22, 'from', { f: '58px', fx: '-24cqw', t: '1s' }), it('🧹', 54, 18, 'sweep', { f: '50px', t: '.5s', n: 5 }), it(CAT, 88, 30, 'from', { r: '200deg', fx: '-26cqw', fy: '8px', fr: '-560deg', d: '.7s', t: '1.3s' }), it('💨', 72, 18, 'pop', { f: '30px', d: '1s' })])],
-    ['🎬', 'watching a film', 'watches a film', 'дивиться фільм', [['Shh! Not me! I am watching a film about you.', 'Тсс! Це не я! Я дивлюся фільм про тебе.'], ['You are sleeping in it. It is a long film!', 'Ти там спиш. Це довгий фільм!']],
-      a => toon([it(a, 18, 22, 'shake', { f: '56px', t: '.8s', n: 4 }), it('🍿', 36, 18, 'hop', { f: '34px', t: '.5s', n: 6 }), '<b class="q-screen">🐈<small>💤</small></b>'])],
-    ['🎮', 'playing computer games', 'plays computer games', 'грає в комп’ютерні ігри', [['Not me! I am playing computer games.', 'Це не я! Я граю в комп’ютерні ігри.'], ['You are in my game! Jump, cat, jump!', 'Ти в моїй грі! Стрибай, коте, стрибай!']],
-      a => toon([it(a, 14, 88, 'shake', { f: '40px', t: '.4s', n: 10 }), it('🎮', 30, 90, 'shake', { f: '32px', t: '.2s', n: 20 }), it(CAT, 40, 18, 'jump', { t: '1.2s', n: 4 }), it('📦', 72, 16, 'pass', { f: '34px', t: '1.2s', n: 4 }), it('⭐', 84, 92, 'pulse', { f: '26px', t: '.6s', n: 8 })], 'q-game')],
-    ['✏️', 'doing homework', 'does homework', 'робить домашнє завдання', [['Not me! I am doing my maths homework.', 'Це не я! Я роблю домашнє з математики.'], ['One cat and one cat is... too many cats!', 'Один кіт і один кіт – це... забагато котів!']],
-      a => toon([it(a, 13, 22, 'shake', { f: '54px', t: '.6s', d: '1.4s', n: 5 }), it(CAT, 36, 20, '', { f: '38px' }), it('➕', 50, 28, 'pop', { f: '22px', d: '.4s' }), it(CAT, 64, 20, 'pop', { f: '38px', d: '.7s' }),
-        ...[[78, 20, 1.2], [90, 24, 1.4], [70, 66, 1.6], [84, 70, 1.8], [50, 72, 2]].map(([x, y, d]) => it(CAT, x, y, 'pop', { f: '32px', d: d + 's' }))])],
-    ['🍽️', 'washing up', 'washes up', 'миє посуд', [['Not me! I am washing up.', 'Це не я! Я мию посуд.'], ['Oops! You are not a plate!', 'Ой! Ти ж не тарілка!']],
-      a => toon([it(a, 18, 22, 'pulse', { f: '58px', t: '.5s', n: 6 }), it('🍽️', 42, 20, '', { f: '36px' }), it(CAT, 74, 22, 'shake', { t: '.3s', n: 12 }), it('🧽', 74, 48, 'scrub', { f: '30px', t: '.5s', n: 7 }),
-        ...[[62, 0], [70, .4], [80, .2], [88, .6]].map(([x, d]) => it('', x, 60, 'rise', { t: '1.4s', d: d + 's', n: 3 }).replace('<i ', '<i class="q-bub" '))])]
+    ['🍞', 'eating toast', 'eats toast', 'їсть тости', () => [thing('🍞', 'pulse')]],
+    ['📖', 'reading a comic', 'reads a comic', 'читає комікс', () => [thing('📖', 'pulse', { t: '1.4s', n: 3 })]],
+    ['♟️', 'playing chess', 'plays chess', 'грає в шахи', () => [thing('♟️', 'hop'), it('♟️', 56, 22, 'hop', { f: '42px', t: '.7s', d: '.35s', n: 6 })]],
+    ['🧹', 'sweeping the floor', 'sweeps the floor', 'підмітає підлогу', () => [thing('🧹', 'sweep')]],
+    ['🎬', 'watching a film', 'watches a film', 'дивиться фільм', () => [it('🍿', 41, 22, 'hop', { f: '30px', t: '.7s', n: 6 }), it('📺', 60, 24, 'pulse', { f: '56px', t: '1.4s', n: 3 })]],
+    ['🎮', 'playing computer games', 'plays computer games', 'грає в комп’ютерні ігри', () => [thing('🎮', 'shake', { t: '.4s', n: 10 }), it('⭐', 54, 78, 'rise', { f: '24px', t: '1s', n: 4 })]],
+    ['✏️', 'doing homework', 'does homework', 'робить домашнє завдання', () => [it('📄', 46, 18, '', { f: '44px' }), it('✏️', 46, 34, 'scrub', { f: '30px', t: '.6s', n: 7 })]],
+    ['🍽️', 'washing up', 'washes up', 'миє посуд', () => [it('🍽️', 46, 20, '', { f: '46px' }), it('🧽', 42, 32, 'scrub', { f: '28px', t: '.6s', n: 7 })]]
   ];
   const LAZY = [ACTIONS[3], ACTIONS[6], ACTIONS[7]]; // цього Піксель не любить
   const FUN = [['😴', '', 'sleeps on the chess board', 'спить на шахівниці'], ACTIONS[0], ACTIONS[4], ACTIONS[5]];
 
-  // ---- 3. Питання з помилкою: замість ключа у Пікселя летить щось інше. [предмет і слова звіра, відповідь Пікселя, мультик]
-  const thrown = (a, e, more, cat = it(CAT, 78, 22, 'shake', { t: '.2s', d: '1s', n: 4 }), set = {}) =>
-    toon([it(a, 18, 22, 'swing', { f: '58px', t: '.6s' }), cat, it(e, 76, 58, 'arc', { f: '38px', fx: '-56cqw', fy: '10px', t: '1s', ...set }), ...more]);
-  const wrongGift = deck([
-    [['The key? Here is my old sock!', 'Ключ? Ось моя стара шкарпетка!'], ['Yuck! Wash it, please!', 'Фу! Помий її, будь ласка!'],
-      a => thrown(a, '🧦', [it('🤢', 90, 84, 'pop', { f: '26px', d: '1.2s' }), it('〰️', 70, 96, 'rise', { f: '20px', d: '1.2s', t: '1s', n: 3 })])],
-    [['The key? Here is a fish!', 'Ключ? Ось риба!'], ['Mmm! Thank you! What key?', 'Ням! Дякую! Який ключ?'],
-      a => thrown(a, '🐟', [it('❤️', 88, 70, 'rise', { f: '26px', d: '1.1s', t: '1.1s', n: 3 }), it('❤️', 70, 80, 'rise', { f: '20px', d: '1.5s', t: '1.1s', n: 3 })], it(CAT, 80, 22, 'hop', { t: '.5s', d: '1s', n: 5 }), { r: '20deg' })],
-    [['The key? Here is a cake!', 'Ключ? Ось торт!'], ['Splat! There is cake in my ears!', 'Шльоп! У мене торт у вухах!'],
-      a => thrown(a, '🎂', [it('💥', 77, 50, 'flash', { o: 0, f: '80px', d: '.95s', t: '.5s' }), it('🍓', 62, 14, 'from', { f: '20px', fx: '16cqw', fy: '-50px', d: '1s', t: '.5s' }), it('🍰', 91, 14, 'from', { f: '24px', fx: '-12cqw', fy: '-50px', d: '1s', t: '.5s' })], undefined, { r: '180deg' })],
-    [['The key? Here is a balloon!', 'Ключ? Ось повітряна кулька!'], ['Help! I am flying! Bye-bye!', 'Рятуйте! Я лечу! Бувайте!'],
-      a => toon([it(a, 18, 22, 'hop', { f: '58px', t: '.6s', n: 3 }), it('🎈', 72, 92, 'float', { f: '44px', t: '2.4s' }), it(CAT, 74, 52, 'float', { f: '42px', t: '2.4s' }), it('☁️', 46, 100, 'from', { f: '34px', fx: '20cqw', t: '3s' })])],
-    [['The key? Here is a drum!', 'Ключ? Ось барабан!'], ['Boom! Boom! My ears!', 'Бум! Бум! Мої вуха!'],
-      a => toon([it(a, 18, 22, 'hop', { f: '58px', t: '.4s', n: 8 }), it('🥁', 44, 18, 'pulse', { f: '48px', t: '.4s', n: 8 }), it('🎵', 56, 74, 'rise', { f: '24px', t: '.8s', n: 4 }), it('💢', 90, 78, 'pulse', { f: '24px', t: '.4s', n: 8 }), it(CAT, 80, 22, 'jump', { t: '.8s', n: 4 })], 'q-quake')]
-  ]);
-
-  // ---- 4. Двері сердяться на неправду: [двері, Піксель, мультик]
-  const wrongTruth = deck([
-    [['No! That is not Pixel!', 'Ні! Це не про Пікселя!'], ['Ouch! I am a cat pizza!', 'Ой! Я котяча піца!'],
-      () => toon([it('🚪', 44, 16, 'slam', { f: '88px', t: '1s' }), it('💥', 74, 30, 'flash', { o: 0, f: '70px', d: '.75s', t: '.5s' }), it(CAT, 78, 4, 'flat', { f: '52px', d: '.75s', t: '.4s' }).replace('<i ', '<i class="q-flat" '), it('⭐', 70, 56, 'pop', { f: '20px', d: '1.2s' }), it('⭐', 86, 62, 'pop', { f: '20px', d: '1.4s' })])],
-    [['Ha-ha-ha! No! Oh! Where is my nose?', 'Ха-ха-ха! Ні! Ой! А де мій ніс?'], ['Here it is! I am a clown now!', 'Ось він! Тепер я клоун!'],
-      () => toon([it('🚪', 26, 16, 'shake', { f: '88px', t: '.25s', n: 8 }), it(CAT, 78, 22, 'hop', { f: '56px', t: '.5s', d: '2.2s', n: 4 }), '<i class="q-nose" style="--qx:69;--qy:42px;--qa:q-roll;--qt:1.4s;--qd:.8s;--qfx:-38cqw"></i>', it('🎉', 90, 84, 'pop', { f: '28px', d: '2.2s' })])],
-    [['No! I am going for a walk. Bye-bye!', 'Ні! Я йду гуляти. Бувай!'], ['Stop! Doors don’t have legs!', 'Стій! У дверей немає ніг!'],
-      () => toon([it('🚪', 34, 26, 'run', { f: '78px', t: '2s', n: 2 }), it('👟', 28, 10, 'run', { f: '26px', t: '2s', n: 2 }), it('👟', 40, 10, 'run', { f: '26px', t: '2s', n: 2 }), it(CAT, 78, 22, 'hop', { t: '.5s', n: 8 })])],
-    [['No! Open me again!', 'Ні! Відчини мене ще раз!'], ['A door, and a door, and a door... Help!', 'Двері, і двері, і двері... Рятуйте!'],
-      () => toon([88, 70, 54, 40, 28].map((f, i) => it('🚪', [15, 34, 49, 61, 70][i], 16, 'pop', { f: f + 'px', d: i * .35 + 's' })).concat(it(CAT, 86, 22, 'shake', { t: '.3s', d: '1.6s', n: 6 })))]
-  ]);
-
-  // ---- 5. Скриня з характером: [скриня, Піксель, мультик]
-  const wrongCode = deck([
-    [['Aaa... aaa... ACHOO!', 'Ааа... ааа... АПЧХИ!'], ['Look! It is Dad’s sock!', 'Дивись! Це татова шкарпетка!'],
-      () => toon([it('🧰', 24, 18, 'sneeze', { f: '62px', t: '1.2s' }), it('💨', 44, 34, 'pop', { f: '36px', d: '1s' }), it(CAT, 82, 22, 'push', { t: '.8s', d: '1.1s' }),
-        ...[['🧦', 80, 58, 0], ['🍞', 52, 90, .1], ['🐟', 62, 14, .2], ['🎾', 94, 96, .15], ['✏️', 40, 96, .05]].map(([e, x, y, d]) => it(e, x, y, 'from', { f: '28px', fx: `${24 - x}cqw`, fy: `${y - 40}px`, fr: '-360deg', t: '.7s', d: 1 + d + 's' }))])],
-    [['Snap! Mmm, a sandwich!', 'Клац! Ням, бутерброд!'], ['Ouch! It is not a sandwich! It is my tail!', 'Ой! Це не бутерброд! Це мій хвіст!'],
-      () => toon([it(CAT, 48, 22, 'yelp', { f: '56px', t: '1s', d: '.8s', n: 2 }), it('🧰', 80, 18, 'bite', { f: '58px', t: '.8s' }), it('💥', 64, 40, 'flash', { o: 0, f: '50px', d: '.7s', t: '.5s' })])],
-    [['Buuurp! Sorry! I always eat socks for breakfast.', 'Бе-е-е! Вибач! Я завжди їм шкарпетки на сніданок.'], ['Phew! Open the window!', 'Фу! Відчини вікно!'],
-      () => toon([it('🧰', 24, 18, 'sneeze', { f: '62px', t: '1s' }), it('💨', 50, 34, 'from', { f: '54px', fx: '-20cqw', t: '1s', d: '.8s' }), it('🧦', 38, 78, 'arc', { f: '26px', fx: '-14cqw', fy: '40px', d: '.8s', t: '.8s' }), it(CAT, 84, 26, 'from', { r: '25deg', fx: '-12cqw', fr: '-25deg', d: '1.3s', t: '.5s' }), it('🤢', 92, 84, 'pop', { f: '26px', d: '1.7s' })])],
-    [['Boo! No! I am sleeping here!', 'Бу! Ні! Я тут сплю!'], ['Aaah! Sorry, ghost! Good night!', 'Ааа! Вибач, привиде! На добраніч!'],
-      () => toon([it('🧰', 30, 14, 'shake', { f: '58px', t: '.3s', n: 4 }), it('👻', 30, 66, 'from', { f: '58px', fy: '60px', d: '.9s', t: '.4s' }), it(CAT, 78, 22, 'yelp', { f: '52px', t: '.8s', d: '1s', n: 3 }), it('💤', 48, 104, 'pop', { f: '24px', d: '2.6s' })], 'q-dark')]
-  ]);
+  // ---- 3–5. Не вийшло: звір не розуміє, двері й скриня лишаються зачиненими
+  const puzzled = a => toon([it(a, 28, 22, 'swing', { f: '58px', t: '1s', n: 2 }), it('❓', 44, 80, 'pop', { f: '34px', d: '.3s' }), it(CAT, 78, 22)]);
+  const closed = (e, f) => toon([it(e, 40, 16, 'shake', { f, t: '.3s', n: 3 }), it('🔒', 54, 56, 'pop', { f: '34px', d: '.7s' }), it(CAT, 80, 22)]);
 
   // ---- Радість, коли все правильно
   const spark = (d = .4) => [[14, 92], [88, 88], [30, 104], [72, 108]].map(([x, y], i) => it('✨', x, y, 'pulse', { f: '24px', t: '.7s', d: d + i * .15 + 's', n: 4 }));
@@ -203,12 +161,13 @@ App.page((data, main) => {
       if (!b) return;
       box.querySelectorAll('[data-p]').forEach(x => { x.firstElementChild.textContent = x.classList.contains('q-no') ? '❌' : ''; });
       const p = PLACES.find(x => x[0] === b.dataset.p), ok = p === right;
-      b.firstElementChild.textContent = ok ? '🐈📝' : '🐈❌';
+      b.firstElementChild.textContent = ok ? '🐈📝' : '❌';
       if (!ok) {
         b.disabled = true;
         oops(b);
         look(1 + others.indexOf(p));
-        tell(false, `Записки тут немає. Перечитай: It is not ${p[1]}. Це означає «не ${p[2]}».`, p[5](), ['🐈', p[4]]);
+        const [en, uk, draw] = pick(p[3]);
+        tell(false, `Записки тут немає. Перечитай: It is not ${p[1]}. Це означає «не ${p[2]}».`, elsewhere(draw(), p[4]), ['🐈', [[en, uk]]]);
         return;
       }
       look();
@@ -238,7 +197,7 @@ App.page((data, main) => {
         b.disabled = true;
         oops(b);
         look(1);
-        tell(false, c.act === acts[1] ? 'Це друг робить usually – зазвичай. А треба знайти, що він робить now – зараз.' : 'Про це в записці немає. Перечитай, що друг робить now – зараз.', c.act[5](c.a[0]), [c.a[0], c.act[4]]);
+        tell(false, c.act === acts[1] ? 'Це друг робить usually – зазвичай. А треба знайти, що він робить now – зараз.' : 'Про це в записці немає. Перечитай, що друг робить now – зараз.', elsewhere([it(c.a[0], 24, 22, 'shake', { f: '58px', t: '.9s', n: 4 }), ...c.act[4]()]), [c.a[0], [[`I am ${c.act[1]} now.`, `Я зараз ${me(c.act[3])}.`]]]);
         return;
       }
       lock(box);
@@ -248,6 +207,10 @@ App.page((data, main) => {
       next(ask);
     };
   }
+
+  // «він їсть» → «я їм»
+  const ME = { їсть: 'їм', читає: 'читаю', грає: 'граю', підмітає: 'підмітаю', дивиться: 'дивлюся', робить: 'роблю', миє: 'мию' };
+  const me = text => text.replace(/^\S+/, w => ME[w]);
 
   // ---- 3. Питання: друг розуміє лише правильне
   function ask() {
@@ -269,10 +232,9 @@ App.page((data, main) => {
         const b = e.target.closest('button');
         if (!b) return;
         if (b.textContent !== r.right) {
-          const [says, cat, picture] = wrongGift();
           b.disabled = true;
           oops(b);
-          tell(false, b.textContent === 'Is' ? 'Звір не зрозумів. У питанні є дія have, тому Is не підходить. Вибери Do або Does.' : `Звір не зрозумів. ${r.hint}`, picture(friend[0]), [friend[0], [says]], ['🐈', [cat]]);
+          tell(false, b.textContent === 'Is' ? 'Звір не зрозумів. У питанні є дія have, тому Is не підходить. Вибери Do або Does.' : `Звір не зрозумів. ${r.hint}`, puzzled(friend[0]), [friend[0], [['I don’t understand.', 'Я не розумію.'], ['Ask again, please.', 'Запитай ще раз, будь ласка.']]]);
           return;
         }
         lock(box);
@@ -305,16 +267,15 @@ App.page((data, main) => {
         const b = e.target.closest('[data-f]');
         if (!b) return;
         if (b.dataset.f !== often) {
-          const [says, cat, picture] = wrongTruth();
           b.disabled = true;
           oops(b);
           S.querySelector('.q-week').classList.add('q-look');
-          tell(false, `${cap(b.dataset.f)} – ${OFTEN[b.dataset.f][2]}. А Піксель ${count ? 'робить це' : 'не робить цього'} ${OFTEN[often][3]}. Порахуй малюнки.`, picture(), ['🚪', [says]], ['🐈', [cat]]);
+          tell(false, `${cap(b.dataset.f)} – ${OFTEN[b.dataset.f][2]}. А Піксель ${count ? 'робить це' : 'не робить цього'} ${OFTEN[often][3]}. Порахуй малюнки.`, closed('🚪', '88px'), ['🚪', [['The door is closed.', 'Двері зачинені.'], ['Look at the week again.', 'Подивися на тиждень ще раз.']]]);
           return;
         }
         lock(box);
         b.classList.add('good');
-        tell(true, `${cap(often)} – ${OFTEN[often][2]}: ${OFTEN[often][3]}.`, i ? WIN.open() : WIN.nod(), ['🚪', [[`Yes! Pixel ${often} ${act[2]}.`, `Так! Піксель ${OFTEN[often][0]} ${act[3]}.`], i ? ['Come in!', 'Заходь!'] : ['Ha-ha-ha! I know this cat!', 'Ха-ха-ха! Знаю я цього кота!']]]);
+        tell(true, `${cap(often)} – ${OFTEN[often][2]}: ${OFTEN[often][3]}.`, i ? WIN.open() : WIN.nod(), ['🚪', [[`Yes! Pixel ${often} ${act[2]}.`, `Так! Піксель ${OFTEN[often][0]} ${act[3]}.`], i ? ['Come in!', 'Заходь!'] : ['Thank you!', 'Дякую!']]]);
         if (i) next(chest); else next(() => { step--; i = 1; round(); });
       };
     };
@@ -340,13 +301,13 @@ App.page((data, main) => {
       const btn = e.target.closest('[data-w]');
       if (!btn) return;
       if (btn.dataset.w !== code[k]) {
-        const [says, cat, picture] = wrongCode(), why = k ? `Після уроку «${uk[k - 1]}» іде інший. Перечитай підсвічене речення й почни спочатку.` : 'Перший урок інший. First – спочатку. Перечитай підсвічене речення.';
+        const why = k ? `Після уроку «${uk[k - 1]}» іде інший. Перечитай підсвічене речення й почни спочатку.` : 'Перший урок інший. First – спочатку. Перечитай підсвічене речення.';
         look(clue[k]);
         k = 0;
         slots.forEach(s => { s.textContent = '?'; s.classList.remove('in'); });
         box.querySelectorAll('button').forEach(x => { x.disabled = false; });
         oops(btn);
-        tell(false, why, picture(), ['🧰', [says]], ['🐈', [cat, ['Start again.', 'Почни спочатку.']]]);
+        tell(false, why, closed('🧰', '66px'), ['🧰', [['The box is closed.', 'Скриня зачинена.'], ['Start again.', 'Почни спочатку.']]]);
         return;
       }
       S.querySelectorAll('.q-no').forEach(x => x.classList.remove('q-no', 'q-last'));
@@ -382,7 +343,7 @@ App.page((data, main) => {
     scene({
       title: n === ENDS.length ? 'Усі кінцівки знайдено!' : `Кінцівок знайдено: ${n} з ${ENDS.length}`, who: friend[0], mood: 'q-nod', lines: end.slice(5),
       body: `<div class="q-final">${end[4](friend[0], witness[0])}<div class="q-confetti" aria-hidden="true">${confetti}</div></div>
-        <div>${n === ENDS.length ? 'Молодець! Можна грати ще: місця, звірі, код і жарти щоразу інші.' : 'Спробуй ще раз: у коробці може бути інше.'}</div>
+        <div>${n === ENDS.length ? 'Молодець! Можна грати ще: місця, звірі й код щоразу інші.' : 'Спробуй ще раз: у коробці може бути інше.'}</div>
         <div class="q-home"><b>Гра вдома.</b> Сховай щось і підкажи рідним англійською: ${App.mixed('It is not in the lift.')} ${App.mixed('It is under the bed!')}</div>
         <div class="row"><button type="button" class="go" id="again">Грати ще раз</button><a class="btn" href="index.html">На головну</a></div>`
     });

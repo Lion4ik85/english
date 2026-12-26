@@ -481,14 +481,8 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .q-toon i { position: absolute; left: calc(var(--qx) * 1%); bottom: var(--qy); width: 1.3em; margin-left: -.65em; font-size: var(--qf, 48px); font-style: normal; line-height: 1.1; text-align: center; opacity: var(--qo, 1); rotate: var(--qr, 0deg); scale: var(--qs, 1); }
 .q-toon.q-dark { background: linear-gradient(#4b3f72 0 80%, #6b5344 80%); }
 .q-toon.q-shaft { background: linear-gradient(90deg, #d9c9f5 0 36%, #9fb0c3 36% 37%, #cfd8e3 37% 67%, #9fb0c3 67% 68%, #d9c9f5 68%); }
-.q-toon.q-game { background: linear-gradient(#1f1147 0 84%, #38e08c 84%); }
 .q-toon.q-glow { background: radial-gradient(circle at 50% 60%, #fff6c9, #ffd23f 45%, #ff9d5c); }
 .q-toon.q-disco { background: linear-gradient(120deg, #7b2ff7, #f107a3, #ffb703, #2ec4b6); background-size: 300% 100%; }
-.q-toon .q-bub { width: 16px; height: 16px; margin-left: -8px; border: 2px solid #fff; border-radius: 50%; background: #ffffff66; }
-.q-toon .q-nose { width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a9a, #e0162b 60%); }
-.q-toon .q-flat { transform-origin: 50% 100%; transform: scale(1.7, .28); }
-.q-screen { position: absolute; right: 5%; bottom: 40px; display: grid; place-items: center; width: 44%; height: 88px; border: 5px solid #2a1a5e; border-radius: 8px; background: #fff3c4; font-size: 44px; line-height: 1; }
-.q-screen small { position: absolute; top: 4px; right: 14%; font-size: 22px; }
 .q-board { position: absolute; left: 26%; right: 26%; bottom: 14px; height: 26px; border: 3px solid #2a1a5e; border-radius: 6px; background: repeating-linear-gradient(90deg, #fff 0 16px, #2a1a5e 16px 32px); }
 .q-final { position: relative; }
 .q-confetti { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; pointer-events: none; }
@@ -496,9 +490,7 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .q-toon i { animation: var(--qa, none) var(--qt, .8s) var(--qd, 0s) var(--qn, 1) ease-in-out backwards; }
-  .q-toon.q-quake { animation: q-quake .4s 8; }
   .q-toon.q-disco { animation: q-disco 4s linear 5 alternate; }
-  .q-screen small { animation: q-rise 1.6s infinite; }
   .q-confetti u { animation: q-confetti 2.4s linear 5 both; }
   .q-steps b { animation: q-walk .9s ease-in-out backwards; }
   .q-who { display: inline-block; }
@@ -525,31 +517,17 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 @keyframes q-arc { from { transform: translate(var(--qfx, 0), var(--qfy, 0)); } 50% { transform: translate(calc(var(--qfx, 0px) / 2), -56px) rotate(200deg); } 100% { transform: rotate(360deg); } }
 @keyframes q-pop { from { transform: scale(0); } 70% { transform: scale(1.35); } }
 @keyframes q-gone { 0%, 85% { opacity: 1; } }
-@keyframes q-flash { from { opacity: 1; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.2); } }
 @keyframes q-hop { 50% { transform: translateY(-26px); } }
-@keyframes q-jump { 15%, 85% { transform: none; } 50% { transform: translateY(-62px); } }
-@keyframes q-yelp { 20% { transform: translateY(-70px) rotate(-20deg); } 40% { transform: translateY(-64px) rotate(20deg); } 60% { transform: none; } }
 @keyframes q-shake { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
 @keyframes q-pulse { 50% { transform: scale(1.25); } }
-@keyframes q-spin { to { transform: rotate(360deg); } }
 @keyframes q-swing { 40% { transform: rotate(-24deg); } 70% { transform: rotate(18deg); } }
 @keyframes q-sweep { 50% { transform: translateX(22px) rotate(-24deg); } }
 @keyframes q-scrub { 50% { transform: translateX(26px); } }
-@keyframes q-push { 45% { transform: translateX(12cqw) rotate(14deg); } }
 @keyframes q-lift { 25%, 75% { transform: translateY(-84px); } 50% { transform: none; } }
-@keyframes q-run { from { transform: translateX(90cqw); } to { transform: translateX(-100cqw); } }
-@keyframes q-pass { from { transform: translateX(40cqw); } to { transform: translateX(-90cqw); } }
 @keyframes q-rise { from { opacity: 0; transform: none; } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-56px) rotate(14deg); } }
-@keyframes q-float { from { transform: translateY(46px); } 40% { transform: translateY(40px) rotate(-8deg); } 75% { transform: translateY(-6px) rotate(10deg); } }
-@keyframes q-roll { from { transform: translate(var(--qfx, 0), 0); } 60% { transform: translate(calc(var(--qfx, 0px) / 4), 26px); } }
-@keyframes q-slam { 40% { transform: scaleX(.12) translateX(-60px); } 70% { transform: scaleX(1.25) rotate(6deg); } }
-@keyframes q-flat { from { transform: none; } }
-@keyframes q-sneeze { 40% { transform: scale(1.15, 1.3); } 60% { transform: scale(1.3, 1.4) rotate(-10deg); } 80% { transform: scale(1.3, .7); } }
-@keyframes q-bite { 50% { transform: translateX(8cqw) rotate(-10deg); } 85% { transform: translateX(-12cqw) scale(1.2); } }
 @keyframes q-open { 50% { transform: perspective(300px) rotateY(-70deg); } }
 @keyframes q-dance { 25% { transform: translate(-7px, -12px) rotate(-14deg); } 75% { transform: translate(7px, -12px) rotate(14deg); } }
 @keyframes q-patrol { 25% { transform: translateX(-13cqw); } 75% { transform: translateX(13cqw); } }
-@keyframes q-quake { 25% { transform: translate(-3px, 2px); } 75% { transform: translate(3px, -2px); } }
 @keyframes q-disco { to { background-position: 100% 0; } }
 @keyframes q-confetti { from { transform: translateY(-24px); } to { transform: translateY(180px) rotate(540deg); } }
 @keyframes q-walk { from { left: calc((var(--was) - .5) * 35px - 14px); } 25%, 75% { transform: translateY(-5px) rotate(-8deg); } 50% { transform: rotate(8deg); } }
