@@ -235,7 +235,13 @@
     const p = new URLSearchParams(/^games\.html\?/.test(href) ? href.split('?')[1] : ''), mode = p.get('mode');
     return !mode || mode === 'results' || mode === 'fast' ? '' : `${mode}:${p.get('rule') || p.get('set')}`;
   };
-  App.linkStars = href => { const key = App.gameKey(href); return key && App.starRow(App.stars(App.best()[key])); };
+  // Результат вправи до правил ('sent:1-4'). Та сама гра за весь юніт ('sent:u1') містить усі його правила, тому теж рахується: береться кращий
+  App.bestOf = key => {
+    const all = App.best(), [mode, what] = key.split(':'), units = new Set(what.split(',').map(r => r.split('-')[0]));
+    const whole = /^\d+-\d/.test(what) && units.size === 1 ? all[`${mode}:u${[...units][0]}`] : null, own = all[key];
+    return own && whole ? (whole.ok / whole.total > own.ok / own.total ? whole : own) : own || whole;
+  };
+  App.linkStars = href => { const key = App.gameKey(href); return key && App.starRow(App.stars(App.bestOf(key))); };
 
   // Слово вивчене, коли кожну з цих вправ зроблено з ним без помилки. en-skill: { слово: { cards: true, … } }
   App.WORD_MODES = ['cards', 'quiz', 'pairs', 'build'];

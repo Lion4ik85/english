@@ -8,13 +8,15 @@
     const skill = store.get('en-skill', {}), best = App.best(), needs = []; // ok – без помилок, tried – зроблено хоча б раз
     if (day.words) {
       const words = App.wordsOf(data, day.words);
+      // Гру могли відкрити з плану (усі теми дня), окремо до кожної теми або за весь юніт
+      const played = m => !!best[`${m}:${day.words}`] || day.words.split(',').every(id => best[`${m}:${id}`] || best[`${m}:u${(data.words.find(t => t.id === id) || {}).unit}`]);
       App.WORD_MODES.forEach(m => { const ok = words.every(w => (skill[w[0]] || {})[m]); needs.push({
-        name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`, ok, tried: ok || !!best[`${m}:${day.words}`]
+        name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`, ok, tried: ok || played(m)
       }); });
     }
     [...day.grammar || [], ...day.tasks || []].forEach(t => {
       const key = App.gameKey(t.href || '');
-      if (key) needs.push({ name: t.text, href: t.href, ok: App.stars(best[key]) === 3, tried: !!best[key] });
+      if (key) needs.push({ name: t.text, href: t.href, ok: App.stars(App.bestOf(key)) === 3, tried: !!App.bestOf(key) });
     });
     return needs;
   };
