@@ -720,7 +720,8 @@ window.SITE_DATA = {
  "film": "choice"},
 {"date": "2027-01-01", "sticker": ["🐧", "a party penguin", "святковий пінгвін"], "title": "Відпочинок",
  "tasks": [
-  {"text": "Нічого не вчимо"}
+  {"text": "Гра «Пригоди Пікселя»: знайди подарунок", "href": "quest.html"},
+  {"text": "Більше нічого не вчимо"}
  ]},
 {"date": "2027-01-02", "sticker": ["🦊", "a fast fox", "швидка лисиця"], "title": "Unit 3: місто", "words": "places,people",
  "grammar": [
@@ -1053,7 +1054,7 @@ window.SITE_DATA = {
 "sentences": {
 "1-1": [
   ["We study maths every day.", "Ми вивчаємо математику щодня."],
-  ["Mia is studying science now.", "Мія зараз вивчає природознавство."],
+  ["Mia is studying science now.", "Мія зараз вивчає природничі науки."],
   ["The children are laughing now.", "Діти зараз сміються."],
   ["Leo plays football on Fridays.", "Лео грає у футбол щоп’ятниці."],
   ["I am doing my homework now.", "Я зараз роблю домашнє завдання."],
@@ -1062,7 +1063,7 @@ window.SITE_DATA = {
   ["She does her homework every evening.", "Вона робить домашнє завдання щовечора."]
 ],
 "1-2": [
-  ["Tom studies science at school.", "Том вивчає природознавство в школі."],
+  ["Tom studies science at school.", "Том вивчає природничі науки в школі."],
   ["Mum watches TV every evening.", "Мама дивиться телевізор щовечора."],
   ["Max does his homework after school.", "Макс робить домашнє завдання після школи."],
   ["She goes to the music room.", "Вона йде до кабінету музики."],
@@ -1076,13 +1077,13 @@ window.SITE_DATA = {
   ["Does Anna like music?", "Анна любить музику?"],
   ["Does he do his homework?", "Він робить домашнє завдання?"],
   ["We don’t have PE on Mondays.", "У нас немає фізкультури щопонеділка."],
-  ["Tom doesn’t like science.", "Том не любить природознавство."],
+  ["Tom doesn’t like science.", "Том не любить природничі науки."],
   ["Do you play football at school?", "Ти граєш у футбол у школі?"],
   ["Mia doesn’t study computer studies.", "Мія не вивчає інформатику."],
   ["I don’t play music every day.", "Я не граю музику щодня."]
 ],
 "1-4": [
-  ["Mia is good at science.", "У Мії добре з природознавством."],
+  ["Mia is good at science.", "У Мії добре з природничими науками."],
   ["We are good at music.", "У нас добре з музикою."],
   ["They are not good at PE.", "У них погано з фізкультурою."],
   ["Is Tom good at art?", "У Тома добре з малюванням?"],
@@ -1094,7 +1095,7 @@ window.SITE_DATA = {
 "1-5": [
   ["First, we have maths.", "Спочатку в нас математика."],
   ["Then she has break time.", "Потім у неї перерва."],
-  ["We have science before lunch.", "У нас природознавство перед обідом."],
+  ["We have science before lunch.", "У нас природничі науки перед обідом."],
   ["I have art after break time.", "У мене малювання після перерви."],
   ["First, I do my homework.", "Спочатку я роблю домашнє завдання."],
   ["Then I play football.", "Потім я граю у футбол."],
@@ -1187,7 +1188,7 @@ window.SITE_DATA = {
   ["We didn’t wait at the bank.", "Ми не чекали в банку."],
   ["She didn’t wash up yesterday.", "Учора вона не мила посуд."],
   ["Did they play music last Friday?", "Вони грали музику минулої п’ятниці?"],
-  ["Tom didn’t study science last week.", "Минулого тижня Том не вивчав природознавство."],
+  ["Tom didn’t study science last week.", "Минулого тижня Том не вивчав природничі науки."],
   ["Did he help his parents?", "Він допомагав батькам?"],
   ["My cousin didn’t dust the room.", "Мій двоюрідний брат не витирав пил у кімнаті."]
 ],

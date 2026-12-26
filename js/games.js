@@ -18,6 +18,7 @@ App.page((data, main) => {
   main.innerHTML = `<section class="sun"><div class="wrap"><h1>Ігри</h1>
     <label for="set">Що повторюємо</label><select id="set"></select>
     <div class="tabs" id="tabs">${App.MODES.map(m => `<button type="button" data-m="${m[0]}">${m[1]}</button>`).join('')}<button type="button" data-m="results">Мої результати</button></div>
+    <p class="after"><a class="btn" href="quest.html">🐈 Пригоди Пікселя</a></p>
     <div id="stage" tabindex="-1" role="region" aria-label="Гра"></div></div></section>`;
   const $ = id => document.getElementById(id), S = $('stage'), select = $('set');
   select.innerHTML = sets.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('');

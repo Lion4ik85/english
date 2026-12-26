@@ -410,3 +410,58 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .missing p { margin: 0; }
 .missing ul { list-style: none; margin: 0; padding: 0; }
 .missing li a { display: flex; align-items: center; min-height: 44px; padding: 0; line-height: 1.25; }
+
+/* Пригоди Пікселя */
+.quest .tr { display: none; }
+.quest.q-open .tr { display: block; }
+.q-steps { font-size: 20px; }
+.q-steps i { font-style: normal; opacity: .25; margin: 0 2px; }
+.q-steps .on { opacity: 1; }
+.q-big { font-size: 64px; line-height: 1.2; }
+.q-title { font-weight: 900; font-size: 19px; line-height: 1.3; }
+.q-say { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 12px; background: var(--soft); border-radius: 18px; text-align: left; }
+.q-who { font-size: 40px; line-height: 1.1; }
+.q-say .ln:last-child { border-bottom: 0; }
+.q-out:empty { display: none; }
+.q-out { display: grid; gap: 12px; justify-items: center; scroll-margin-bottom: 12px; }
+.q-out .q-say { width: 100%; }
+.q-hint, .q-uk { font-size: 16px; }
+.q-opts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.q-long { display: grid; }
+.q-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.q-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.q-cards button { flex-direction: column; gap: 4px; min-height: 84px; padding: 8px 4px; }
+.q-pic { font-size: clamp(26px, 8.500vw, 40px); line-height: 1.2; }
+[data-theme=dark] .q-steps { filter: invert(1); }
+.q-cards button:disabled:not(.good), .q-opts button:disabled:not(.good) { opacity: .45; }
+.quest .good { border-color: var(--ok) !important; border-width: 3px; }
+.q-house { position: relative; display: grid; grid-template: 64px 74px 60px 66px / minmax(0, 1fr) 78px; width: 100%; max-width: 380px; margin: auto; }
+.q-house button { min-height: 0; padding: 0; border-radius: 0; border: 3px solid #2a1a5e !important; color: #2a1a5e; font-size: 30px; }
+.q-house .q-roof { grid-area: 1 / 1 / 2 / 3; background: #d9534f; clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.q-house .q-top { grid-area: 2 / 1 / 3 / 2; background: #ffe9a8; }
+.q-house .q-lift { grid-area: 2 / 2 / 4 / 3; background: repeating-linear-gradient(90deg, #cfd8e3 0 36px, #9fb0c3 36px 39px); }
+.q-house .q-ground { grid-area: 3 / 1 / 4 / 2; display: flex; align-items: center; justify-content: center; background: #ffd9b8; border: 3px solid #2a1a5e; font-size: 26px; }
+.q-house .q-basement { grid-area: 4 / 1 / 5 / 3; background: #8a6d5a; color: #fff; border-top: 8px solid #6bbf59 !important; }
+.q-house button { flex-direction: row; gap: 8px; }
+.q-house .q-top::after { content: "🪟 🛏️ 🪟"; font-size: 24px; }
+.q-house .q-basement::after { content: "📦 📦"; font-size: 24px; }
+.q-house .q-lift::after { content: "↕"; font-size: 34px; font-weight: 900; }
+.q-house button:has(span:not(:empty))::after { display: none; }
+.q-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.q-week div { padding: 6px 0; background: var(--soft); border-radius: 10px; }
+.q-week b { display: block; font-size: 13px; }
+.q-week span { font-size: 24px; line-height: 1.4; }
+.q-none { font-weight: 700; }
+.q-code { display: flex; justify-content: center; gap: 8px; }
+.q-code span { display: grid; place-items: center; width: 52px; height: 52px; background: var(--soft); border: 2px dashed var(--line); border-radius: 12px; font-size: 26px; }
+.q-end { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 4px; font-size: 40px; background: linear-gradient(#a9dcff 0 74%, #8ed081 74%); border-radius: 18px; }
+.q-end span, .q-end b { display: inline-block; }
+.q-home { padding: 10px 12px; background: var(--soft); border-radius: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .q-end span { animation: q-hop .8s ease-in-out infinite alternate; }
+  .q-end span:last-child { animation-delay: .4s; }
+  .q-end b { animation: q-rock 1.200s ease-in-out infinite alternate; }
+  .q-house button span:not(:empty) { animation: q-hop .5s ease-in-out 4 alternate; display: inline-block; }
+}
+@keyframes q-hop { to { transform: translateY(-12px); } }
+@keyframes q-rock { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }

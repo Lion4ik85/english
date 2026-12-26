@@ -64,7 +64,8 @@
  "film": "choice"},
 {"date": "2027-01-01", "sticker": ["🐧", "a party penguin", "святковий пінгвін"], "title": "Відпочинок",
  "tasks": [
-  {"text": "Нічого не вчимо"}
+  {"text": "Гра «Пригоди Пікселя»: знайди подарунок", "href": "quest.html"},
+  {"text": "Більше нічого не вчимо"}
  ]},
 {"date": "2027-01-02", "sticker": ["🦊", "a fast fox", "швидка лисиця"], "title": "Unit 3: місто", "words": "places,people",
  "grammar": [
