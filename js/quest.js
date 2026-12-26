@@ -338,6 +338,7 @@ App.page((data, main) => {
     const all = store.get('en-quest', {});
     all[end[0]] = true;
     store.set('en-quest', all);
+    store.set('en-quest-won', App.today()); // за проходження 1 січня чи пізніше дають наліпку дня
     const n = Object.keys(all).length;
     const confetti = Array.from({ length: 18 }, (_, i) => `<u style="left:${(i * 37) % 100}%;background:${['#ffd23f', '#ff5d8f', '#4cc9f0', '#7bd389', '#b388ff'][i % 5]};animation-delay:${(i % 9) * .22}s"></u>`).join('');
     scene({
@@ -347,7 +348,9 @@ App.page((data, main) => {
         <div class="q-home"><b>Гра вдома.</b> Сховай щось і підкажи рідним англійською: ${App.mixed('It is not in the lift.')} ${App.mixed('It is under the bed!')}</div>
         <div class="row"><button type="button" class="go" id="again">Грати ще раз</button><a class="btn" href="index.html">На головну</a></div>`
     });
-    document.getElementById('again').onclick = () => { step = 1; house(); };
+    const again = document.getElementById('again');
+    again.onclick = () => { step = 1; house(); };
+    setTimeout(() => { if (again.isConnected) App.celebrate(data); }, 4500); // спершу кінцівка, потім наліпка; пішли раніше – покаже головна
   }
   intro();
 });

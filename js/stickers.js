@@ -14,8 +14,12 @@
         name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`, ok, tried: ok || played(m)
       }); });
     }
-    return [...needs, ...games([...day.grammar || [], ...day.tasks || []])];
+    return [...needs, ...games([...day.grammar || [], ...day.tasks || []]), ...quests(day)];
   };
+  // Гра «Пригоди Пікселя» (1 січня): наліпку дає проходження цього дня чи пізніше, з будь-якими помилками.
+  // Для зарахування дня вона не потрібна, тому tried завжди true. en-quest-won – дата останнього проходження.
+  const quests = day => (day.tasks || []).filter(t => t.href === 'quest.html')
+    .map(t => ({ name: t.text, href: t.href, ok: store.get('en-quest-won', '') >= day.date, tried: true, quest: true }));
   const games = tasks => tasks.filter(t => App.gameKey(t.href || '')).map(t => {
     const best = App.bestOf(App.gameKey(t.href));
     return { name: t.text, href: t.href, ok: App.stars(best) === 3, tried: !!best };

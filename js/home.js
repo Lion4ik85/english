@@ -34,7 +34,9 @@ App.page((data, main) => {
     if (!day) return '';
     if (App.hasSticker(data, day)) return `<div class="prize">${App.stickerButton(day)}<div><b>Твоя наліпка! Натисни на неї.</b>${App.line(day.sticker[1], day.sticker[2])}</div></div>`;
     const needs = App.dayNeeds(data, day), left = needs.filter(n => !n.ok);
-    const text = needs.length
+    const text = needs.length && needs.every(n => n.quest)
+      ? `<b>Наліпка за пройдену гру</b><p>Дійди до кінця, помилки не заважають.</p><ul>${left.map(n => `<li><a href="${esc(n.href)}">${esc(n.name)}</a></li>`).join('')}</ul>`
+      : needs.length
       ? `<b>Наліпка за всі вправи без помилок</b><p>Готово ${needs.length - left.length} з ${needs.length}. Лишилося:</p><ul>${left.map(n => `<li><a href="${esc(n.href)}">${esc(n.name)}</a></li>`).join('')}</ul>`
       : '<b>Наліпка за відпочинок</b><p>Натисни «Заняття виконано».</p>';
     return `<div class="prize">${App.stickerShut(day)}<div>${text}</div></div>`;
