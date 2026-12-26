@@ -337,6 +337,18 @@
     b.onclick = () => { store.set('en-theme', root.dataset.theme === 'dark' ? 'light' : 'dark'); applyTheme(); label(); };
   }
 
+  // Браузер може показати стару сторінку з пам’яті. Питаємо сервер, яка версія зараз (?v=… у HTML, див. tools/version.sh),
+  // і один раз перезавантажуємось, якщо вона інша. Прогрес лежить у localStorage і не змінюється.
+  const version = text => (/js\/core\.js\?v=(\w+)/.exec(text) || [])[1], mine = version(document.currentScript.src);
+  if (mine && location.protocol !== 'file:') {
+    fetch(location.pathname, { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(html => {
+      const now = version(html);
+      if (!now || now === mine || sessionStorage.getItem('en-version') === now) return;
+      sessionStorage.setItem('en-version', now); // не більше одного разу на версію
+      location.reload();
+    }).catch(() => { /* без інтернету чи сховища лишається те, що є */ });
+  }
+
   // Сторінка викликає App.page(render), коли готова малювати
   App.page = render => {
     // Повернення кнопкою «Назад» має показати свіжий прогрес
