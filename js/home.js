@@ -25,7 +25,7 @@ App.page((data, main) => {
     return `<p class="when"><b>${label}.</b> ${App.longDate(day.date)}</p>
       <h1>${esc(day.title)}</h1>
       ${App.dayParts(data, day, 'task')}
-      <button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button>`;
+      <button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button><div class="missing" id="missing" role="status"></div>`;
   }
 
   // Наліпка дня на екрані: відкрита або силует і список того, що лишилося
@@ -93,6 +93,8 @@ App.page((data, main) => {
     if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true';
     const day = plan.find(d => d.date === b.dataset.date), had = App.hasSticker(data, day);
+    const missing = on && App.dayMissing(data, day);
+    if (missing) { document.getElementById('missing').innerHTML = missing; return; }
     App.setDay(day.date, on);
     draw();
     const again = document.getElementById('done');

@@ -22,7 +22,7 @@ App.page((data, main) => {
   const $ = id => document.getElementById(id), S = $('stage'), select = $('set');
   select.innerHTML = sets.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('');
 
-  let only = null; // вправи до окремих правил: games.html?mode=gram&set=u1&rule=1-1,1-2
+  let only = null; // вправи до окремих правил: games.html?mode=gram&set=u1&rule=1-1,1-2 (так само mode=sent)
   let straight = App.param('start') === '1'; // з уроку: правило щойно прочитали, тому одразу до завдань
   let duel = null, played = []; // виклик друга з посилання; слова цієї гри, щоб кинути виклик
   let timer = 0; // відлік «Швидкої хвилинки»
@@ -97,8 +97,17 @@ App.page((data, main) => {
     withClue.slice(Math.ceil(withClue.length / 2)).forEach(t => { delete t.clue; });
     return list;
   };
-  const sentences = () => units().flatMap(u => lesson(u).rules.flatMap((r, i) => r.examples.map(e => ({ en: e[0], uk: e[1], rule: r, id: `${u}-${i + 1}` }))))
+  const sentences = () => units().flatMap(u => lesson(u).rules.flatMap((r, i) => {
+    const id = `${u}-${i + 1}`;
+    return only && !only.includes(id) ? [] : [...r.examples, ...data.sentences[id] || []].map(e => ({ en: e[0], uk: e[1], rule: r, id }));
+  }))
     .filter(e => /^[A-Z][^.?!]*[.?!]$/.test(e.en) && e.en.split(' ').length > 3);
+
+  const sentenceTasks = count => {
+    const lists = shuffle(Object.values(shuffle(sentences()).reduce((all, e) => { (all[e.id] = all[e.id] || []).push(e); return all; }, {}))), mixed = [];
+    for (let i = 0; mixed.length < count && lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i]) mixed.push(l[i]); });
+    return shuffle(mixed.slice(0, count));
+  };
 
   function start(focus) {
     App.stop();
@@ -110,7 +119,7 @@ App.page((data, main) => {
     if (duel) q = shuffle(duel.words);
     else if (mode === 'gram') q = grammarTasks(12);
     else if (mode === 'read') q = units().flatMap(u => lesson(u).story.questions.map((x, i) => ({ ...x, story: lesson(u).story, first: i === 0 })));
-    else if (mode === 'sent') q = shuffle(sentences()).slice(0, 8);
+    else if (mode === 'sent') q = sentenceTasks(8);
     else if (mode === 'test') q = shuffle([...grammarTasks(10), ...shuffle(pool()).slice(0, 10).map(w => ({ w }))]);
     else if (mode === 'cards') q = shuffle(pool());
     else q = freshFirst(shuffle(pool())).slice(0, mode === 'pairs' ? 6 : 10);
@@ -484,7 +493,7 @@ App.page((data, main) => {
   select.value = set;
   mode = GAMES[wantMode] ? wantMode : GAMES[last.mode] ? last.mode : 'cards';
   const rules = (App.param('rule') || '').split(',').filter(id => data.grammar.some(g => g.rule === id));
-  if (mode === 'gram' && rules.length) only = rules;
+  if ((mode === 'gram' || mode === 'sent') && rules.length) only = rules;
   duel = App.readDuel(allWords);
   start(false);
   if (GAMES[wantMode]) requestAnimationFrame(() => S.scrollIntoView());

@@ -5,18 +5,23 @@
 
   // ---- Умова. Вправи дня, які сайт може перевірити: чотири вправи зі словами та ігри на 3 зірки.
   App.dayNeeds = (data, day) => {
-    const skill = store.get('en-skill', {}), best = App.best(), needs = [];
+    const skill = store.get('en-skill', {}), best = App.best(), needs = []; // ok – без помилок, tried – зроблено хоча б раз
     if (day.words) {
       const words = App.wordsOf(data, day.words);
-      App.WORD_MODES.forEach(m => needs.push({
-        name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`, ok: words.every(w => (skill[w[0]] || {})[m])
-      }));
+      App.WORD_MODES.forEach(m => { const ok = words.every(w => (skill[w[0]] || {})[m]); needs.push({
+        name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`, ok, tried: ok || !!best[`${m}:${day.words}`]
+      }); });
     }
     [...day.grammar || [], ...day.tasks || []].forEach(t => {
       const key = App.gameKey(t.href || '');
-      if (key) needs.push({ name: t.text, href: t.href, ok: App.stars(best[key]) === 3 });
+      if (key) needs.push({ name: t.text, href: t.href, ok: App.stars(best[key]) === 3, tried: !!best[key] });
     });
     return needs;
+  };
+  // День зараховується, коли кожну вправу, яку сайт може перевірити, зроблено хоча б раз. Повертає, чого бракує, або порожньо
+  App.dayMissing = (data, day) => {
+    const needs = App.dayNeeds(data, day), left = needs.filter(n => !n.tried);
+    return left.length ? `<p><b>Ще не все: зроблено ${needs.length - left.length} з ${needs.length}.</b> Пройди кожну вправу хоча б раз, помилки не завадять. Лишилося:</p><ul>${left.map(n => `<li><a href="${esc(n.href)}">${esc(n.name)}</a></li>`).join('')}</ul>` : '';
   };
   // Здобута наліпка лишається назавжди: en-stickers { дата: true }. У день без таких вправ вона належить позначці «виконано».
   App.hasSticker = (data, day) => App.dayNeeds(data, day).length ? !!store.get('en-stickers', {})[day.date] : !!App.days()[day.date];

@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $dir = Join-Path (Split-Path -Parent $PSScriptRoot) 'data'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $data = @{}
-$parts = foreach ($name in 'lessons', 'words', 'grammar', 'plan', 'links', 'tables') {
+$parts = foreach ($name in 'lessons', 'words', 'grammar', 'plan', 'links', 'tables', 'sentences') {
   $text = [IO.File]::ReadAllText((Join-Path $dir "$name.json"), $utf8).Trim()
   try { $data[$name] = $text | ConvertFrom-Json } catch { throw "Помилка в $name.json: $($_.Exception.Message)" }
   '"{0}": {1}' -f $name, $text
@@ -19,6 +19,12 @@ foreach ($g in $data.grammar) {
   $u, $n = $g.rule -split '-'
   $lesson = $data.lessons | Where-Object { $_.unit -eq [int]$u }
   if (-not $lesson -or [int]$n -lt 1 -or [int]$n -gt @($lesson.rules).Count) { $bad += "grammar.json: немає правила $($g.rule) – $($g.question)" }
+}
+foreach ($r in $data.sentences.PSObject.Properties) {
+  $u, $n = $r.Name -split '-'
+  $lesson = $data.lessons | Where-Object { $_.unit -eq [int]$u }
+  if (-not $lesson -or [int]$n -lt 1 -or [int]$n -gt @($lesson.rules).Count) { $bad += "sentences.json: немає правила $($r.Name)" }
+  foreach ($e in $r.Value) { if (@($e).Count -ne 2 -or $e[0] -notmatch '^[A-Z][^.?!]*[.?!]$' -or @($e[0] -split ' ').Count -lt 4) { $bad += "sentences.json: $($r.Name) – потрібне одне речення щонайменше з 4 слів і переклад: $($e[0])" } }
 }
 foreach ($t in $data.words) { if ($units -notcontains $t.unit) { $bad += "words.json: тема $($t.id) – немає Unit $($t.unit)" } }
 foreach ($d in $data.plan) {

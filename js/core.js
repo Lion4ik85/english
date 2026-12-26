@@ -191,8 +191,24 @@
     const out = /^https?:/.test(href);
     return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${out ? ' target="_blank" rel="noopener"' : ''}>${esc(text)}${out ? '<span aria-hidden="true"> ↗</span><span class="vh"> (нова вкладка)</span>' : ''}</a>`;
   };
+  // Відео з YouTube програється під своєю назвою. Програвач завантажується лише після натискання.
+  // З диска (file://) YouTube вбудовані відео не показує, тому там лишається посилання.
+  App.video = (url, title) => {
+    const id = (/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})/.exec(url) || [])[1];
+    return id && location.protocol !== 'file:' ? `<button type="button" class="watch" data-video="${id}" aria-expanded="false">${esc(title)}</button>` : App.link(url, '▶ ' + title);
+  };
+  const toggleVideo = b => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.player').forEach(p => p.remove()); // грає лише одне відео
+    document.querySelectorAll('[data-video]').forEach(x => x.setAttribute('aria-expanded', x === b && !open));
+    if (open) return;
+    App.stop();
+    const id = b.dataset.video;
+    b.insertAdjacentHTML('afterend', `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&amp;rel=0&amp;playsinline=1" title="${esc(b.textContent)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${App.link('https://www.youtube.com/watch?v=' + id, 'Не грає? Відкрити на YouTube')}</div>`);
+    b.scrollIntoView({ block: 'nearest' });
+  };
   App.films = (films, ids) => `<ul class="ext">${films.map((f, i) =>
-    `<li${ids ? ` id="film-${i + 1}"` : ''}>${App.link(f.url, f.title)}<p>${f.compilation ? 'Це збірка, досить першої історії. ' : ''}${App.mixed(f.task)}</p></li>`).join('')}</ul>`;
+    `<li${ids ? ` id="film-${i + 1}"` : ''}>${App.video(f.url, f.title)}<p>${f.compilation ? 'Це збірка, досить першої історії. ' : ''}${App.mixed(f.task)}</p></li>`).join('')}</ul>`;
   App.gameLinks = games => [[true, 'Від учительки'], [false, 'Інші']].map(([teacher, title]) => {
     const list = games.filter(g => !!g.teacher === teacher);
     return list.length ? `<h4>${title}</h4><ul class="ext">${list.map(g => `<li>${App.link(g.url, g.title)}</li>`).join('')}</ul>` : '';
@@ -262,9 +278,9 @@
   };
   function dayFilm(data, day) {
     if (!day.film) return '';
-    if (day.film === 'choice') return `<div class="film"><b>Відео за бажанням</b> ${App.link('links.html#films', '▶ Вибрати мультфільм або пісню')}</div>`;
+    if (day.film === 'choice') return `<details class="film"><summary>Відео за бажанням: вибрати мультфільм або пісню</summary>${App.films(data.links.flatMap(l => l.films))}</details>`;
     const f = data.links.find(l => l.unit === day.film.unit).films[day.film.n - 1];
-    return `<div class="film"><b>Відео за бажанням</b> ${App.link(f.url, '▶ ' + f.title)}<p>${App.mixed(day.film.task || f.task)}</p></div>`;
+    return `<div class="film"><b>Відео за бажанням</b> ${App.video(f.url, f.title)}<p>${App.mixed(day.film.task || f.task)}</p></div>`;
   }
   App.ruleLink = (data, id) => {
     const [u, n] = id.split('-').map(Number);
@@ -273,7 +289,7 @@
   };
 
   // ---- Дані: JSON-файли, а при відкритті з диска – їх копія data/bundle.js
-  const FILES = ['lessons', 'words', 'grammar', 'plan', 'links', 'tables'];
+  const FILES = ['lessons', 'words', 'grammar', 'plan', 'links', 'tables', 'sentences'];
   const fromBundle = () => new Promise((ok, fail) => {
     const s = document.createElement('script');
     s.src = 'data/bundle.js';
@@ -332,6 +348,8 @@
     }
     const b = e.target.closest('[data-s]');
     if (b) App.say(b.dataset.s);
+    const v = e.target.closest('[data-video]');
+    if (v) toggleVideo(v);
     const a = e.target.closest('[data-ask]');
     if (!a) return;
     const box = a.closest('.asks');

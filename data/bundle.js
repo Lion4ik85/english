@@ -657,7 +657,8 @@ window.SITE_DATA = {
 "plan": [
 {"date": "2026-12-26", "sticker": ["🤖", "Robo the robot", "робот Робо"], "title": "Unit 1: слова", "words": "subjects,school",
  "grammar": [
-  {"text": "Good at: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-4"}
+  {"text": "Good at: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-4"},
+  {"text": "Склади речення: Good at", "href": "games.html?mode=sent&set=u1&rule=1-4"}
  ],
  "tasks": [
   {"text": "Історія Robo at school і питання до неї", "href": "games.html?mode=read&set=u1"}
@@ -666,12 +667,14 @@ window.SITE_DATA = {
 {"date": "2026-12-27", "sticker": ["🦉", "a clever owl", "розумна сова"], "title": "Зараз чи завжди", "words": "order",
  "grammar": [
   {"text": "Завжди чи зараз, як додати -s, do і does: правила і вправи", "href": "games.html?mode=gram&set=u1&rule=1-1,1-2,1-3"},
-  {"text": "Що спочатку, що потім: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-5"}
+  {"text": "Що спочатку, що потім: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-5"},
+  {"text": "Склади речення: зараз, завжди, спочатку, потім", "href": "games.html?mode=sent&set=u1&rule=1-1,1-2,1-3,1-5"}
  ],
  "film": {"unit": 1, "n": 2}},
 {"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель"], "title": "Unit 2: слова", "words": "chores,freetime,home",
  "grammar": [
-  {"text": "Як часто: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-1"}
+  {"text": "Як часто: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-1"},
+  {"text": "Склади речення: як часто", "href": "games.html?mode=sent&set=u2&rule=2-1"}
  ],
  "tasks": [
   {"text": "Гра зі школи на Wordwall", "href": "https://wordwall.net/uk/resource/9384333/academy-stars-3-unit-2"},
@@ -681,7 +684,7 @@ window.SITE_DATA = {
 {"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець"], "title": "Як часто", "words": "often",
  "grammar": [
   {"text": "How often…? Правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-2"},
-  {"text": "Гра «Склади речення», Unit 2", "href": "games.html?mode=sent&set=u2"}
+  {"text": "Склади речення: Unit 2", "href": "games.html?mode=sent&set=u2"}
  ],
  "tasks": [
   {"text": "«Скажи про себе»: 5 речень", "href": "unit.html?u=2#about"}
@@ -690,7 +693,8 @@ window.SITE_DATA = {
 {"date": "2026-12-30", "sticker": ["🦁", "a brave lion", "хоробрий лев"], "title": "Перевірка Units 1–2", "words": "u1,u2",
  "grammar": [
   {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"},
-  {"text": "Гра «Граматика», Units 1–2", "href": "games.html?mode=gram&set=u1,u2"}
+  {"text": "Гра «Граматика», Units 1–2", "href": "games.html?mode=gram&set=u1,u2"},
+  {"text": "Склади речення: Units 1–2", "href": "games.html?mode=sent&set=u1,u2"}
  ],
  "tasks": [
   {"text": "Гра «Перевірка», Units 1–2", "href": "games.html?mode=test&set=u1,u2"}
@@ -708,7 +712,8 @@ window.SITE_DATA = {
  ]},
 {"date": "2027-01-02", "sticker": ["🦊", "a fast fox", "швидка лисиця"], "title": "Unit 3: місто", "words": "places,people",
  "grammar": [
-  {"text": "Де це? Як поводитися в місті? Правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-4,3-5"}
+  {"text": "Де це? Як поводитися в місті? Правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-4,3-5"},
+  {"text": "Склади речення: у місті", "href": "games.html?mode=sent&set=u3&rule=3-4,3-5"}
  ],
  "tasks": [
   {"text": "Діалог «Як пройти?» в ролях", "href": "unit.html?u=3#dialogue"}
@@ -717,12 +722,14 @@ window.SITE_DATA = {
 {"date": "2027-01-03", "sticker": ["🐭", "a quiet mouse", "тиха мишка"], "title": "Was, were", "words": "places,people",
  "grammar": [
   {"text": "Was, were: правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-1,3-2"},
-  {"text": "Did і -ed: правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-6,3-7"}
+  {"text": "Did і -ed: правила і вправи", "href": "games.html?mode=gram&set=u3&rule=3-6,3-7"},
+  {"text": "Склади речення: was, were, did", "href": "games.html?mode=sent&set=u3&rule=3-1,3-2,3-6,3-7"}
  ],
  "film": {"unit": 3, "n": 2}},
 {"date": "2027-01-04", "sticker": ["🐦", "a little bird", "маленька пташка"], "title": "Де ти був?", "words": "family,weather",
  "grammar": [
-  {"text": "Where, Who, When, What: правило і вправи", "href": "games.html?mode=gram&set=u3&rule=3-3"}
+  {"text": "Where, Who, When, What: правило і вправи", "href": "games.html?mode=gram&set=u3&rule=3-3"},
+  {"text": "Склади речення: Where, Who, When, What", "href": "games.html?mode=sent&set=u3&rule=3-3"}
  ],
  "tasks": [
   {"text": "Історія Where is my hat? і питання до неї", "href": "games.html?mode=read&set=u3"},
@@ -731,12 +738,14 @@ window.SITE_DATA = {
  "film": {"unit": 3, "n": 3}},
 {"date": "2027-01-05", "sticker": ["🦎", "a tiny lizard", "крихітна ящірка"], "title": "Unit 4: їжа", "words": "food,dishes,safari",
  "grammar": [
-  {"text": "Чашка, тарілка, пляшка: правило і вправи", "href": "games.html?mode=gram&set=u4&rule=4-4"}
+  {"text": "Чашка, тарілка, пляшка: правило і вправи", "href": "games.html?mode=gram&set=u4&rule=4-4"},
+  {"text": "Склади речення: чашка, тарілка, пляшка", "href": "games.html?mode=sent&set=u4&rule=4-4"}
  ],
  "film": {"unit": 4, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2027-01-06", "sticker": ["🐻", "a hungry bear", "голодний ведмідь"], "title": "Some, any", "words": "food,dishes,safari",
  "grammar": [
-  {"text": "Рахуємо чи ні, some і any: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-1,4-2"}
+  {"text": "Рахуємо чи ні, some і any: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-1,4-2"},
+  {"text": "Склади речення: some і any", "href": "games.html?mode=sent&set=u4&rule=4-1,4-2"}
  ],
  "tasks": [
   {"text": "Зазирнути в холодильник: There is some…", "href": "unit.html?u=4#about"}
@@ -744,7 +753,8 @@ window.SITE_DATA = {
  "film": {"unit": 4, "n": 3}},
 {"date": "2027-01-07", "sticker": ["🐆", "a fast leopard", "швидкий леопард"], "title": "Much, many", "words": "food,dishes,safari",
  "grammar": [
-  {"text": "Much чи many, let’s: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-3,4-5"}
+  {"text": "Much чи many, let’s: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-3,4-5"},
+  {"text": "Склади речення: much, many, let’s", "href": "games.html?mode=sent&set=u4&rule=4-3,4-5"}
  ],
  "tasks": [
   {"text": "Діалог «Готуємо салат» в ролях", "href": "unit.html?u=4#dialogue"},
@@ -754,7 +764,8 @@ window.SITE_DATA = {
 {"date": "2027-01-08", "sticker": ["🐉", "a golden dragon", "золотий дракон"], "title": "Підсумок", "words": "all",
  "grammar": [
   {"text": "Повторити правила, де були помилки", "href": "games.html?mode=results"},
-  {"text": "Гра «Граматика», усі правила", "href": "games.html?mode=gram&set=all"}
+  {"text": "Гра «Граматика», усі правила", "href": "games.html?mode=gram&set=all"},
+  {"text": "Склади речення: усі правила", "href": "games.html?mode=sent&set=all"}
  ],
  "tasks": [
   {"text": "Гра «Перевірка», Units 3–4", "href": "games.html?mode=test&set=u3,u4"},
@@ -1005,6 +1016,198 @@ window.SITE_DATA = {
   ["тарілка", "a plate of pasta", "two plates of pasta"],
   ["пляшка", "a bottle of water", "two bottles of water"]
  ]}
+]
+},
+"sentences": {
+"1-1": [
+  ["We study maths every day.", "Ми вивчаємо математику щодня."],
+  ["Mia is studying science now.", "Мія зараз вивчає природознавство."],
+  ["The children are laughing now.", "Діти зараз сміються."],
+  ["Leo plays football on Fridays.", "Лео грає у футбол щоп’ятниці."],
+  ["I am doing my homework now.", "Я зараз роблю домашнє завдання."],
+  ["The children have music on Mondays.", "У дітей музика щопонеділка."],
+  ["Dad is reading a book now.", "Тато зараз читає книжку."],
+  ["She does her homework every evening.", "Вона робить домашнє завдання щовечора."]
+],
+"1-2": [
+  ["Tom studies science at school.", "Том вивчає природознавство в школі."],
+  ["Mum watches TV every evening.", "Мама дивиться телевізор щовечора."],
+  ["Max does his homework after school.", "Макс робить домашнє завдання після школи."],
+  ["She goes to the music room.", "Вона йде до кабінету музики."],
+  ["Eva plays music every day.", "Єва грає музику щодня."],
+  ["My brother washes the dog.", "Мій брат миє собаку."],
+  ["He laughs at break time.", "Він сміється на перерві."],
+  ["My sister studies social studies.", "Моя сестра вивчає суспільствознавство."]
+],
+"1-3": [
+  ["Do they study art at school?", "Вони вивчають малювання в школі?"],
+  ["Does Anna like music?", "Анна любить музику?"],
+  ["Does he do his homework?", "Він робить домашнє завдання?"],
+  ["We don’t have PE on Mondays.", "У нас немає фізкультури щопонеділка."],
+  ["Tom doesn’t like science.", "Том не любить природознавство."],
+  ["Do you play football at school?", "Ти граєш у футбол у школі?"],
+  ["Mia doesn’t study computer studies.", "Мія не вивчає інформатику."],
+  ["I don’t play music every day.", "Я не граю музику щодня."]
+],
+"1-4": [
+  ["Mia is good at science.", "У Мії добре з природознавством."],
+  ["We are good at music.", "У нас добре з музикою."],
+  ["They are not good at PE.", "У них погано з фізкультурою."],
+  ["Is Tom good at art?", "У Тома добре з малюванням?"],
+  ["My sister is good at English.", "У моєї сестри добре з англійською."],
+  ["Are they good at maths?", "У них добре з математикою?"],
+  ["Leo isn’t good at computer studies.", "У Лео погано з інформатикою."],
+  ["I’m not good at football.", "У мене погано з футболом."]
+],
+"1-5": [
+  ["First, we have maths.", "Спочатку в нас математика."],
+  ["Then she has break time.", "Потім у неї перерва."],
+  ["We have science before lunch.", "У нас природознавство перед обідом."],
+  ["I have art after break time.", "У мене малювання після перерви."],
+  ["First, I do my homework.", "Спочатку я роблю домашнє завдання."],
+  ["Then I play football.", "Потім я граю у футбол."],
+  ["He plays music before school.", "Він грає музику перед школою."],
+  ["They have PE after English.", "У них фізкультура після англійської."]
+],
+"2-1": [
+  ["My sister always tidies up.", "Моя сестра завжди прибирає."],
+  ["I usually do my homework.", "Я зазвичай роблю домашнє завдання."],
+  ["Leo sometimes sweeps the floor.", "Лео іноді підмітає підлогу."],
+  ["We hardly ever watch a film.", "Ми майже ніколи не дивимося фільм."],
+  ["Dad never plays computer games.", "Тато ніколи не грає в комп’ютерні ігри."],
+  ["They always eat cereal.", "Вони завжди їдять пластівці."],
+  ["Mum usually makes toast.", "Мама зазвичай робить тости."],
+  ["Eva sometimes reads a comic.", "Єва іноді читає комікс."]
+],
+"2-2": [
+  ["How often do you wash up?", "Як часто ти миєш посуд?"],
+  ["How often does he make the bed?", "Як часто він застеляє ліжко?"],
+  ["I dust my room once a month.", "Я витираю пил у кімнаті раз на місяць."],
+  ["We play chess twice a week.", "Ми граємо в шахи двічі на тиждень."],
+  ["Eva eats toast three times a day.", "Єва їсть тости тричі на день."],
+  ["How often do they sweep the floor?", "Як часто вони підмітають підлогу?"],
+  ["Tom cleans the basement once a month.", "Том прибирає підвал раз на місяць."],
+  ["How often does Mia read a comic?", "Як часто Мія читає комікс?"]
+],
+"3-1": [
+  ["I was at the library yesterday.", "Учора я був у бібліотеці."],
+  ["My parents are at the bank now.", "Мої батьки зараз у банку."],
+  ["It was foggy last Monday.", "Минулого понеділка було туманно."],
+  ["The children were very loud yesterday.", "Учора діти були дуже гучні."],
+  ["It is sunny and warm today.", "Сьогодні сонячно й тепло."],
+  ["My uncle was at the train station.", "Мій дядько був на вокзалі."],
+  ["We were at the swimming pool.", "Ми були в басейні."],
+  ["My cousin was naughty yesterday.", "Учора мій двоюрідний брат був неслухняний."]
+],
+"3-2": [
+  ["My aunt wasn’t at the supermarket.", "Моя тітка не була в супермаркеті."],
+  ["We weren’t at school yesterday.", "Учора ми не були в школі."],
+  ["It wasn’t windy last week.", "Минулого тижня не було вітряно."],
+  ["Was your uncle at the hospital?", "Твій дядько був у лікарні?"],
+  ["Were they at the cinema yesterday?", "Вони були вчора в кінотеатрі?"],
+  ["The lift wasn’t very quiet.", "Ліфт був не дуже тихий."],
+  ["Was it cold on Sunday?", "У неділю було холодно?"],
+  ["My cousins weren’t patient yesterday.", "Учора мої двоюрідні брати були нетерплячі."]
+],
+"3-3": [
+  ["Where were your parents yesterday?", "Де вчора були твої батьки?"],
+  ["Who was at the café?", "Хто був у кафе?"],
+  ["When was the maths lesson?", "Коли був урок математики?"],
+  ["Where was your aunt on Sunday?", "Де була твоя тітка в неділю?"],
+  ["Who was she with yesterday?", "З ким вона була вчора?"],
+  ["What was the weather like yesterday?", "Яка вчора була погода?"],
+  ["When were you at the library?", "Коли ти був у бібліотеці?"],
+  ["Who were they with?", "З ким вони були?"]
+],
+"3-4": [
+  ["The supermarket is next to the bank.", "Супермаркет поруч із банком."],
+  ["The café is opposite the cinema.", "Кафе навпроти кінотеатру."],
+  ["The hospital is behind the park.", "Лікарня позаду парку."],
+  ["The school is between the library and the park.", "Школа між бібліотекою і парком."],
+  ["Is the bus stop near the station?", "Зупинка біля вокзалу?"],
+  ["My uncle is behind the bus stop.", "Мій дядько позаду зупинки."],
+  ["The swimming pool is opposite the school.", "Басейн навпроти школи."],
+  ["The shopping centre is next to the hospital.", "Торговий центр поруч із лікарнею."]
+],
+"3-5": [
+  ["Don’t be loud in the cinema.", "Не шуми в кінотеатрі."],
+  ["Wait near the bank, please.", "Чекай біля банку, будь ласка."],
+  ["Be kind to your grandparents.", "Будь добрим до бабусі й дідуся."],
+  ["Don’t play football in the supermarket.", "Не грай у футбол у супермаркеті."],
+  ["Be patient at the hospital.", "Будь терплячим у лікарні."],
+  ["Don’t run at the train station.", "Не бігай на вокзалі."],
+  ["Be careful at the swimming pool.", "Будь обережним у басейні."],
+  ["Don’t be naughty at school.", "Будь слухняним у школі."]
+],
+"3-6": [
+  ["My uncle washed the car yesterday.", "Учора мій дядько помив машину."],
+  ["We played chess at the library.", "Ми грали в шахи в бібліотеці."],
+  ["Mia tidied her room last week.", "Минулого тижня Мія прибрала у своїй кімнаті."],
+  ["They waited at the bus stop.", "Вони чекали на зупинці."],
+  ["I helped my grandparents last Sunday.", "Минулої неділі я допомагав бабусі й дідусеві."],
+  ["Eva dusted the music room yesterday.", "Учора Єва витерла пил у кабінеті музики."],
+  ["My cousins laughed at the cinema.", "Мої двоюрідні брати сміялися в кінотеатрі."],
+  ["We studied maths last Friday.", "Минулої п’ятниці ми вивчали математику."]
+],
+"3-7": [
+  ["Did you tidy up yesterday?", "Ти вчора прибирав?"],
+  ["Did your aunt watch a film?", "Твоя тітка дивилася фільм?"],
+  ["We didn’t wait at the bank.", "Ми не чекали в банку."],
+  ["She didn’t wash up yesterday.", "Учора вона не мила посуд."],
+  ["Did they play music last Friday?", "Вони грали музику минулої п’ятниці?"],
+  ["Tom didn’t study science last week.", "Минулого тижня Том не вивчав природознавство."],
+  ["Did he help his parents?", "Він допомагав батькам?"],
+  ["My cousin didn’t dust the room.", "Мій двоюрідний брат не витирав пил у кімнаті."]
+],
+"4-1": [
+  ["There are three peppers in the backpack.", "У рюкзаку три перці."],
+  ["There is cheese on the plate.", "На тарілці є сир."],
+  ["There is one lizard in the tent.", "У наметі одна ящірка."],
+  ["There are four sandwiches on the plate.", "На тарілці чотири бутерброди."],
+  ["There is tea in the cup.", "У чашці є чай."],
+  ["There are two torches in the tent.", "У наметі два ліхтарики."],
+  ["There is tuna in the salad.", "У салаті є тунець."],
+  ["There are six cups in the basement.", "У підвалі шість чашок."]
+],
+"4-2": [
+  ["There is some soup at the café.", "У кафе є суп."],
+  ["There are some torches in the backpack.", "У рюкзаку є кілька ліхтариків."],
+  ["There isn’t any spinach in the salad.", "У салаті немає шпинату."],
+  ["There aren’t any leopards in the park.", "У парку немає леопардів."],
+  ["Is there any cheese in the sandwich?", "У бутерброді є сир?"],
+  ["Are there any olives on the plate?", "На тарілці є оливки?"],
+  ["There is some pasta on the plate.", "На тарілці є паста."],
+  ["Are there any lizards in the tent?", "У наметі є ящірки?"]
+],
+"4-3": [
+  ["How many sandwiches are there?", "Скільки там бутербродів?"],
+  ["How much cheese is there?", "Скільки там сиру?"],
+  ["How many torches are there in the tent?", "Скільки ліхтариків у наметі?"],
+  ["How much soup is there?", "Скільки там супу?"],
+  ["There isn’t much tea in the cup.", "У чашці небагато чаю."],
+  ["There aren’t many olives on the plate.", "На тарілці небагато оливок."],
+  ["How many peppers are there at the supermarket?", "Скільки перців у супермаркеті?"],
+  ["There isn’t much water in the bottle.", "У пляшці небагато води."]
+],
+"4-4": [
+  ["There is a cup of tea.", "Є чашка чаю."],
+  ["There are two plates of pasta.", "Є дві тарілки пасти."],
+  ["There is a bottle of water in the tent.", "У наметі є пляшка води."],
+  ["There are three cups of tea.", "Є три чашки чаю."],
+  ["I have a plate of salad.", "У мене є тарілка салату."],
+  ["There are four bottles of water.", "Є чотири пляшки води."],
+  ["There is a plate of cheese at the café.", "У кафе є тарілка сиру."],
+  ["We have two plates of sandwiches.", "У нас є дві тарілки бутербродів."]
+],
+"4-5": [
+  ["Let’s make a salad!", "Давай приготуємо салат!"],
+  ["Let’s wash the plates!", "Давай помиємо тарілки!"],
+  ["Let’s watch a film!", "Давай подивимося фільм!"],
+  ["Let’s tidy up the tent!", "Давай приберемо в наметі!"],
+  ["Let’s go to the cinema!", "Давай підемо в кінотеатр!"],
+  ["Let’s eat some biscuits!", "Давай з’їмо печива!"],
+  ["Let’s cook some mushrooms!", "Давай приготуємо гриби!"],
+  ["Let’s play chess at the library!", "Давай пограємо в шахи в бібліотеці!"]
 ]
 }
 };
