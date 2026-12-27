@@ -36,10 +36,12 @@ foreach ($d in $data.plan) {
 }
 foreach ($d in $data.plan) { foreach ($t in @($d.grammar) + @($d.tasks) + @($d.check) | Where-Object { $_ }) {
   if ($t.href -match 'set=([^&#]+)') { foreach ($s in $Matches[1] -split ',') { if ($sets -notcontains $s) { $bad += "plan.json: $($d.date) – немає набору $s" } } }
-  if (@($d.sticker).Count -ne 3) { $bad += "plan.json: $($d.date) – потрібна наліпка з трьох полів" }
+  if (@($d.sticker).Count -ne 4) { $bad += "plan.json: $($d.date) – потрібна наліпка з чотирьох полів" }
   if ($t.href -match 'rule=([^&#]+)') { foreach ($r in $Matches[1] -split ',') { if (@($data.grammar | ForEach-Object { $_.rule }) -notcontains $r) { $bad += "plan.json: $($d.date) – немає завдань до правила $r" } } }
   if ($t.href -match '\?u=(\d+)' -and $units -notcontains [int]$Matches[1]) { $bad += "plan.json: $($d.date) – немає Unit $($Matches[1])" }
 } }
+$acts = @($data.plan | ForEach-Object { $_.sticker[3] })
+if (@($acts | Select-Object -Unique).Count -ne $acts.Count) { $bad += 'plan.json: у двох наліпок однакова дія' }
 if ($bad) { throw ($bad -join "`n") }
 
 [IO.File]::WriteAllText((Join-Path $dir 'bundle.js'), "// Створено tools/build-data.ps1 з data/*.json. Не редагуйте вручну.`nwindow.SITE_DATA = {`n" + ($parts -join ",`n") + "`n};`n", $utf8)

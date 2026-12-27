@@ -339,16 +339,11 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .act-run .hero { animation-name: a-run; animation-duration: .42s; }
 @keyframes a-run { 0%, 100% { transform: rotate(-7deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
 .act-run .prop { left: 0; bottom: 60px; font-size: 74px; animation-name: a-pass; animation-duration: 2.1s; animation-delay: calc(var(--i) * -.7s); }
-.act-run .hero, .act-fly .hero, .act-swim .hero { z-index: 1; }
+.act-run .hero, .act-fly .hero { z-index: 1; }
 
 .act-sleep { background: linear-gradient(#2b2566 0 74%, #3f5f57 74%); }
 .act-sleep .hero { animation-name: a-sleep; animation-duration: 3s; }
 @keyframes a-sleep { 0%, 100% { transform: translate(-58px, -30px) rotate(80deg); } 50% { transform: translate(-58px, -30px) rotate(80deg) scale(1.09); } }
-
-.act-swim { background: linear-gradient(#6fd0f0, #1f7fc0); }
-.act-swim .hero { bottom: 60px; animation-name: a-swim; animation-duration: 2.6s; }
-@keyframes a-swim { 0%, 100% { transform: translate(50px, 24px) rotate(12deg); } 50% { transform: translate(-50px, -24px) rotate(-12deg); } }
-.act-swim .prop { left: 0; bottom: calc(16px + var(--i) * 78px); animation-name: a-pass; animation-duration: 5.4s; animation-direction: reverse; animation-delay: calc(var(--i) * -1.8s); }
 
 .act-laugh .hero { animation-name: a-laugh; animation-duration: .3s; }
 @keyframes a-laugh { 0%, 100% { transform: rotate(-5deg) scale(1.04, .95); } 50% { transform: translateY(-8px) rotate(5deg); } }
@@ -370,6 +365,21 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 @keyframes a-eat { 0%, 100% { transform: none; } 50% { transform: scale(1.07, .93); } }
 .act-eat .prop { left: calc(50% + 34px); bottom: 42px; font-size: 58px; animation-name: a-bite; animation-duration: 3s; }
 @keyframes a-bite { 0% { transform: translateX(80px); clip-path: inset(0); } 25% { transform: none; clip-path: inset(0); } 40%, 54% { transform: none; clip-path: inset(0 0 0 34%); } 55%, 74% { transform: translateX(-14px); clip-path: inset(0 0 0 67%); } 75%, 100% { transform: translateX(-20px); clip-path: inset(0 0 0 100%); } }
+.act-read .hero { animation-name: a-read; animation-duration: 3.2s; }
+@keyframes a-read { 0%, 100% { transform: rotate(-5deg); } 45% { transform: rotate(5deg); } 50%, 56% { transform: translateY(-10px) rotate(5deg); } }
+.act-read .prop { left: calc(-6% + var(--i) * 26%); bottom: 100px; color: #4a2f9c; animation-name: a-rise; animation-duration: 3.2s; }
+.act-read .prop:first-of-type { left: 50%; bottom: 6px; margin-left: -46px; font-size: 92px; animation: a-page 1.6s ease-in-out infinite; }
+@keyframes a-page { 0%, 60%, 100% { transform: none; } 75% { transform: scaleX(.86) rotate(-3deg); } 88% { transform: scaleX(1.05) rotate(2deg); } }
+.act-roar { background: linear-gradient(#ffd98a 0 74%, #d9a441 74%); }
+.act-roar .hero { transform-origin: 50% 60%; animation-name: a-roar; animation-duration: 2.4s; }
+@keyframes a-roar { 0%, 100% { transform: scale(.9, .86); } 30%, 70% { transform: scale(1.28) rotate(-3deg); } 38%, 54% { transform: scale(1.32) rotate(3deg); } 46%, 62% { transform: scale(1.28) rotate(-3deg); } 80% { transform: none; } }
+.act-roar .prop { left: calc((var(--i) - 1) * 30%); width: 100%; bottom: 176px; color: #a3131f; text-align: center; animation-name: a-wave; animation-timing-function: ease-out; animation-delay: calc(var(--i) * .26s + .5s); animation-fill-mode: backwards; }
+@keyframes a-wave { 0% { transform: scale(.4); opacity: 0; } 8% { opacity: 1; } 55%, 100% { transform: translateY(-34px) scale(1.7); opacity: 0; } }
+.act-fire { background: linear-gradient(#2b2566, #7a3560 74%, #46343a 74%); }
+.act-fire .hero { left: 66%; animation-name: a-breathe; animation-duration: 2.4s; }
+@keyframes a-breathe { 0%, 100% { transform: rotate(9deg) scale(1.06); } 25%, 75% { transform: translateX(-12px) rotate(-7deg); } }
+.act-fire .prop { left: calc(66% - 96px); bottom: 104px; font-size: 44px; animation-name: a-fire; animation-duration: 1.2s; animation-delay: calc(var(--i) * -.24s); }
+@keyframes a-fire { from { transform: scale(.3); opacity: 1; } 70% { opacity: 1; } to { transform: translate(-150px, 14px) scale(1.9); opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .won .on { animation: pop .5s ease-out backwards; }

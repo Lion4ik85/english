@@ -54,6 +54,7 @@
   App.stickerButton = (day, text = '') => `<button type="button" class="sticker-btn" data-sticker="${day.date}" aria-label="${esc(day.sticker[1])}: показати анімацію">${App.stickerPic(day)}${text}</button>`;
 
   // ---- Анімації: [англійською, українською, предмети довкола]. Рухи – у css/style.css, класи act-…
+  // У кожної наліпки своя дія, завжди та сама: четверте поле sticker у data/plan.json
   const ACTS = {
     jump: ['jumping', 'стрибає', []],
     dance: ['dancing', 'танцює', ['🎵', '🎶', '🎵', '🎶']],
@@ -61,26 +62,15 @@
     spin: ['spinning', 'крутиться', ['✨', '⭐', '✨', '⭐', '✨', '⭐']],
     run: ['running', 'біжить', ['🌳', '🌲', '🌳']],
     sleep: ['sleeping', 'спить', ['💤', '💤', '💤']],
-    swim: ['swimming', 'плаває', ['🐟', '🐠', '🐟']],
     laugh: ['laughing', 'сміється', ['Ha!', 'Ha!', 'Ha!', 'Ha!']],
     hide: ['hiding', 'ховається', ['🌳']],
     grow: ['growing', 'росте', []],
     ball: ['playing football', 'грає у футбол', ['⚽']],
-    eat: ['eating a biscuit', 'їсть печиво', ['🍪']]
+    eat: ['eating a biscuit', 'їсть печиво', ['🍪']],
+    read: ['reading a book', 'читає книжку', ['📖', 'A', 'B', 'C']],
+    roar: ['roaring', 'гарчить', ['Roar!', 'Roar!', 'Roar!']],
+    fire: ['breathing fire', 'дихає вогнем', ['🔥', '🔥', '🔥', '🔥', '🔥']]
   };
-  // Черга впереміш: анімація не повториться, доки не покажемо всі
-  function nextAct() {
-    let { queue = [], last } = store.get('en-anim', {});
-    queue = queue.filter(a => ACTS[a]);
-    if (!queue.length) {
-      queue = App.shuffle(Object.keys(ACTS));
-      if (queue[0] === last) queue.push(queue.shift());
-    }
-    const act = queue.shift();
-    store.set('en-anim', { queue, last: act });
-    return act;
-  }
-
   const cap = s => s[0].toUpperCase() + s.slice(1);
   let box = null;
   App.showSticker = (day, isNew) => {
@@ -89,16 +79,16 @@
       box.className = 'show';
       box.setAttribute('aria-label', 'Наліпка');
       document.body.append(box);
-      box.addEventListener('close', () => { App.stop(); box.innerHTML = ''; });
+      box.addEventListener('close', () => { if (!box.open) { App.stop(); box.innerHTML = ''; } }); // вікно могли вже відкрити знову
       box.addEventListener('click', e => { if (e.target === box) box.close(); }); // натиснули повз вікно
     }
     const play = first => {
-      const act = nextAct(), [en, uk, props] = ACTS[act];
+      const act = ACTS[day.sticker[3]] ? day.sticker[3] : 'jump', [en, uk, props] = ACTS[act];
       const said = `${cap(day.sticker[1].replace(/^an? /, 'the '))} is ${en}!`;
       box.innerHTML = `${first && isNew ? '<p class="new-title">Нова наліпка!</p>' : ''}
         <div class="scene act-${act}" aria-hidden="true"><div class="hero">${App.stickerPic(day)}</div>${props.map((p, i) => `<span class="prop" style="--i:${i}">${p}</span>`).join('')}</div>
         ${App.line(said, `${cap(day.sticker[2])} ${uk}!`)}
-        <div class="row"><button type="button" id="act-next">Ще одна</button><button type="button" class="go" id="act-close">Закрити</button></div>`;
+        <div class="row"><button type="button" id="act-next">Ще раз</button><button type="button" class="go" id="act-close">Закрити</button></div>`;
       box.querySelector('#act-next').onclick = () => play(false);
       box.querySelector('#act-close').onclick = () => box.close();
       box.querySelector('#act-next').focus({ preventScroll: true });
