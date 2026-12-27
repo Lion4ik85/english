@@ -154,7 +154,7 @@ App.page((data, main) => {
     };
   }
 
-  // ---- Питання з варіантами: спільне для вікторини, граматики, історії та перевірки
+  // ---- Питання з варіантами: спільне для вікторини, граматики, історії та перевірки. note(yes, вибране) – пояснення, html
   function ask(head, options, right, note, game, onAnswer, clue) {
     S.innerHTML = `${step()}${head}<div class="opts">${shuffle(options).map(o => `<button type="button" lang="en">${esc(o)}</button>`).join('')}</div><div class="note" role="status"></div>`;
     const buttons = [...S.querySelectorAll('.opts button')];
@@ -166,22 +166,22 @@ App.page((data, main) => {
         onAnswer(yes);
         buttons.forEach(c => { c.disabled = true; if (c.textContent === right) c.classList.add('good'); });
         const explain = title => {
-          S.querySelector('.note').innerHTML = `<p><b>${title}</b> ${note}</p><button type="button" class="go" id="nx">Далі</button>`;
+          S.querySelector('.note').innerHTML = `${App.verdict(yes, note(yes, b.textContent), title)}<button type="button" class="go" id="nx">Далі</button>`;
           nextButton(game);
         };
-        if (yes && clue) askClue(clue, right, explain); else explain(yes ? 'Правильно!' : 'Майже.');
+        if (yes && clue) askClue(clue, right, explain); else explain();
       };
     });
   }
   // Яке слово підказало відповідь? На рахунок не впливає, але без нього далі не підеш. Після двох промахів показуємо
   function askClue(clue, right, explain) {
     const plain = t => t.toLowerCase().replace(/[^a-z’]/g, ''), good = clue.words.map(plain), box = S.querySelector('.note');
-    box.innerHTML = `<p><b>Правильно! ${esc(clue.ask)}</b> Натисни на нього.</p><div class="clue" lang="en">${q[n].question.split(' ').map(t =>
+    box.innerHTML = `<p><b>✓ Правильно! ${esc(clue.ask)}</b> Натисни на нього.</p><div class="clue" lang="en">${q[n].question.split(' ').map(t =>
       t.includes('___') ? `<b>${esc(t.replace('___', right))}</b>` : /[a-z]/i.test(t) ? `<button type="button">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('')}</div>`;
     let misses = 0;
     box.querySelectorAll('.clue button').forEach(b => {
       b.onclick = () => {
-        if (good.includes(plain(b.textContent))) return explain('Так, саме воно!');
+        if (good.includes(plain(b.textContent))) return explain('✓ Так, саме воно!');
         b.disabled = true;
         b.classList.add('bad');
         if (++misses === 2) explain(`Підказка тут: «${esc(clue.words.join(' '))}».`);
@@ -194,7 +194,7 @@ App.page((data, main) => {
     let others = shuffle(pool().filter(x => x[0] !== w[0])).slice(0, 3);
     if (others.length < 3) others = others.concat(shuffle(allWords.filter(x => x[0] !== w[0] && !others.includes(x))).slice(0, 3 - others.length));
     ask(`${pic(w, true)}<div class="big">${esc(w[2])}</div>`, [w, ...others].map(x => x[0]), w[0],
-      `${mixed(w[0])} ${ipa(w)} – ${esc(w[2])}`, game,
+      yes => `<p>${yes ? '' : 'Правильно: '}${mixed(w[0])} ${ipa(w)} – ${esc(w[2])}</p>`, game,
       yes => {
         const p = S.querySelector('.pic');
         if (p) { p.disabled = false; p.dataset.s = w[0]; }
@@ -202,9 +202,10 @@ App.page((data, main) => {
         // Помилка в «Перевірці» не скидає вивчене слово: воно лише йде в «Повторити»
         mark('w', w[0], yes, yes || mode !== 'test' ? 'quiz' : 'test'); if (!yes) wrong.push({ w }); });
   }
+  const Y_SLIP = /aie[sd]$|[^aeiou]y(s|ed)$/; // plaies, plaied, studys, studyed: сплутано букву перед y
   function askGrammar(g, game) {
-    const right = g.options[0], full = g.question.includes('___') ? g.question.replace('___', right) : right;
-    ask(sayBig(g.question), g.options, right, `${mixed(g.why)}</p><p>${`<button type="button" class="en" lang="en" data-s="${esc(full)}">${esc(full)}</button>`}`, game,
+    const right = g.options[0], fill = word => g.question.includes('___') ? esc(g.question).replace('___', word) : word;
+    ask(sayBig(g.question), g.options, right, (yes, chosen) => `<p>${yes ? '' : 'Правильно: '}<button type="button" class="en" lang="en" data-s="${fill(esc(right))}">${fill(`<span class="right">${esc(right)}</span>`)}</button></p><p>${mixed(g.why)}</p>${!yes && Y_SLIP.test(chosen) ? App.yRule(ruleOf(g.rule)) : ''}`, game,
       yes => {
         if (yes) {
           // Правило зникає зі списку «Повторити», лише коли в цій грі з ним немає помилок
@@ -219,14 +220,14 @@ App.page((data, main) => {
   function quiz() { if (n >= total) return score(); askWord(q[n], quiz); }
   // Граматика: спершу правила вибраних юнітів, потім завдання; правило можна відкрити й під час відповіді
   const ruleOf = id => { const [u, i] = id.split('-').map(Number); return lesson(u).rules[i - 1]; };
-  const ruleText = r => `<p>${mixed(r.text)}</p>${r.hint ? `<p class="hint">${mixed(r.hint)}</p>` : ''}${r.examples.map(e => App.line(...e)).join('')}${App.ruleMaps(data, r)}`;
+  const ruleText = r => `<p>${mixed(r.text)}</p>${App.yRule(r)}${r.hint ? `<p class="hint">${mixed(r.hint)}</p>` : ''}${r.examples.map(e => App.line(...e)).join('')}${App.ruleMaps(data, r)}`;
   function showRules() {
     const own = units().flatMap(u => lesson(u).rules.map((r, i) => `${u}-${i + 1}`));
     const ids = only || unique([...own, ...q.map(g => g.rule)]).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
     const several = unique(ids.map(id => id.split('-')[0])).length > 1, open = !!only || units().length === 1;
     const go = '<div class="row"><button type="button" class="go" data-go>До завдань</button></div>';
     S.innerHTML = `<div>${ids.length === 1 ? 'Прочитай правило' : open ? 'Пригадай правила' : 'Натисни на правило, щоб пригадати його'}, а потім виконай завдання</div>${go}
-      <div class="story rules">${ids.map(id => `<details${open ? ' open' : ''}><summary>${several ? `Unit ${id.split('-')[0]}. ` : ''}${esc(ruleOf(id).title)}</summary>${ruleText(ruleOf(id))}</details>`).join('')}</div>${go}`;
+      <div class="story rules">${ids.map(id => `<details${open ? ' open' : ''}><summary><span>${several ? `Unit ${id.split('-')[0]}. ` : ''}${App.nb(ruleOf(id).title)}</span></summary>${ruleText(ruleOf(id))}</details>`).join('')}</div>${go}`;
     S.querySelectorAll('[data-go]').forEach(b => {
       b.onclick = () => { App.stop(); straight = true; gram(); S.focus({ preventScroll: true }); S.scrollIntoView(); };
     });
@@ -234,7 +235,7 @@ App.page((data, main) => {
   function gram() {
     if (n >= q.length) return score();
     askGrammar(q[n], gram);
-    if (only) S.insertAdjacentHTML('afterbegin', `<div><b>${only.length > 1 ? 'Правила' : 'Правило'}:</b> ${only.map(id => esc(ruleOf(id).title)).join('; ')}</div>`);
+    if (only) S.insertAdjacentHTML('afterbegin', `<div><b>${only.length > 1 ? 'Правила' : 'Правило'}:</b> ${only.map(id => App.nb(ruleOf(id).title)).join(' · ')}</div>`);
     S.insertAdjacentHTML('beforeend', `<details class="story"><summary>Підглянути в правило</summary>${ruleText(ruleOf(q[n].rule))}</details>`);
   }
   // Питання до історії: спершу текст, потім питання; текст можна відкрити й під час відповіді
@@ -272,7 +273,7 @@ App.page((data, main) => {
   }
   function askStory() {
     const x = q[n];
-    ask(`<div>Історія <span lang="en">${esc(x.story.title)}</span></div>${sayBig(x.question)}`, x.options, x.options[0], `В історії: ${mixed(x.answer)}`, read, () => {});
+    ask(`<div>Історія <span lang="en">${esc(x.story.title)}</span></div>${sayBig(x.question)}`, x.options, x.options[0], yes => `${yes ? '' : `<p>Правильно: <b lang="en">${esc(x.options[0])}</b></p>`}<p>В історії: ${mixed(x.answer)}</p>`, read, () => {});
     S.insertAdjacentHTML('beforeend', `<details class="story"><summary>Підглянути в історію</summary>${storyLines(x.story)}</details>`);
   }
   function test() {
@@ -351,7 +352,7 @@ App.page((data, main) => {
           missed.add((a.t.en ? a.t : t).i);
           mark('w', w[0], false, 'pairs');
           wrong.push({ w });
-          note.innerHTML = `<p><b>Майже.</b> ${mixed(w[0])} – ${esc(w[2])}</p>`;
+          note.innerHTML = App.verdict(false, `<p>Правильно: ${mixed(w[0])} – ${esc(w[2])}</p>`);
         }
       };
     });

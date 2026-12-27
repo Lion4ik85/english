@@ -16,7 +16,8 @@
    ]},
   {"title": "Як додати -s",
    "map": [{"table": "verb", "red": ["does.yes"], "note": "Буква -s з’являється лише тут."}],
-   "text": "Зазвичай просто -s: read – reads. Після sh, ch, s, x та o додаємо -es: wash – washes, go – goes. Якщо перед y стоїть приголосна, y змінюється на -ies: study – studies.",
+   "text": "Зазвичай просто -s: read – reads. Після sh, ch, s, x та o додаємо -es: wash – washes, go – goes. Якщо слово закінчується на y, дивись на букву перед y: play – plays, але study – studies.",
+   "compare": [["play", "plays"], ["study", "studies"]],
    "examples": [
      ["He goes to school at eight.", "Він іде до школи о восьмій."],
      ["Mum washes the car.", "Мама миє машину."],
@@ -215,7 +216,8 @@
    ]},
   {"title": "Що робили вчора: -ed",
    "map": [{"table": "verb", "red": ["did.yes"], "note": "Минуле: дієслово з -ed, однаково для всіх: I played, he played."}],
-   "text": "Щоб сказати, що робили вчора, додаємо до дієслова -ed: play – played, watch – watched. Форма однакова для всіх: I played, she played. Якщо перед y стоїть приголосна, y змінюється на -ied: study – studied.",
+   "text": "Щоб сказати, що робили вчора, додаємо до дієслова -ed: play – played, watch – watched. Форма однакова для всіх: I played, she played. Якщо слово закінчується на y, дивись на букву перед y: play – played, але study – studied.",
+   "compare": [["play", "played"], ["study", "studied"]],
    "hint": "Підказки минулого: yesterday, last week. Деякі дієслова, наприклад go, змінюються інакше. Їх вивчимо пізніше.",
    "examples": [
      ["Yesterday I played chess.", "Учора я грав у шахи."],

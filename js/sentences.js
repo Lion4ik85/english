@@ -102,9 +102,9 @@
       }
     ],
     // Як додати -s
-    '1-2': [['watch', 'wash', 'go', 'do'], ['study', 'tidy'], ['play', 'clean', 'help', 'cook', 'read', 'eat', 'laugh', 'make', 'dust', 'sweep', 'wait']].map((names, i) => () => {
+    '1-2': [['watch', 'wash', 'go', 'do'], ['study', 'tidy'], ['play'], ['clean', 'help', 'cook', 'read', 'eat', 'laugh', 'make', 'dust', 'sweep', 'wait']].map((names, i) => () => {
       const p = ones(), v = action([...VERBS, GO].filter(x => names.includes(x.b)));
-      const how = [/o$/.test(v.b) ? 'Після o додаємо -es' : 'Після sh та ch додаємо -es', 'Перед y стоїть приголосна, тому y змінюється на -ies', v.b === 'play' ? 'Перед y стоїть голосна, тому просто -s' : 'Тут додаємо просто -s'][i];
+      const how = [/o$/.test(v.b) ? 'Після o додаємо -es' : 'Після sh та ch додаємо -es', `Перед y стоїть ${v.b.slice(-2, -1)} – приголосна, тому y змінюється на -ies`, 'Перед y стоїть a – голосна, тому y лишається', 'Тут додаємо просто -s'][i];
       return task(`${p.t} ___ ${v.o} ${pick(EVERY)}.`, [v.s, v.b, v.badS], `${sForm(p, v)} ${how}.`, 'Яке слово підказало, що потрібна -s?', subject(p));
     }).concat(() => {
       const p = many(), v = action([...VERBS, GO]);
@@ -301,7 +301,7 @@
       },
       () => {
         const p = anyone(), v = action(REGULAR.filter(x => /y$/.test(x.b))), t = pick(PAST);
-        return task(`${p.t} ___ ${v.o} ${t}.`, [v.ed, v.badEd, now(p, v)], v.b === 'play' ? 'Перед y стоїть голосна, тому просто -ed: played.' : `Перед y стоїть приголосна, тому y змінюється на -ied: ${v.ed}.`, TIME, [t]);
+        return task(`${p.t} ___ ${v.o} ${t}.`, [v.ed, v.badEd, now(p, v)], v.b === 'play' ? 'Перед y стоїть a – голосна, тому y лишається: played.' : `Перед y стоїть ${v.b.slice(-2, -1)} – приголосна, тому y змінюється на -ied: ${v.ed}.`, TIME, [t]);
       }
     ],
     // Did: питання і «ні»

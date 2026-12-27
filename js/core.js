@@ -46,6 +46,10 @@
   // ---- Дрібні помічники
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
   const esc = App.esc = s => String(s).replace(/[&<>"]/g, c => ESC[c]);
+  // Текст, у якому «-s» чи «-ed» не розривається між рядками
+  App.nb = s => esc(s).replace(/(^|\s)(-[a-z]+)/g, '$1<span class="nb">$2</span>');
+  // Відповідь оцінено: спершу чітко «правильно» чи «неправильно», потім пояснення (html)
+  App.verdict = (ok, html, title = ok ? '✓ Правильно!' : '✗ Неправильно') => `<div class="q-verdict ${ok ? 'yes' : 'no'}"><b>${title}</b><div>${html}</div></div>`;
   App.shuffle = list => {
     const a = [...list];
     for (let i = a.length - 1; i > 0; i--) {
@@ -180,6 +184,11 @@
     if (asks.length < 2) return oneTable(map, m, asks[0]);
     return `<div class="asks"><div class="verbs" role="group" aria-label="Слово"><b class="tip"><span aria-hidden="true">👆</span> Натисни інше слово</b>${asks.map((a, i) => `<button type="button" lang="en" data-ask="${i}" aria-pressed="${!i}">${esc(a.often || a.ask.word)}</button>`).join('')}</div>${asks.map((a, i) => `<div class="ask"${i ? ' hidden' : ''}>${oneTable(map, m, a)}</div>`).join('')}</div>`;
   };
+  // Слова на y (поле compare правила: [["play", "plays"], ["study", "studies"]]): усе вирішує буква перед y
+  App.yRule = rule => !rule.compare ? '' : `<div class="y-rule"><p><b>Слово закінчується на y? Дивись на букву перед y.</b></p>${rule.compare.map(([word, form]) => {
+    const c = word.slice(-2, -1), vowel = /[aeiou]/.test(c), stem = vowel ? word : word.slice(0, -1), end = form.slice(stem.length);
+    return `<button type="button" data-s="${esc(word)}, ${esc(form)}"><span class="y-word" lang="en">${esc(word.slice(0, -2))}<mark>${c}</mark>y → ${esc(stem)}<b>${end}</b></span><span><b>${c}</b> – ${vowel ? 'голосна' : 'приголосна'}: ${vowel ? 'y лишається, додаємо' : 'замість y пишемо'} <span class="nb">-${end}</span></span></button>`;
+  }).join('')}<p>Голосні: <span class="nb">a, e, i, o, u</span>. Решта приголосні.</p></div>`;
   App.ruleMaps = (data, rule) => (rule.map || []).map(m =>
     `<div class="where"><p><b class="red-key">Де це в таблиці.</b> ${App.mixed(m.note)}</p>${App.timeTable(data.tables.maps.find(x => x.id === m.table), m)}</div>`).join('');
 
@@ -189,7 +198,7 @@
   // Посилання: зовнішні відкриваються в новій вкладці
   App.link = (href, text, cls) => {
     const out = /^https?:/.test(href);
-    return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${out ? ' target="_blank" rel="noopener"' : ''}>${esc(text)}${out ? '<span aria-hidden="true"> ↗</span><span class="vh"> (нова вкладка)</span>' : ''}</a>`;
+    return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}"${out ? ' target="_blank" rel="noopener"' : ''}>${App.nb(text)}${out ? '<span aria-hidden="true"> ↗</span><span class="vh"> (нова вкладка)</span>' : ''}</a>`;
   };
   // Відео з YouTube програється під своєю назвою. Програвач завантажується лише після натискання.
   // З диска (file://) YouTube вбудовані відео не показує, тому там лишається посилання.
@@ -307,7 +316,7 @@
   App.ruleLink = (data, id) => {
     const [u, n] = id.split('-').map(Number);
     const rule = data.lessons.find(l => l.unit === u).rules[n - 1];
-    return `<a href="unit.html?u=${u}#rule-${n}">Unit ${u}: ${esc(rule.title)}</a>`;
+    return `<a href="unit.html?u=${u}#rule-${n}">Unit ${u}: ${App.nb(rule.title)}</a>`;
   };
 
   // ---- Дані: JSON-файли, а при відкритті з диска – їх копія data/bundle.js

@@ -94,7 +94,7 @@ App.page((data, main) => {
   // Відповідь гри на вибір: правильно чи ні й чому (українською), мультик, репліки [хто, рядки] одразу з перекладом
   const tell = (ok, why, picture, ...parts) => {
     const box = S.querySelector('.q-out');
-    box.innerHTML = `<div class="q-verdict ${ok ? 'yes' : 'no'}"><b>${ok ? '✓ Правильно!' : '✗ Неправильно'}</b><div>${App.mixed(why)}</div></div>` + picture + parts.map(p => bubble(...p)).join('') + (ok ? '' : '<button type="button" class="go" id="retry">Спробувати ще</button>');
+    box.innerHTML = App.verdict(ok, App.mixed(why)) + picture + parts.map(p => bubble(...p)).join('') + (ok ? '' : '<button type="button" class="go" id="retry">Спробувати ще</button>');
     if (!ok) document.getElementById('retry').onclick = () => { App.stop(); box.innerHTML = ''; S.focus({ preventScroll: true }); S.scrollIntoView(); }; // назад до підказки
     read(parts.flatMap(p => p[1]));
     box.scrollIntoView({ block: box.offsetHeight > innerHeight * .8 ? 'start' : 'nearest' }); // ✓ чи ✗ має бути на екрані

@@ -85,6 +85,13 @@ button:disabled { cursor: default; color: var(--ink); opacity: 1; }
 .en { display: inline; min-height: 0; padding: 0; background: none; border: 0; border-radius: 4px; font: inherit; font-weight: 700; color: inherit; text-align: inherit; text-decoration: underline dotted; text-underline-offset: 4px; }
 .hint { padding: 10px 14px; background: var(--soft); border-radius: 12px; }
 .soft .hint { background: var(--card); }
+.y-rule { margin: 12px 0; padding: 12px 14px; border: 2px dashed var(--line); border-radius: 14px; text-align: left; }
+.y-rule p, #stage .y-rule p { margin: 0; }
+.y-rule button { display: block; width: 100%; margin: 8px 0; padding: 8px 12px; background: var(--soft); border: 0; border-radius: 12px; font-size: 16px; font-weight: 500; line-height: 1.35; text-align: left; }
+.y-rule button > span { display: block; }
+.y-word { font-size: 22px; font-weight: 900; }
+.y-word mark { padding: 0 3px; background: #ffd23f; color: #2a1a5e; border-radius: 5px; }
+.y-word b { color: var(--ok); }
 .after { margin-top: 12px; }
 .hide-tr .tr { visibility: hidden; }
 .hide-tr .ln .tr { display: none; }
@@ -130,6 +137,13 @@ label[for=set] { display: block; margin-bottom: 4px; font-weight: 700; }
 .good, #stage .good { background: var(--ok); color: var(--bg); border-color: var(--ok); }
 .bad, #stage .bad { background: var(--hot); color: var(--bg); border-color: var(--hot); }
 .good:disabled, .bad:disabled { color: var(--bg); }
+/* Не лише колір: ✓ і ✗ стоять на самій відповіді. У «Парах» кнопки не вимикаються, тому там позначок немає */
+#stage .opts .good:disabled, #stage .opts .bad:disabled { flex-direction: row; gap: 0; }
+.opts .good:disabled::before { content: "✓"; margin-right: 6px; font-weight: 900; }
+.opts .bad:disabled::before { content: "✗"; margin-right: 6px; font-weight: 900; }
+.right { color: var(--ok); }
+.note .q-verdict { max-width: 620px; margin: 0 auto 14px; animation: none !important; }
+#stage .q-verdict p, .q .q-verdict p { margin: 4px 0 0; }
 #stage .sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .gone { visibility: hidden; }
 .letter { min-width: 48px; padding: 8px; font-size: 20px; }
@@ -441,7 +455,7 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .q-uk { font-size: 16px; }
 .q-out .tr { display: block !important; }
 .q-verdict { width: 100%; padding: 10px 14px; border: 3px solid var(--v); border-radius: 16px; background: var(--card); line-height: 1.4; }
-.q-verdict b { display: block; color: var(--v); font-size: 21px; font-weight: 900; }
+.q-verdict > b { display: block; color: var(--v); font-size: 21px; font-weight: 900; }
 .q-verdict .en { font-weight: 900; }
 .q-verdict.yes { --v: var(--ok); }
 .q-verdict.no { --v: var(--hot); }
