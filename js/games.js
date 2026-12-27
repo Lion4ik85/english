@@ -59,7 +59,7 @@ App.page((data, main) => {
     const all = App.best(), was = all[bestKey()], part = r => r.ok / r.total, better = !was || part(now) > part(was);
     if (better) { all[bestKey()] = { ok: now.ok, total: now.total }; store.set('en-best', all); }
     const text = r => `${r.ok} з ${r.total}`;
-    return `<div class="won">${App.starRow(App.stars(now))}</div>${was && mode !== 'cards' ? `<p>${better ? `<b>Новий рекорд!</b> Було ${text(was)}, стало ${text(now)}.` : part(now) === 1 ? 'Рекорд повторено!' : `Твій рекорд: ${text(was)}.`}</p>` : ''}<p>Усього зірок: <b>${App.allStars()}</b></p>`;
+    return `<div class="won">${App.starRow(App.stars(now))}</div>${was && mode !== 'cards' ? `<p>${better ? `<b>Новий рекорд!</b> Було ${text(was)}, стало ${text(now)}.` : part(now) === 1 ? 'Рекорд повторено!' : `Твій рекорд: ${text(was)}.`}</p>` : ''}${App.stars(all[bestKey()]) === 1 ? `<p>Щоб здобути 2 зірки, зроби без помилок хоча б <b>${Math.ceil(now.total * 0.7)}</b> з ${now.total}.</p>` : ''}<p>Усього зірок: <b>${App.allStars()}</b></p>`;
   }
   // ---- Виклик друга
   function versus({ ok: mine }) {

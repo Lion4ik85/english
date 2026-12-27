@@ -25,7 +25,7 @@ App.page((data, main) => {
     return `<p class="when"><b>${label}.</b> ${App.longDate(day.date)}</p>
       <h1>${esc(day.title)}</h1>
       ${App.dayParts(data, day, 'task')}
-      <button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button><div class="missing" id="missing" role="status"></div>`;
+      ${done ? '' : App.dayRule(data, day)}<button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button><div class="missing" id="missing" role="status"></div>`;
   }
 
   // Наліпка дня на екрані: відкрита або силует і список того, що лишилося
@@ -58,10 +58,10 @@ App.page((data, main) => {
     const n = plan.filter(d => days[d.date]).length, test = store.get('en-tests', []).slice(-1)[0];
     const stars = App.allStars(), fast = store.get('en-fast', 0);
     return `<h2>Гірлянда канікул</h2>
-      <p>Кожне виконане заняття засвічує лампочку. Горить ${n} з ${plan.length}.</p>
+      <p>Кожен зарахований день засвічує лампочку. Горить ${n} з ${plan.length}.</p>
       <div class="lights">${plan.map(d => `<a href="plan.html#day-${d.date}" class="light${days[d.date] ? ' on' : ''}${d.date === today ? ' now' : ''}"${d.date === today ? ' aria-current="date"' : ''} aria-label="${App.shortDate(d.date)}${days[d.date] ? ', виконано' : ''}">${App.dayOfMonth(d.date)}</a>`).join('')}</div>
       <p class="count">${App.plural(stars, 'Зібрана', 'Зібрано', 'Зібрано')} <b>${stars}</b> ${App.plural(stars, 'зірка', 'зірки', 'зірок')}<span class="stars" aria-hidden="true"> <i class="on">★</i></span></p>
-      <p>За вправу дають від 1 до 3 зірок. Без помилок – три. Повтори вправу, щоб здобути більше.</p>
+      <p>За вправу дають від 1 до 3 зірок: без помилок – три, хоча б 7 правильних із 10 – дві. Повтори вправу, щоб здобути більше.</p>
       ${fast ? `<p>Рекорд «Швидкої хвилинки»: <b>${fast}</b> ${App.plural(fast, 'слово', 'слова', 'слів')}.</p>` : ''}
       <p class="count">Вивчено <b>${k}</b> з ${words.length} слів</p>
       <div class="bar" aria-hidden="true"><i style="width:${k / words.length * 100}%"></i></div>

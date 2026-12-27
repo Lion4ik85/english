@@ -5,31 +5,34 @@
 
   // ---- Умова. Вправи дня, які сайт може перевірити: чотири вправи зі словами та ігри на 3 зірки.
   App.dayNeeds = (data, day) => {
-    const skill = store.get('en-skill', {}), best = App.best(), needs = []; // ok – без помилок, tried – зроблено хоча б раз
+    const skill = store.get('en-skill', {}), needs = []; // ok – без помилок (для наліпки), stars – найкращий результат (для зарахування дня)
     if (day.words) {
       const words = App.wordsOf(data, day.words);
-      // Гру могли відкрити з плану (усі теми дня), окремо до кожної теми або за весь юніт
-      const played = m => !!best[`${m}:${day.words}`] || day.words.split(',').every(id => best[`${m}:${id}`] || best[`${m}:u${(data.words.find(t => t.id === id) || {}).unit}`]);
-      App.WORD_MODES.forEach(m => { const ok = words.every(w => (skill[w[0]] || {})[m]); needs.push({
-        name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`, ok, tried: ok || played(m)
-      }); });
+      App.WORD_MODES.forEach(m => needs.push({
+        name: App.MODES.find(x => x[0] === m)[1], href: `games.html?mode=${m}&set=${day.words}`,
+        ok: words.every(w => (skill[w[0]] || {})[m]), stars: App.wordStars(data, day.words, m)
+      }));
     }
     return [...needs, ...games([...day.grammar || [], ...day.tasks || []]), ...quests(day)];
   };
   // Гра «Пригоди Пікселя» (1 січня): наліпку дає проходження цього дня чи пізніше, з будь-якими помилками.
-  // Для зарахування дня вона не потрібна, тому tried завжди true. en-quest-won – дата останнього проходження.
+  // Для зарахування дня вона не потрібна. en-quest-won – дата останнього проходження.
   const quests = day => (day.tasks || []).filter(t => t.href === 'quest.html')
-    .map(t => ({ name: t.text, href: t.href, ok: store.get('en-quest-won', '') >= day.date, tried: true, quest: true }));
+    .map(t => ({ name: t.text, href: t.href, ok: store.get('en-quest-won', '') >= day.date, quest: true }));
   const games = tasks => tasks.filter(t => App.gameKey(t.href || '')).map(t => {
-    const best = App.bestOf(App.gameKey(t.href));
-    return { name: t.text, href: t.href, ok: App.stars(best) === 3, tried: !!best };
+    const stars = App.stars(App.bestOf(App.gameKey(t.href)));
+    return { name: t.text, href: t.href, ok: stars === 3, stars };
   });
 
   // Перевірка (day.check) потрібна для зарахування, але не для наліпки.
-  // День зараховується, коли кожну вправу, яку сайт може перевірити, зроблено хоча б раз. Повертає, чого бракує, або порожньо
+  // День зараховується, коли кожна вправа, яку сайт може перевірити, має щонайменше DAY_STARS зірок
+  const DAY_STARS = 2, dayGames = (data, day) => [...App.dayNeeds(data, day).filter(n => !n.quest), ...games(day.check || [])];
+  // Підказка біля кнопки; у дні без таких вправ порожня
+  App.dayRule = (data, day) => dayGames(data, day).length ? `<p>День зараховується, коли кожна вправа має хоча б ${DAY_STARS} зірки.</p>` : '';
+  // Повертає, чого бракує, або порожньо
   App.dayMissing = (data, day) => {
-    const needs = [...App.dayNeeds(data, day), ...games(day.check || [])], left = needs.filter(n => !n.tried);
-    return left.length ? `<p><b>Ще не все: зроблено ${needs.length - left.length} з ${needs.length}.</b> Пройди кожну вправу хоча б раз, помилки не завадять. Лишилося:</p><ul>${left.map(n => `<li><a href="${esc(n.href)}">${esc(n.name)}</a></li>`).join('')}</ul>` : '';
+    const needs = dayGames(data, day), left = needs.filter(n => n.stars < DAY_STARS);
+    return left.length ? `<p><b>Ще не все: готово ${needs.length - left.length} з ${needs.length}.</b> Здобудь у кожній вправі хоча б ${DAY_STARS} зірки. Лишилося:</p><ul>${left.map(n => `<li><a href="${esc(n.href)}"><span>${esc(n.name)}</span>${App.starRow(n.stars)}</a></li>`).join('')}</ul>` : '';
   };
   // Здобута наліпка лишається назавжди: en-stickers { дата: true }. У день без таких вправ вона належить позначці «виконано».
   App.hasSticker = (data, day) => App.dayNeeds(data, day).length ? !!store.get('en-stickers', {})[day.date] : !!App.days()[day.date];

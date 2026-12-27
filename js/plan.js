@@ -1,7 +1,7 @@
 App.page((data, main) => {
   const { esc } = App, today = App.today(), total = data.plan.length;
   main.innerHTML = `<section class="sun"><div class="wrap"><h1>План на два тижні</h1>
-    <p>Щодня 25–30 хвилин. <b id="count" role="status"></b></p></div></section>
+    <p>Щодня 25–30 хвилин. <b id="count" role="status"></b></p><p>День зараховується, коли кожна вправа має хоча б 2 зірки.</p></div></section>
     <section><div class="wrap days">${data.plan.map(d => `<div class="day" id="day-${d.date}">
       <label><input type="checkbox" value="${d.date}"><span><span class="when">${d.date === today ? '<b>Сьогодні.</b> ' : ''}${App.longDate(d.date)}</span><b class="title">${esc(d.title)}</b></span><span class="spot"></span></label><div class="missing" role="status"></div>
       ${App.dayParts(data, d, 'task')}</div>`).join('')}</div></section>`;

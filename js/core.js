@@ -272,13 +272,19 @@
     const parts = set.split(',');
     return data.words.filter(t => parts.includes('all') || parts.includes('u' + t.unit) || parts.includes(t.id)).flatMap(t => t.words);
   };
-  // Запис «вивчено X з Y» з лічильником кожної вправи
+  // Зірки за вправу зі словами: за весь набір разом або найменше з його тем, якщо теми проходили окремо чи за весь юніт
+  App.wordStars = (data, set, m) => {
+    const all = App.best(), of = what => App.stars(all[`${m}:${what}`]);
+    if (App.wordsOf(data, set).every(w => App.hasSkill(w[0], m))) return 3;
+    return Math.max(of(set), Math.min(...set.split(',').map(id => Math.max(of(id), of('u' + (data.words.find(t => t.id === id) || {}).unit)))));
+  };
+  // Запис «вивчено X з Y» з лічильником і зірками кожної вправи
   App.learned = (data, set, title) => {
     const words = App.wordsOf(data, set), all = words.length, known = words.filter(w => App.isKnown(w[0])).length;
     return `<div class="learn"><p><b>${title}: вивчено ${known} з ${all}${known === all ? ' ✓' : ''}.</b> ${known === all ? 'Чудово!' : 'Слово вивчене, коли всі чотири вправи зроблено з ним без помилок.'}</p>
       <div class="tabs">${App.WORD_MODES.map(m => {
         const n = words.filter(w => App.hasSkill(w[0], m)).length, name = App.MODES.find(x => x[0] === m)[1];
-        return `<a class="btn${n === all ? ' full' : ''}" href="games.html?mode=${m}&amp;set=${set}"><span>${name}</span><span class="num">${n === all ? '✓ ' : ''}${n} з ${all}</span></a>`;
+        return `<a class="btn${n === all ? ' full' : ''}" href="games.html?mode=${m}&amp;set=${set}"><span>${name}</span><span class="num">${n === all ? '✓ ' : ''}${n} з ${all}</span>${App.starRow(App.wordStars(data, set, m))}</a>`;
       }).join('')}</div></div>`;
   };
   // День плану: слова, граматика, решта; відео за бажанням. cls – клас для пунктів списку
