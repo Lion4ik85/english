@@ -37,7 +37,7 @@ foreach ($d in $data.plan) {
 foreach ($d in $data.plan) { foreach ($t in @($d.grammar) + @($d.tasks) + @($d.check) | Where-Object { $_ }) {
   if ($t.href -match 'set=([^&#]+)') { foreach ($s in $Matches[1] -split ',') { if ($sets -notcontains $s) { $bad += "plan.json: $($d.date) – немає набору $s" } } }
   if (@($d.sticker).Count -ne 5) { $bad += "plan.json: $($d.date) – потрібна наліпка з п’яти полів" }
-  elseif (-not (Test-Path (Join-Path $dir "..\img\stickers\$($d.sticker[4]).svg"))) { $bad += "plan.json: $($d.date) – немає малюнка img/stickers/$($d.sticker[4]).svg" }
+  elseif (-not (Test-Path (Join-Path $dir "..\img\stickers\$($d.sticker[4]).webp"))) { $bad += "plan.json: $($d.date) – немає малюнка img/stickers/$($d.sticker[4]).webp" }
   if ($t.href -match 'rule=([^&#]+)') { foreach ($r in $Matches[1] -split ',') { if (@($data.grammar | ForEach-Object { $_.rule }) -notcontains $r) { $bad += "plan.json: $($d.date) – немає завдань до правила $r" } } }
   if ($t.href -match '\?u=(\d+)' -and $units -notcontains [int]$Matches[1]) { $bad += "plan.json: $($d.date) – немає Unit $($Matches[1])" }
 } }

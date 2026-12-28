@@ -52,7 +52,7 @@
   };
 
   // Малюнок – файл, бо емодзі кожен телефон малює по-своєму. Емодзі лишається на випадок, коли файл не завантажився
-  App.stickerSrc = day => `img/stickers/${day.sticker[4]}.svg`;
+  App.stickerSrc = day => `img/stickers/${day.sticker[4]}.webp`;
   const drawing = day => `<img src="${App.stickerSrc(day)}" alt="${day.sticker[0]}" draggable="false">`;
   document.addEventListener('error', e => { if (e.target.matches && e.target.matches('.sticker img')) e.target.replaceWith(e.target.alt); }, true);
   App.stickerPic = day => `<span class="sticker" aria-hidden="true">${drawing(day)}</span>`;
