@@ -305,6 +305,7 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 
 /* Наліпки */
 .sticker { display: inline-block; font-size: 44px; line-height: 1.2; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.sticker img { display: block; width: 1.2em; height: 1.2em; }
 .sticker.shut { filter: brightness(0); opacity: .22; }
 [data-theme=dark] .sticker.shut { filter: brightness(0) invert(1); }
 .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }

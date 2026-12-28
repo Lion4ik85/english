@@ -51,8 +51,12 @@
     return fresh;
   };
 
-  App.stickerPic = day => `<span class="sticker" aria-hidden="true">${App.icon(day.sticker[0])}</span>`;
-  App.stickerShut = day => `<span class="sticker shut" aria-hidden="true">${App.icon(day.sticker[0])}</span>`;
+  // Малюнок – файл, бо емодзі кожен телефон малює по-своєму. Емодзі лишається на випадок, коли файл не завантажився
+  App.stickerSrc = day => `img/stickers/${day.sticker[4]}.svg`;
+  const drawing = day => `<img src="${App.stickerSrc(day)}" alt="${day.sticker[0]}" draggable="false">`;
+  document.addEventListener('error', e => { if (e.target.matches && e.target.matches('.sticker img')) e.target.replaceWith(e.target.alt); }, true);
+  App.stickerPic = day => `<span class="sticker" aria-hidden="true">${drawing(day)}</span>`;
+  App.stickerShut = day => `<span class="sticker shut" aria-hidden="true">${drawing(day)}</span>`;
   // Відкрита наліпка – кнопка, що запускає анімацію
   App.stickerButton = (day, text = '') => `<button type="button" class="sticker-btn" data-sticker="${day.date}" aria-label="${esc(day.sticker[1])}: показати анімацію">${App.stickerPic(day)}${text}</button>`;
 

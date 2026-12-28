@@ -63,14 +63,28 @@
     await Promise.race([fonts, new Promise(ok => setTimeout(ok, 1000))]); // без мережі чи з повільною – системний шрифт
     const put = (text, x, y, size, color = INK, weight) => { g.font = font(size, weight); g.fillStyle = color; g.fillText(text, x, y); };
     const box = (x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
-    // Силует закритої наліпки
-    const shadow = (text, x, y, size) => {
-      const s = document.createElement('canvas'), k = s.getContext('2d');
-      s.width = s.height = size * 2;
+    // Малюнки наліпок. З диска (file://) браузер не дозволяє зберегти картинку з файлами, тому там і без мережі – емодзі
+    const load = d => new Promise(ok => {
+      const img = new Image();
+      img.onload = () => ok(img);
+      img.onerror = () => ok(null);
+      setTimeout(() => ok(null), 4000);
+      img.src = App.stickerSrc(d);
+    });
+    const pics = location.protocol === 'file:' ? [] : await Promise.all(data.plan.map(load));
+    const sticker = (k, i, x, y, size) => {
+      if (pics[i]) { k.drawImage(pics[i], x - size * 0.6, y - size * 0.6, size * 1.2, size * 1.2); return; }
       k.font = `${size}px sans-serif`;
       k.textAlign = 'center';
       k.textBaseline = 'middle';
-      k.fillText(text, size, size);
+      k.fillStyle = '#000';
+      k.fillText(data.plan[i].sticker[0], x, y);
+    };
+    // Силует закритої наліпки
+    const shadow = (i, x, y, size) => {
+      const s = document.createElement('canvas'), k = s.getContext('2d');
+      s.width = s.height = size * 2;
+      sticker(k, i, size, size, size);
       k.globalCompositeOperation = 'source-in';
       k.fillStyle = INK;
       k.fillRect(0, 0, size * 2, size * 2);
@@ -90,7 +104,7 @@
     data.plan.forEach((d, i) => {
       const row = Math.floor(i / 5), inRow = Math.min(5, data.plan.length - row * 5);
       const x = W / 2 + (i % 5 - (inRow - 1) / 2) * 184, y = 440 + row * 170;
-      if (App.hasSticker(data, d)) { g.font = '124px sans-serif'; g.fillStyle = '#000'; g.fillText(d.sticker[0], x, y); } else shadow(d.sticker[0], x, y, 112);
+      if (App.hasSticker(data, d)) sticker(g, i, x, y, 124); else shadow(i, x, y, 112);
     });
 
     const facts = [[c.stars, App.plural(c.stars, 'зірка', 'зірки', 'зірок')], [c.known, `${App.plural(c.known, 'слово', 'слова', 'слів')} вивчено`]];
