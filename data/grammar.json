@@ -55,6 +55,7 @@
 {"unit": 2, "rule": "2-2", "question": "I brush my teeth in the morning and in the evening: twice a ___.", "options": ["day", "week", "month"], "why": "Уранці й увечері – двічі на день."},
 {"unit": 2, "rule": "2-2", "question": "Monday, Wednesday and Friday: I have PE three ___ a week.", "options": ["times", "time", "twice"], "why": "Три рази – three times."},
 {"unit": 2, "rule": "2-2", "question": "I clean the car every Saturday: once a ___.", "options": ["week", "day", "month"], "why": "Щосуботи – раз на тиждень."},
+{"unit": 2, "rule": "2-3", "question": "___ do you live? – On the top floor.", "options": ["Where", "Who", "When"], "why": "Відповідь – місце, тому Where – де."},
 {"unit": 3, "rule": "3-1", "question": "Yesterday she ___ sad.", "options": ["was", "is", "were"], "why": "Yesterday – минуле. She was."},
 {"unit": 3, "rule": "3-1", "question": "Today we ___ at the café.", "options": ["are", "were", "was"], "why": "Today – зараз. We are."},
 {"unit": 3, "rule": "3-1", "question": "Yesterday they ___ at the library.", "options": ["were", "was", "are"], "why": "Yesterday і they: were."},

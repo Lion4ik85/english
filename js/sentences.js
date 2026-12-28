@@ -200,6 +200,24 @@
         }
       ];
     })(),
+    // Питальні слова: відповідь підказує питання
+    '2-3': (() => {
+      const FUN = [['play football', 'plays football'], ['play music', 'plays music'], ['read a comic', 'reads a comic'], ['watch a film', 'watches a film'], ['play chess', 'plays chess'], ['play computer games', 'plays computer games']];
+      const NAMES = ['Tom', 'Leo', 'Ben', 'Anna', 'Mia', 'Eva'], answer = 'Яке слово у відповіді підказало питання?';
+      const q = (word, wrong, make, why) => () => { const p = other(), f = pick(FUN), [rest, clue] = make(p, f); return task(`___ ${rest}`, [word, ...wrong], why, answer, clue); };
+      const ask = (p, f) => `${does(p)} ${low(p)} ${f[0]}?`;
+      return [
+        q('What', ['Where', 'Who'], (p, f) => { const x = p.three ? f[1] : f[0]; return [`${does(p)} ${low(p)} do on Saturdays? – ${Pr(p)} ${x}.`, [x]]; }, 'Відповідь – дія, тому What – що.'),
+        q('Where', ['When', 'Who'], (p, f) => { const a = pick(['At home', 'At school', 'In the music room']); return [`${ask(p, f)} – ${a}.`, [a]]; }, 'Відповідь – місце, тому Where – де.'),
+        q('When', ['Where', 'Who'], (p, f) => { const a = pick(['On Mondays', 'On Saturdays', 'After school', 'In the evening']); return [`${ask(p, f)} – ${a}.`, [a]]; }, 'Відповідь – час, тому When – коли.'),
+        q('Who', ['Where', 'When'], (p, f) => { const a = pick(NAMES); return [`${f[1]} every day? – ${a}.`, [a]]; }, 'Відповідь – людина, тому Who – хто.'),
+        q('Why', ['Where', 'When'], (p, f) => [`${ask(p, f)} – Because it is fun.`, ['Because']], 'Because – бо. Це причина, тому Why – чому.'),
+        q('How', ['Who', 'When'], p => { const a = pick(['By bus', 'By car', 'By bike']); return [`${does(p)} ${low(p)} go to school? – ${a}.`, [a]]; }, 'Питаємо, як саме дістатися, тому How – як.'),
+        q('Which', ['Where', 'When'], p => { const [a, b] = two(['art', 'music', 'maths', 'English', 'science', 'PE']); return [`${does(p)} ${low(p)} like: ${a} or ${b}? – ${cap(a)}.`, ['or']]; }, 'Вибираємо з двох, тому Which – котрий із них.'),
+        q('Whose', ['Who', 'Where'], () => { const a = pick(NAMES); return [`${pick(['book', 'comic', 'toast', 'homework', 'bed'])} is this? – It is ${a}’s.`, [a + '’s']]; }, 'Відповідь – чиясь річ, тому Whose – чий.'),
+        q('How often', ['Where', 'Who'], (p, f) => { const a = pick(['Once a week', 'Twice a week', 'Three times a month', 'Every day']); return [`${ask(p, f)} – ${a}.`, [a]]; }, 'Відповідь – скільки разів, тому How often – як часто.')
+      ];
+    })(),
     // Зараз чи вчора: was, were
     '3-1': (() => {
       const state = () => pick([`at the ${pick(TOWN)}`, `at the ${pick(TOWN)}`, 'quiet', 'loud', 'kind', 'patient', 'naughty', 'careful', 'at home', 'sad']);

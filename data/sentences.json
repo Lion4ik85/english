@@ -73,6 +73,17 @@
   ["Tom cleans the basement once a month.", "Том прибирає підвал раз на місяць."],
   ["How often does Mia read a comic?", "Як часто Мія читає комікс?"]
 ],
+"2-3": [
+  ["What do you do on Saturdays?", "Що ти робиш по суботах?"],
+  ["Who makes your bed?", "Хто застеляє твоє ліжко?"],
+  ["Where does Mia play chess?", "Де Мія грає в шахи?"],
+  ["When do you do your homework?", "Коли ти робиш домашнє завдання?"],
+  ["Why do you like computer games?", "Чому тобі подобаються комп’ютерні ігри?"],
+  ["How does Tom go to school?", "Як Том дістається до школи?"],
+  ["Which comic do you like?", "Котрий комікс тобі подобається?"],
+  ["Whose toast is this?", "Чий це тост?"],
+  ["What does your cat eat?", "Що їсть твій кіт?"]
+],
 "3-1": [
   ["I was at the library yesterday.", "Учора я був у бібліотеці."],
   ["My parents are at the bank now.", "Мої батьки зараз у банку."],

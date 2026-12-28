@@ -118,6 +118,20 @@
      ["How often does she watch a film?", "Як часто вона дивиться фільм?"],
      ["Once a month.", "Раз на місяць."],
      ["I brush my teeth twice a day.", "Я чищу зуби двічі на день."]
+   ]},
+  {"title": "Питальні слова",
+   "map": [{"table": "verb", "red": ["do.ask", "does.ask"], "ask": [{"word": "What"}, {"word": "Where"}, {"word": "When"}, {"word": "Why"}, {"word": "How"}], "note": "Питальне слово стоїть найперше, за ним do або does: Where do you play?"}],
+   "text": "What – що, who – хто, where – де, when – коли, why – чому, how – як, which – котрий із них, whose – чий, how often – як часто.",
+   "hint": "Дивись на відповідь. Людина – who, місце – where, час – when, because (бо) – why, чиясь річ – whose. Коли питаємо, хто це робить, do не потрібне: Who plays?",
+   "examples": [
+     ["What do you do after school?", "Що ти робиш після школи?"],
+     ["Who plays chess at home?", "Хто вдома грає в шахи?"],
+     ["Where do you play football?", "Де ти граєш у футбол?"],
+     ["When does he read?", "Коли він читає?"],
+     ["Why do you like art? Because it is fun.", "Чому тобі подобається малювання? Бо це весело."],
+     ["How do you go to school?", "Як ти дістаєшся до школи?"],
+     ["Which do you like: art or music?", "Що тобі подобається: малювання чи музика?"],
+     ["Whose book is this?", "Чия це книжка?"]
    ]}
 ],
 "story": {"title": "Pixel never helps",

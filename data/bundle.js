@@ -120,6 +120,20 @@ window.SITE_DATA = {
      ["How often does she watch a film?", "Як часто вона дивиться фільм?"],
      ["Once a month.", "Раз на місяць."],
      ["I brush my teeth twice a day.", "Я чищу зуби двічі на день."]
+   ]},
+  {"title": "Питальні слова",
+   "map": [{"table": "verb", "red": ["do.ask", "does.ask"], "ask": [{"word": "What"}, {"word": "Where"}, {"word": "When"}, {"word": "Why"}, {"word": "How"}], "note": "Питальне слово стоїть найперше, за ним do або does: Where do you play?"}],
+   "text": "What – що, who – хто, where – де, when – коли, why – чому, how – як, which – котрий із них, whose – чий, how often – як часто.",
+   "hint": "Дивись на відповідь. Людина – who, місце – where, час – when, because (бо) – why, чиясь річ – whose. Коли питаємо, хто це робить, do не потрібне: Who plays?",
+   "examples": [
+     ["What do you do after school?", "Що ти робиш після школи?"],
+     ["Who plays chess at home?", "Хто вдома грає в шахи?"],
+     ["Where do you play football?", "Де ти граєш у футбол?"],
+     ["When does he read?", "Коли він читає?"],
+     ["Why do you like art? Because it is fun.", "Чому тобі подобається малювання? Бо це весело."],
+     ["How do you go to school?", "Як ти дістаєшся до школи?"],
+     ["Which do you like: art or music?", "Що тобі подобається: малювання чи музика?"],
+     ["Whose book is this?", "Чия це книжка?"]
    ]}
 ],
 "story": {"title": "Pixel never helps",
@@ -506,6 +520,25 @@ window.SITE_DATA = {
   ["have", "hæv", "мати (у мене є)", "🤲🎁"],
   ["do", "duː", "робити", ""],
   ["week", "wiːk", "тиждень", "🗓️"]
+]},
+{"id": "questions", "unit": 2, "topic": "Питальні слова", "words": [
+  ["what", "wɒt", "що", "📦❓"],
+  ["who", "huː", "хто", "👤❓"],
+  ["where", "weə", "де", "📍❓"],
+  ["when", "wen", "коли", "⏰❓"],
+  ["why", "waɪ", "чому", ""],
+  ["how", "haʊ", "як", ""],
+  ["which", "wɪtʃ", "котрий, який із них", ""],
+  ["whose", "huːz", "чий", ""],
+  ["how often", "haʊ ˈɒfn", "як часто", "🔁❓"]
+]},
+{"id": "days", "unit": 3, "topic": "Учора й сьогодні", "words": [
+  ["yesterday", "ˈjestədeɪ", "учора", ""],
+  ["today", "təˈdeɪ", "сьогодні", ""]
+]},
+{"id": "amount", "unit": 4, "topic": "Скільки?", "words": [
+  ["how many", "haʊ ˈmeni", "скільки (можна порахувати)", "🍪🍪❓"],
+  ["how much", "haʊ ˈmʌtʃ", "скільки (не рахуємо)", "💧❓"]
 ]}
 ],
 "grammar": [
@@ -565,6 +598,7 @@ window.SITE_DATA = {
 {"unit": 2, "rule": "2-2", "question": "I brush my teeth in the morning and in the evening: twice a ___.", "options": ["day", "week", "month"], "why": "Уранці й увечері – двічі на день."},
 {"unit": 2, "rule": "2-2", "question": "Monday, Wednesday and Friday: I have PE three ___ a week.", "options": ["times", "time", "twice"], "why": "Три рази – three times."},
 {"unit": 2, "rule": "2-2", "question": "I clean the car every Saturday: once a ___.", "options": ["week", "day", "month"], "why": "Щосуботи – раз на тиждень."},
+{"unit": 2, "rule": "2-3", "question": "___ do you live? – On the top floor.", "options": ["Where", "Who", "When"], "why": "Відповідь – місце, тому Where – де."},
 {"unit": 3, "rule": "3-1", "question": "Yesterday she ___ sad.", "options": ["was", "is", "were"], "why": "Yesterday – минуле. She was."},
 {"unit": 3, "rule": "3-1", "question": "Today we ___ at the café.", "options": ["are", "were", "was"], "why": "Today – зараз. We are."},
 {"unit": 3, "rule": "3-1", "question": "Yesterday they ___ at the library.", "options": ["were", "was", "are"], "why": "Yesterday і they: were."},
@@ -698,16 +732,17 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=basic,chores,freetime,home&rule=2-1"}
  ],
  "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
-{"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець", "swing", "sloth"], "title": "Як часто", "words": "often",
+{"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець", "swing", "sloth"], "title": "Як часто", "words": "often,questions",
  "grammar": [
   {"text": "How often…? Правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-2"},
+  {"text": "Питальні слова: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-3"},
   {"text": "Склади речення: Unit 2", "href": "games.html?mode=sent&set=u2"}
  ],
  "tasks": [
   {"text": "«Скажи про себе»: 5 речень", "href": "unit.html?u=2#about"}
  ],
  "check": [
-  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=often&rule=2-2"}
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=often,questions&rule=2-2,2-3"}
  ],
  "film": {"unit": 2, "n": 2}},
 {"date": "2026-12-30", "sticker": ["🦁", "a brave lion", "хоробрий лев", "roar", "lion"], "title": "Перевірка Units 1–2", "words": "u1,u2",
@@ -753,7 +788,7 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=places,people&rule=3-1,3-2,3-6,3-7"}
  ],
  "film": {"unit": 3, "n": 2}},
-{"date": "2027-01-04", "sticker": ["🐦", "a little bird", "маленька пташка", "hat", "bird"], "title": "Де ти був?", "words": "family,weather",
+{"date": "2027-01-04", "sticker": ["🐦", "a little bird", "маленька пташка", "hat", "bird"], "title": "Де ти був?", "words": "family,weather,days",
  "grammar": [
   {"text": "Where, Who, When, What: правило і вправи", "href": "games.html?mode=gram&set=u3&rule=3-3"},
   {"text": "Склади речення: Where, Who, When, What", "href": "games.html?mode=sent&set=u3&rule=3-3"}
@@ -763,16 +798,16 @@ window.SITE_DATA = {
   {"text": "«Скажи про себе»: де я був учора", "href": "unit.html?u=3#about"}
  ],
  "check": [
-  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=family,weather&rule=3-3"}
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=family,weather,days&rule=3-3"}
  ],
  "film": {"unit": 3, "n": 3}},
-{"date": "2027-01-05", "sticker": ["🦎", "a tiny lizard", "крихітна ящірка", "plate", "lizard"], "title": "Unit 4: їжа", "words": "food,dishes,safari",
+{"date": "2027-01-05", "sticker": ["🦎", "a tiny lizard", "крихітна ящірка", "plate", "lizard"], "title": "Unit 4: їжа", "words": "food,dishes",
  "grammar": [
   {"text": "Чашка, тарілка, пляшка: правило і вправи", "href": "games.html?mode=gram&set=u4&rule=4-4"},
   {"text": "Склади речення: чашка, тарілка, пляшка", "href": "games.html?mode=sent&set=u4&rule=4-4"}
  ],
  "check": [
-  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes,safari&rule=4-4"}
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes&rule=4-4"}
  ],
  "film": {"unit": 4, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2027-01-06", "sticker": ["🐻", "a hungry bear", "голодний ведмідь", "eat", "bear"], "title": "Some, any", "words": "food,dishes,safari",
@@ -787,7 +822,7 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes,safari&rule=4-1,4-2"}
  ],
  "film": {"unit": 4, "n": 3}},
-{"date": "2027-01-07", "sticker": ["🐆", "a fast leopard", "швидкий леопард", "jump", "leopard"], "title": "Much, many", "words": "food,dishes,safari",
+{"date": "2027-01-07", "sticker": ["🐆", "a fast leopard", "швидкий леопард", "jump", "leopard"], "title": "Much, many", "words": "food,dishes,safari,amount",
  "grammar": [
   {"text": "Much чи many, let’s: правила і вправи", "href": "games.html?mode=gram&set=u4&rule=4-3,4-5"},
   {"text": "Склади речення: much, many, let’s", "href": "games.html?mode=sent&set=u4&rule=4-3,4-5"}
@@ -797,7 +832,7 @@ window.SITE_DATA = {
   {"text": "Історія Who is eating? і питання до неї", "href": "games.html?mode=read&set=u4"}
  ],
  "check": [
-  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes,safari&rule=4-3,4-5"}
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=food,dishes,safari,amount&rule=4-3,4-5"}
  ],
  "film": {"unit": 4, "n": 2}},
 {"date": "2027-01-08", "sticker": ["🐉", "a golden dragon", "золотий дракон", "fire", "dragon"], "title": "Підсумок", "words": "all",
@@ -1133,6 +1168,17 @@ window.SITE_DATA = {
   ["How often do they sweep the floor?", "Як часто вони підмітають підлогу?"],
   ["Tom cleans the basement once a month.", "Том прибирає підвал раз на місяць."],
   ["How often does Mia read a comic?", "Як часто Мія читає комікс?"]
+],
+"2-3": [
+  ["What do you do on Saturdays?", "Що ти робиш по суботах?"],
+  ["Who makes your bed?", "Хто застеляє твоє ліжко?"],
+  ["Where does Mia play chess?", "Де Мія грає в шахи?"],
+  ["When do you do your homework?", "Коли ти робиш домашнє завдання?"],
+  ["Why do you like computer games?", "Чому тобі подобаються комп’ютерні ігри?"],
+  ["How does Tom go to school?", "Як Том дістається до школи?"],
+  ["Which comic do you like?", "Котрий комікс тобі подобається?"],
+  ["Whose toast is this?", "Чий це тост?"],
+  ["What does your cat eat?", "Що їсть твій кіт?"]
 ],
 "3-1": [
   ["I was at the library yesterday.", "Учора я був у бібліотеці."],
