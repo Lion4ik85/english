@@ -25,7 +25,7 @@ App.page((data, main) => {
     return `<p class="when"><b>${label}.</b> ${App.longDate(day.date)}</p>
       <h1>${esc(day.title)}</h1>
       ${App.dayParts(data, day, 'task')}
-      ${done ? '' : App.dayRule(data, day)}<button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button><div class="missing" id="missing" role="status"></div>`;
+      ${done && App.dayReady(data, day) ? '<p><b>День зараховано ✓</b></p>' : `${done ? '' : App.dayRule(data, day)}<button type="button" class="${done ? '' : 'go'}" id="done" data-date="${day.date}" aria-pressed="${done}">${done ? 'Виконано ✓ Скасувати' : 'Заняття виконано'}</button>`}<div class="missing" id="missing" role="status"></div>`;
   }
 
   // Наліпка дня на екрані: відкрита або силует і список того, що лишилося

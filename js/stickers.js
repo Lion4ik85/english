@@ -28,7 +28,15 @@
   // День зараховується, коли кожна вправа, яку сайт може перевірити, має щонайменше DAY_STARS зірок
   const DAY_STARS = 2, dayGames = (data, day) => [...App.dayNeeds(data, day).filter(n => !n.quest), ...games(day.check || [])];
   // Підказка біля кнопки; у дні без таких вправ порожня
-  App.dayRule = (data, day) => dayGames(data, day).length ? `<p>День зараховується, коли кожна вправа має хоча б ${DAY_STARS} зірки.</p>` : '';
+  App.dayRule = (data, day) => dayGames(data, day).length ? `<p>День зарахується сам, коли кожна вправа матиме хоча б ${DAY_STARS} зірки.</p>` : '';
+  // Чи виконано всі вправи дня; у дні без таких вправ – ні, його позначають кнопкою
+  App.dayReady = (data, day) => { const needs = dayGames(data, day); return needs.length > 0 && needs.every(n => n.stars >= DAY_STARS); };
+  // Зараховує готові дні без натискання кнопки
+  const creditDays = data => {
+    const days = App.days(), fresh = data.plan.filter(d => !days[d.date] && App.dayReady(data, d));
+    fresh.forEach(d => App.setDay(d.date, true));
+    if (fresh.length) App.toast(`${fresh.length > 1 ? 'Дні зараховано' : 'День зараховано'}: ${fresh.map(d => App.shortDate(d.date)).join(', ')}. Лампочка засвітилася!`);
+  };
   // Повертає, чого бракує, або порожньо
   App.dayMissing = (data, day) => {
     const needs = dayGames(data, day), left = needs.filter(n => n.stars < DAY_STARS);
@@ -36,8 +44,9 @@
   };
   // Здобута наліпка лишається назавжди: en-stickers { дата: true }. У день без таких вправ вона належить позначці «виконано».
   App.hasSticker = (data, day) => App.dayNeeds(data, day).length ? !!store.get('en-stickers', {})[day.date] : !!App.days()[day.date];
-  // Записує щойно здобуті наліпки й повертає ці дні
+  // Записує щойно зараховані дні та здобуті наліпки, повертає дні з новими наліпками
   App.earnStickers = data => {
+    creditDays(data);
     const own = store.get('en-stickers', {});
     const fresh = data.plan.filter(d => {
       if (own[d.date]) return false;
