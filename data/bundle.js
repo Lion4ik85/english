@@ -663,7 +663,7 @@ window.SITE_DATA = {
 {"unit": 4, "rule": "4-5", "question": "Let’s ___ up our room!", "options": ["tidy", "tidies", "tidying"], "why": "Після Let’s дієслово просте: tidy."}
 ],
 "plan": [
-{"date": "2026-12-26", "sticker": ["🤖", "Robo the robot", "робот Робо", "spin", "robot"], "title": "Unit 1: слова", "words": "subjects,school",
+{"date": "2026-12-26", "sticker": ["🤖", "Robo the robot", "робот Робо", "apple", "robot"], "title": "Unit 1: слова", "words": "subjects,school",
  "grammar": [
   {"text": "Good at: правило і вправи", "href": "games.html?mode=gram&set=u1&rule=1-4"},
   {"text": "Склади речення: Good at", "href": "games.html?mode=sent&set=u1&rule=1-4"}
@@ -685,7 +685,7 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=order&rule=1-1,1-2,1-3,1-5"}
  ],
  "film": {"unit": 1, "n": 2}},
-{"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель", "ball", "cat"], "title": "Unit 2: слова", "words": "basic,chores,freetime,home",
+{"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель", "chess", "cat"], "title": "Unit 2: слова", "words": "basic,chores,freetime,home",
  "grammar": [
   {"text": "Як часто: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-1"},
   {"text": "Склади речення: як часто", "href": "games.html?mode=sent&set=u2&rule=2-1"}
@@ -698,7 +698,7 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=basic,chores,freetime,home&rule=2-1"}
  ],
  "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
-{"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець", "sleep", "sloth"], "title": "Як часто", "words": "often",
+{"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець", "swing", "sloth"], "title": "Як часто", "words": "often",
  "grammar": [
   {"text": "How often…? Правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-2"},
   {"text": "Склади речення: Unit 2", "href": "games.html?mode=sent&set=u2"}
@@ -753,7 +753,7 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=places,people&rule=3-1,3-2,3-6,3-7"}
  ],
  "film": {"unit": 3, "n": 2}},
-{"date": "2027-01-04", "sticker": ["🐦", "a little bird", "маленька пташка", "fly", "bird"], "title": "Де ти був?", "words": "family,weather",
+{"date": "2027-01-04", "sticker": ["🐦", "a little bird", "маленька пташка", "hat", "bird"], "title": "Де ти був?", "words": "family,weather",
  "grammar": [
   {"text": "Where, Who, When, What: правило і вправи", "href": "games.html?mode=gram&set=u3&rule=3-3"},
   {"text": "Склади речення: Where, Who, When, What", "href": "games.html?mode=sent&set=u3&rule=3-3"}
@@ -766,7 +766,7 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=family,weather&rule=3-3"}
  ],
  "film": {"unit": 3, "n": 3}},
-{"date": "2027-01-05", "sticker": ["🦎", "a tiny lizard", "крихітна ящірка", "grow", "lizard"], "title": "Unit 4: їжа", "words": "food,dishes,safari",
+{"date": "2027-01-05", "sticker": ["🦎", "a tiny lizard", "крихітна ящірка", "plate", "lizard"], "title": "Unit 4: їжа", "words": "food,dishes,safari",
  "grammar": [
   {"text": "Чашка, тарілка, пляшка: правило і вправи", "href": "games.html?mode=gram&set=u4&rule=4-4"},
   {"text": "Склади речення: чашка, тарілка, пляшка", "href": "games.html?mode=sent&set=u4&rule=4-4"}

@@ -72,16 +72,18 @@
   // ---- Анімації: [англійською, українською, предмети довкола]. Рухи – у css/style.css, класи act-…
   // У кожної наліпки своя дія, завжди та сама: четверте поле sticker у data/plan.json
   const ACTS = {
+    // Герої історій роблять те саме, що в історії свого юніта
+    apple: ['playing football with an apple', 'грає у футбол яблуком', ['🍎', '🥅']],
+    chess: ['sleeping on the chess board', 'спить на шахівниці', ['<i class="board"></i>', '💤', '💤', '💤']],
+    hat: ['sleeping in the red hat', 'спить у червоному капелюсі', ['🌳', '<i class="hat"></i>', '💤', '💤']],
+    plate: ['sitting on the plate', 'сидить на тарілці', ['<i class="dish"></i>', '⛺', '🍪', '🍪', '🍪']],
+    // Решта героїв
+    swing: ['swinging in the tree', 'гойдається на дереві', ['🍃', '🍃', '🍃']],
     jump: ['jumping', 'стрибає', []],
     dance: ['dancing', 'танцює', ['🎵', '🎶', '🎵', '🎶']],
-    fly: ['flying', 'літає', ['☁️', '☁️', '☁️']],
-    spin: ['spinning', 'крутиться', ['✨', '⭐', '✨', '⭐', '✨', '⭐']],
     run: ['running', 'біжить', ['🌳', '🌲', '🌳']],
-    sleep: ['sleeping', 'спить', ['💤', '💤', '💤']],
     laugh: ['laughing', 'сміється', ['Ha!', 'Ha!', 'Ha!', 'Ha!']],
     hide: ['hiding', 'ховається', ['🌳']],
-    grow: ['growing', 'росте', []],
-    ball: ['playing football', 'грає у футбол', ['⚽']],
     eat: ['eating a biscuit', 'їсть печиво', ['🍪']],
     read: ['reading a book', 'читає книжку', ['📖', 'A', 'B', 'C']],
     roar: ['roaring', 'гарчить', ['Roar!', 'Roar!', 'Roar!']],

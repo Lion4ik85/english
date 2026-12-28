@@ -338,44 +338,55 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 
 .act-dance .hero { animation-name: a-dance; }
 @keyframes a-dance { 0%, 100% { transform: translateX(-34px) rotate(-16deg); } 25%, 75% { transform: translateY(-16px); } 50% { transform: translateX(34px) rotate(16deg); } }
-.act-dance .prop, .act-sleep .prop, .act-laugh .prop { left: calc(10% + var(--i) * 24%); bottom: 90px; animation-name: a-rise; }
+.act-dance .prop, .act-laugh .prop { left: calc(10% + var(--i) * 24%); bottom: 90px; animation-name: a-rise; }
 @keyframes a-rise { 0% { transform: translateY(40px) scale(.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-130px) rotate(18deg); opacity: 0; } }
 
-.act-fly { background: linear-gradient(#5db9f5, #d6f0ff); }
-.act-fly .hero { bottom: 70px; animation-name: a-fly; animation-duration: 3.2s; }
-@keyframes a-fly { 0%, 100% { transform: translate(-60px, 20px) rotate(-10deg); } 25% { transform: translate(0, -44px); } 50% { transform: translate(60px, 10px) rotate(10deg); } 75% { transform: translate(0, 36px); } }
-.act-fly .prop { top: calc(20px + var(--i) * 75px); left: 0; font-size: 54px; animation-name: a-pass; animation-duration: 4.5s; animation-delay: calc(var(--i) * -1.5s); }
 @keyframes a-pass { from { transform: translateX(-70px); } to { transform: translateX(430px); } }
-
-.act-spin .hero { transform-origin: 50% 50%; animation-name: a-spin; animation-duration: 1.4s; }
-@keyframes a-spin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(360deg) scale(.7); } 100% { transform: rotate(720deg) scale(1); } }
-.act-spin .prop { left: calc(50% - 19px); top: 100px; font-size: 30px; animation-name: a-burst; animation-delay: calc(var(--i) * -.4s); }
-@keyframes a-burst { from { transform: rotate(calc(var(--i) * 60deg)) translateX(40px) scale(.4); opacity: 1; } to { transform: rotate(calc(var(--i) * 60deg)) translateX(170px) scale(1.2); opacity: 0; } }
 
 .act-run .hero { animation-name: a-run; animation-duration: .42s; }
 @keyframes a-run { 0%, 100% { transform: rotate(-7deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
 .act-run .prop { left: 0; bottom: 60px; font-size: 74px; animation-name: a-pass; animation-duration: 2.1s; animation-delay: calc(var(--i) * -.7s); }
-.act-run .hero, .act-fly .hero { z-index: 1; }
-
-.act-sleep { background: linear-gradient(#2b2566 0 74%, #3f5f57 74%); }
-.act-sleep .hero { animation-name: a-sleep; animation-duration: 3s; }
-@keyframes a-sleep { 0%, 100% { transform: translate(-58px, -30px) rotate(80deg); } 50% { transform: translate(-58px, -30px) rotate(80deg) scale(1.09); } }
+.act-run .hero { z-index: 1; }
 
 .act-laugh .hero { animation-name: a-laugh; animation-duration: .3s; }
 @keyframes a-laugh { 0%, 100% { transform: rotate(-5deg) scale(1.04, .95); } 50% { transform: translateY(-8px) rotate(5deg); } }
 .act-laugh .prop { font-size: 26px; }
 
+/* Сцени з історій */
+.act-apple .hero { left: 30%; animation-name: a-kick; animation-duration: 1.8s; }
+@keyframes a-kick { 0%, 60%, 100% { transform: rotate(-6deg); } 8% { transform: translateX(16px) rotate(16deg); } 30% { transform: translateY(-12px); } }
+.act-apple .prop { z-index: 2; left: calc(30% + 58px); bottom: 34px; font-size: 40px; animation-name: a-apple; animation-duration: 1.8s; animation-delay: 0s; }
+@keyframes a-apple { 0%, 8%, 100% { transform: none; } 26% { transform: translate(52px, -84px) rotate(220deg); } 45% { transform: translate(98px, -22px) rotate(420deg); } 58% { transform: translate(92px, 0) rotate(400deg); } }
+.act-apple .prop:last-child { z-index: 0; left: auto; right: 6px; bottom: 26px; font-size: 92px; animation: none; }
+.act-chess, .act-plate { background: linear-gradient(#2b2566 0 60%, #4a3a63 60%); }
+.act-chess .hero { z-index: 1; bottom: 46px; animation-name: a-nap; animation-duration: 3s; }
+@keyframes a-nap { 0%, 100% { transform: translate(-60px, -34px) rotate(84deg); } 50% { transform: translate(-60px, -34px) rotate(84deg) scale(1.07); } }
+.act-chess .prop { left: calc(46% + var(--i) * 11%); bottom: 130px; z-index: 2; animation-name: a-rise; }
+.act-chess .prop:nth-child(2) { left: 50%; bottom: 8px; z-index: 0; width: 280px; margin-left: -140px; animation: none; perspective: 420px; }
+.board { display: block; height: 150px; border: 7px solid #7a4a21; border-radius: 6px; background: repeating-conic-gradient(#6b4226 0 25%, #f5e1bd 0 50%) 0 0 / 25% 25%; transform: rotateX(52deg); transform-origin: 50% 100%; }
+.act-hat .prop { z-index: 3; left: calc(48% + var(--i) * 9%); bottom: 170px; font-size: 32px; animation-name: a-rise; }
+.act-hat .prop:nth-child(2) { left: 50%; bottom: -34px; z-index: 0; font-size: 270px; transform: translateX(-50%); animation: none; }
+.act-hat .hero, .act-hat .prop:nth-child(3) { transform-origin: 50% 100%; animation: a-wind 3s ease-in-out infinite; }
+.act-hat .hero { z-index: 1; bottom: 90px; width: 100px; margin-left: -50px; }
+.act-hat .hero .sticker { font-size: 72px; }
+.act-hat .prop:nth-child(3) { left: 50%; bottom: 62px; z-index: 2; width: 132px; margin-left: -66px; }
+@keyframes a-wind { 0%, 100% { transform: rotate(-4deg); } 50% { transform: translateY(3px) rotate(4deg); } }
+.hat { display: block; height: 68px; background: linear-gradient(#a3131f 0 12px, transparent 0) 0 0 / 100% 12px no-repeat, linear-gradient(#ffd23f 0 0) 50% 12px / 92px 10px no-repeat, linear-gradient(#e0263a 0 0) 50% 22px / 88px 46px no-repeat; border-radius: 8px 8px 40px 40px; }
+.act-plate .hero { z-index: 1; bottom: 48px; animation-name: a-happy; animation-duration: 1.4s; }
+@keyframes a-happy { 0%, 100% { transform: rotate(-5deg) scale(1.03, .96); } 50% { transform: translateY(-9px) rotate(5deg); } }
+.act-plate .prop { left: calc(50% + (var(--i) - 3) * 62px - 16px); bottom: 36px; z-index: 2; font-size: 32px; animation: a-gone 4.5s ease-in infinite; animation-delay: calc((var(--i) - 2) * .5s); animation-fill-mode: backwards; }
+@keyframes a-gone { 0%, 18% { transform: none; opacity: 1; } 32%, 100% { transform: translateY(-46px) scale(0); opacity: 0; } }
+.act-plate .prop:nth-child(2) { left: 50%; bottom: 18px; z-index: 0; width: 250px; margin-left: -125px; opacity: 1; animation: none; }
+.act-plate .prop:nth-child(3) { left: 8px; bottom: 92px; z-index: 0; font-size: 84px; animation: none; }
+.dish { display: block; height: 66px; border-radius: 50%; background: radial-gradient(closest-side, #fff 62%, #c9d6ea 64% 68%, #eef3fb 70%); box-shadow: 0 6px 0 #a9b7d1; }
+.act-swing .hero { bottom: 76px; transform-origin: 50% 8%; animation-name: a-swing; animation-duration: 2.4s; }
+@keyframes a-swing { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
+.act-swing .prop { left: calc(12% + var(--i) * 34%); top: -40px; animation-name: a-leaf; animation-duration: 4.2s; animation-delay: calc(var(--i) * -1.4s); }
+@keyframes a-leaf { from { transform: none; } 50% { transform: translate(26px, 150px) rotate(120deg); } to { transform: translate(-10px, 320px) rotate(260deg); } }
+
 .act-hide .hero { animation-name: a-hide; animation-duration: 3.6s; }
 @keyframes a-hide { 0%, 15%, 100% { transform: scale(.8); } 30%, 42% { transform: translateX(-92px) scale(.8) rotate(-14deg); } 55%, 68% { transform: scale(.8); } 80%, 90% { transform: translateX(92px) scale(.8) rotate(14deg); } }
 .act-hide .prop { left: 50%; bottom: 14px; font-size: 176px; transform: translateX(-50%); animation: none; }
-
-.act-grow .hero { animation-name: a-grow; animation-duration: 3s; }
-@keyframes a-grow { 0% { transform: scale(.2); } 20%, 26% { transform: scale(.55); } 24% { transform: scale(.62); } 46%, 52% { transform: scale(.95); } 50% { transform: scale(1.04); } 74%, 100% { transform: scale(1.5); } }
-
-.act-ball .hero { animation-name: a-kick; animation-duration: 1.1s; }
-@keyframes a-kick { 0%, 100% { transform: scale(1.06, .92); } 50% { transform: translateY(-14px); } }
-.act-ball .prop { left: calc(50% - 21px); top: 74px; font-size: 42px; animation-name: a-ball; animation-duration: 1.1s; animation-timing-function: linear; }
-@keyframes a-ball { 0%, 100% { transform: translateY(22px) rotate(0); } 25% { transform: translateY(-40px) rotate(90deg); } 50% { transform: translateY(-62px) rotate(180deg); } 75% { transform: translateY(-40px) rotate(270deg); } }
 
 .act-eat .hero { animation-name: a-eat; animation-duration: .6s; }
 @keyframes a-eat { 0%, 100% { transform: none; } 50% { transform: scale(1.07, .93); } }
