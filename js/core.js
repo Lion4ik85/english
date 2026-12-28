@@ -48,8 +48,8 @@
   const esc = App.esc = s => String(s).replace(/[&<>"]/g, c => ESC[c]);
   // Текст, у якому «-s» чи «-ed» не розривається між рядками
   App.nb = s => esc(s).replace(/(^|\s)(-[a-z]+)/g, '$1<span class="nb">$2</span>');
-  // Відповідь оцінено: спершу чітко «правильно» чи «неправильно», потім пояснення (html)
-  App.verdict = (ok, html, title = ok ? '✓ Правильно!' : '✗ Неправильно') => `<div class="q-verdict ${ok ? 'yes' : 'no'}"><b>${title}</b><div>${html}</div></div>`;
+  // Відповідь оцінено: спершу чітко «правильно» чи «неправильно», потім пояснення (html). ok = 'look' – жовта картка: відповідь показав сайт
+  App.verdict = (ok, html, title = ok ? '✓ Правильно!' : '✗ Неправильно') => `<div class="q-verdict ${ok === 'look' ? ok : ok ? 'yes' : 'no'}"><b>${title}</b><div>${html}</div></div>`;
   App.shuffle = list => {
     const a = [...list];
     for (let i = a.length - 1; i > 0; i--) {
@@ -281,11 +281,13 @@
     const parts = set.split(',');
     return data.words.filter(t => parts.includes('all') || parts.includes('u' + t.unit) || parts.includes(t.id)).flatMap(t => t.words);
   };
-  // Зірки за вправу зі словами: за весь набір разом або найменше з його тем, якщо теми проходили окремо чи за весь юніт
+  // Зірки за вправу зі словами – найменше з тем набору. Гра з кількома темами чи з усім юнітом рахується кожній її темі,
+  // тому нова тема в дні плану не скасовує зірок, здобутих за решту
   App.wordStars = (data, set, m) => {
-    const all = App.best(), of = what => App.stars(all[`${m}:${what}`]);
     if (App.wordsOf(data, set).every(w => App.hasSkill(w[0], m))) return 3;
-    return Math.max(of(set), Math.min(...set.split(',').map(id => Math.max(of(id), of('u' + (data.words.find(t => t.id === id) || {}).unit)))));
+    const played = Object.entries(App.best()).filter(([k]) => k.startsWith(m + ':')).map(([k, b]) => [k.slice(m.length + 1).split(','), App.stars(b)]);
+    const of = (...ids) => Math.max(0, ...played.filter(([list]) => ids.some(id => list.includes(id))).map(([, n]) => n));
+    return Math.min(...set.split(',').map(id => of(id, 'u' + (data.words.find(t => t.id === id) || {}).unit)));
   };
   // Запис «вивчено X з Y» з лічильником і зірками кожної вправи
   App.learned = (data, set, title) => {

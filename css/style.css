@@ -407,6 +407,11 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .clue { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 18px; }
 #stage .clue button { min-height: 44px; min-width: 44px; padding: 4px 9px; font-size: 17px; }
 .clue b { padding: 0 4px; color: var(--ok); }
+.clue .bad:disabled::before { content: "✗"; margin-right: 4px; }
+#stage .clue-no:empty { display: none; }
+#stage .note .clue-no { margin-top: 14px; }
+.clue-no b { color: var(--hot); }
+.q-verdict mark { padding: 0 3px; background: #ffd23f; color: #2a1a5e; border-radius: 5px; }
 
 /* Картка досягнень і виклик */
 .card img { display: block; width: auto; max-width: 100%; max-height: calc(100vh - 210px); margin: 0 auto 12px; border-radius: 16px; }
@@ -459,6 +464,7 @@ h3.part { margin: 20px 0 8px; font-size: 20px; }
 .q-verdict .en { font-weight: 900; }
 .q-verdict.yes { --v: var(--ok); }
 .q-verdict.no { --v: var(--hot); }
+.q-verdict.look { --v: var(--star); }
 .quest .ln.q-look, .q-week.q-look { background: #ffd23f; color: #2a1a5e; border-radius: 10px; }
 .quest .ln.q-look::before { background: #2a1a5e; }
 .q-week.q-look div { background: #fff3c4; }

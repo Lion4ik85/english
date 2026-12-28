@@ -500,6 +500,12 @@ window.SITE_DATA = {
   ["lizard", "ˈlɪzəd", "ящірка", "🦎"],
   ["tent", "tent", "намет", "⛺"],
   ["torch", "tɔːtʃ", "ліхтарик", "🔦"]
+]},
+{"id": "basic", "unit": 2, "topic": "Важливі слова", "words": [
+  ["now", "naʊ", "зараз", "👉🕒"],
+  ["have", "hæv", "мати (у мене є)", "🤲🎁"],
+  ["do", "duː", "робити", ""],
+  ["week", "wiːk", "тиждень", "🗓️"]
 ]}
 ],
 "grammar": [
@@ -679,7 +685,7 @@ window.SITE_DATA = {
   {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=order&rule=1-1,1-2,1-3,1-5"}
  ],
  "film": {"unit": 1, "n": 2}},
-{"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель", "ball"], "title": "Unit 2: слова", "words": "chores,freetime,home",
+{"date": "2026-12-28", "sticker": ["🐈", "Pixel the cat", "кіт Піксель", "ball"], "title": "Unit 2: слова", "words": "basic,chores,freetime,home",
  "grammar": [
   {"text": "Як часто: правило і вправи", "href": "games.html?mode=gram&set=u2&rule=2-1"},
   {"text": "Склади речення: як часто", "href": "games.html?mode=sent&set=u2&rule=2-1"}
@@ -689,7 +695,7 @@ window.SITE_DATA = {
   {"text": "Історія Pixel never helps і питання до неї", "href": "games.html?mode=read&set=u2"}
  ],
  "check": [
-  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=chores,freetime,home&rule=2-1"}
+  {"text": "Перевірка: слова й граматика дня", "href": "games.html?mode=test&set=basic,chores,freetime,home&rule=2-1"}
  ],
  "film": {"unit": 2, "n": 1, "task": "Подивися першу історію й назви 3 слова, які впізнаєш."}},
 {"date": "2026-12-29", "sticker": ["🦥", "a sleepy sloth", "сонний лінивець", "sleep"], "title": "Як часто", "words": "often",
@@ -1112,7 +1118,11 @@ window.SITE_DATA = {
   ["Dad never plays computer games.", "Тато ніколи не грає в комп’ютерні ігри."],
   ["They always eat cereal.", "Вони завжди їдять пластівці."],
   ["Mum usually makes toast.", "Мама зазвичай робить тости."],
-  ["Eva sometimes reads a comic.", "Єва іноді читає комікс."]
+  ["Eva sometimes reads a comic.", "Єва іноді читає комікс."],
+  ["I usually play chess, but now I am reading.", "Я зазвичай граю в шахи, але зараз читаю."],
+  ["We always have art on Fridays.", "У п’ятницю в нас завжди малювання."],
+  ["What do you usually do at home?", "Що ти зазвичай робиш удома?"],
+  ["I usually have PE twice a week.", "Зазвичай у мене фізкультура двічі на тиждень."]
 ],
 "2-2": [
   ["How often do you wash up?", "Як часто ти миєш посуд?"],

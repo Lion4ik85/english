@@ -1,13 +1,13 @@
 App.page((data, main) => {
   const { esc, store, say, mark, mixed, shuffle } = App;
   const allUnits = data.lessons.map(l => l.unit), allWords = data.words.flatMap(t => t.words);
-  const lesson = u => data.lessons.find(l => l.unit === u), topic = id => data.words.find(t => t.id === id);
+  const lesson = u => data.lessons.find(l => l.unit === u), topics = [...data.words].sort((a, b) => a.unit - b.unit), topic = id => data.words.find(t => t.id === id);
 
   // ---- Що повторюємо. Набір – рядок: all, u1, food або кілька через кому (u1,u2).
   const sets = [['all', 'Усі юніти']];
   for (let i = 0; i + 1 < allUnits.length; i += 2) sets.push([`u${allUnits[i]},u${allUnits[i + 1]}`, `Units ${allUnits[i]}–${allUnits[i + 1]}`]);
   allUnits.forEach(u => sets.push(['u' + u, `Unit ${u}, усі слова`]));
-  data.words.forEach(t => sets.push([t.id, `Unit ${t.unit}: ${t.topic}`]));
+  topics.forEach(t => sets.push([t.id, `Unit ${t.unit}: ${t.topic}`]));
   const partOk = p => p === 'all' || (/^u\d+$/.test(p) ? allUnits.includes(+p.slice(1)) : !!topic(p));
   const setOk = s => typeof s === 'string' && s !== '' && s.split(',').every(partOk);
   const setName = s => {
@@ -165,30 +165,41 @@ App.page((data, main) => {
         if (!yes) b.classList.add('bad');
         onAnswer(yes);
         buttons.forEach(c => { c.disabled = true; if (c.textContent === right) c.classList.add('good'); });
-        const explain = title => {
-          S.querySelector('.note').innerHTML = `${App.verdict(yes, note(yes, b.textContent), title)}<button type="button" class="go" id="nx">Далі</button>`;
+        const explain = (title, kind = yes, before = '') => {
+          S.querySelector('.note').innerHTML = `${App.verdict(kind, before + note(yes, b.textContent), title)}<button type="button" class="go" id="nx">Далі</button>`;
           nextButton(game);
         };
         if (yes && clue) askClue(clue, right, explain); else explain();
       };
     });
   }
-  // Яке слово підказало відповідь? На рахунок не впливає, але без нього далі не підеш. Після двох промахів показуємо
+  // Яке слово підказало відповідь? На рахунок не впливає, але без нього далі не підеш. Після двох різних неправильних слів
+  // показуємо самі – у жовтій картці, щоб це не виглядало як прийнята відповідь
+  const plain = t => t.toLowerCase().replace(/[^a-z’]/g, '');
   function askClue(clue, right, explain) {
-    const plain = t => t.toLowerCase().replace(/[^a-z’]/g, ''), good = clue.words.map(plain), box = S.querySelector('.note');
+    const good = clue.words.map(plain), box = S.querySelector('.note'), missed = [];
     box.innerHTML = `<p><b>✓ Правильно! ${esc(clue.ask)}</b> Натисни на нього.</p><div class="clue" lang="en">${q[n].question.split(' ').map(t =>
-      t.includes('___') ? `<b>${esc(t.replace('___', right))}</b>` : /[a-z]/i.test(t) ? `<button type="button">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('')}</div>`;
-    let misses = 0;
-    box.querySelectorAll('.clue button').forEach(b => {
+      t.includes('___') ? `<b>${esc(t.replace('___', right))}</b>` : /[a-z]/i.test(t) ? `<button type="button">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('')}</div><p class="clue-no"></p>`;
+    const buttons = [...box.querySelectorAll('.clue button')], name = t => `«<span lang="en">${esc(t.replace(/[.,?!]+$/, ''))}</span>»`;
+    buttons.forEach(b => {
       b.onclick = () => {
-        if (good.includes(plain(b.textContent))) return explain('✓ Так, саме воно!');
-        b.disabled = true;
-        b.classList.add('bad');
-        if (++misses === 2) explain(`Підказка тут: «${esc(clue.words.join(' '))}».`);
+        const word = plain(b.textContent);
+        if (good.includes(word)) return explain('✓ Так, саме воно!');
+        const same = buttons.filter(x => plain(x.textContent) === word); // те саме слово в іншому місці теж не підказка
+        same.forEach(x => { x.disabled = true; x.classList.add('bad'); });
+        missed.push(name(b.textContent));
+        if (missed.length === 2) return explain(`Ось підказка: ${name(clue.words.join(' '))}`, 'look', `<p>✗ ${missed.join(' і ')} – не підказки.</p>`);
+        box.querySelector('.clue-no').innerHTML = `<b>✗ ${missed[0]} – не підказка.</b> ${same.length > 1 ? 'Це слово тут є не раз, тому нічого не підказує. ' : ''}Спробуй інше слово.`;
       };
     });
     box.scrollIntoView({ block: 'nearest' });
     S.focus({ preventScroll: true });
+  }
+  // Номери слів-підказок у реченні: зазвичай вони стоять поруч (every day), інакше беремо всі такі слова
+  function clueAt(g) {
+    const words = g.question.split(' ').map(plain), good = g.clue.words.map(plain);
+    const i = words.findIndex((_, k) => good.every((w, j) => words[k + j] === w));
+    return i < 0 ? words.flatMap((w, k) => good.includes(w) ? [k] : []) : good.map((_, j) => i + j);
   }
   function askWord(w, game) {
     let others = shuffle(pool().filter(x => x[0] !== w[0])).slice(0, 3);
@@ -204,8 +215,10 @@ App.page((data, main) => {
   }
   const Y_SLIP = /aie[sd]$|[^aeiou]y(s|ed)$/; // plaies, plaied, studys, studyed: сплутано букву перед y
   function askGrammar(g, game) {
-    const right = g.options[0], fill = word => g.question.includes('___') ? esc(g.question).replace('___', word) : word;
-    ask(sayBig(g.question), g.options, right, (yes, chosen) => `<p>${yes ? '' : 'Правильно: '}<button type="button" class="en" lang="en" data-s="${fill(esc(right))}">${fill(`<span class="right">${esc(right)}</span>`)}</button></p><p>${mixed(g.why)}</p>${!yes && Y_SLIP.test(chosen) ? App.yRule(ruleOf(g.rule)) : ''}`, game,
+    const right = g.options[0], gap = g.question.includes('___'), full = gap ? g.question.replace('___', right) : right, clue = mode === 'gram' && g.clue;
+    const green = `<span class="right">${esc(right)}</span>`, lit = clue ? clueAt(g) : [];
+    const shown = gap ? g.question.split(' ').map((t, k) => lit.includes(k) ? `<mark>${esc(t)}</mark>` : esc(t).replace('___', green)).join(' ') : green;
+    ask(sayBig(g.question), g.options, right, (yes, chosen) => `<p>${yes ? '' : 'Правильно: '}<button type="button" class="en" lang="en" data-s="${esc(full)}">${shown}</button></p><p>${mixed(g.why)}</p>${!yes && Y_SLIP.test(chosen) ? App.yRule(ruleOf(g.rule)) : ''}`, game,
       yes => {
         if (yes) {
           // Правило зникає зі списку «Повторити», лише коли в цій грі з ним немає помилок
@@ -215,7 +228,7 @@ App.page((data, main) => {
           wrong.push({ rule: g.rule });
           if (mode === 'gram' && (g.extra || 0) < 2) q.splice(n + 1, 0, { ...App.makeTasks(data, g.rule, 1, g.kind, Math.max(...units()))[0], extra: (g.extra || 0) + 1 });
         }
-      }, mode === 'gram' && g.clue);
+      }, clue);
   }
   function quiz() { if (n >= total) return score(); askWord(q[n], quiz); }
   // Граматика: спершу правила вибраних юнітів, потім завдання; правило можна відкрити й під час відповіді
@@ -408,8 +421,8 @@ App.page((data, main) => {
     if (duel) return ready(duel.words, duel.words); // слова з виклику, навіть якщо їх ще не було в картках
     const met = w => App.hasSkill(w[0], 'cards');
     // Вибрана тема й усі теми перед нею
-    const current = pool(), lastTopic = data.words.reduce((k, t, i) => t.words.some(w => current.includes(w)) ? i : k, 0);
-    let words = data.words.slice(0, lastTopic + 1).flatMap(t => t.words).filter(met);
+    const current = pool(), lastTopic = topics.reduce((k, t, i) => t.words.some(w => current.includes(w)) ? i : k, 0);
+    let words = topics.slice(0, lastTopic + 1).flatMap(t => t.words).filter(met);
     if (words.length < FAST_MIN) words = allWords.filter(met);
     if (words.length < FAST_MIN) {
       S.innerHTML = `<div class="big">Швидка хвилинка</div><p>Гра відкриється, коли в «Картках» буде ${FAST_MIN} слів із позначкою «Знаю». Зараз їх ${words.length}.</p><div class="row"><button type="button" class="go" id="tocards">До карток</button></div>`;
