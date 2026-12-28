@@ -292,7 +292,7 @@
   // Запис «вивчено X з Y» з лічильником і зірками кожної вправи
   App.learned = (data, set, title) => {
     const words = App.wordsOf(data, set), all = words.length, known = words.filter(w => App.isKnown(w[0])).length;
-    return `<div class="learn"><p><b>${title}: вивчено ${known} з ${all}${known === all ? ' ✓' : ''}.</b> ${known === all ? 'Чудово!' : 'Слово вивчене, коли всі чотири вправи зроблено з ним без помилок.'}</p>
+    return `<div class="learn"><p><b>${title}: вивчено ${known} з ${all}${known === all ? ' ✓' : ''}.</b> ${known === all ? 'Чудово!' : title === 'Повторення' ? 'Вивчені слова вже зараховано. У вправах спершу будуть ті, що лишилися.' : 'Слово вивчене, коли всі чотири вправи зроблено з ним без помилок.'}</p>
       <div class="tabs">${App.WORD_MODES.map(m => {
         const n = words.filter(w => App.hasSkill(w[0], m)).length, name = App.MODES.find(x => x[0] === m)[1];
         return `<a class="btn${n === all ? ' full' : ''}" href="games.html?mode=${m}&amp;set=${set}"><span>${name}</span><span class="num">${n === all ? '✓ ' : ''}${n} з ${all}</span>${App.starRow(App.wordStars(data, set, m))}</a>`;
@@ -302,7 +302,7 @@
   App.dayParts = (data, day, cls) => {
     const list = tasks => `<ul class="tasks">${tasks.map(t => `<li>${t.href ? App.link(t.href, t.text, cls).replace(/<\/a>$/, App.linkStars(t.href) + '</a>') : `<span class="${cls}">${esc(t.text)}</span>`}</li>`).join('')}</ul>`;
     const parts = [
-      day.words && ['Слова', App.learned(data, day.words, 'Слова дня')],
+      day.words && ['Слова', App.learned(data, day.words, /^(all|u\d)/.test(day.words) ? 'Повторення' : 'Слова дня')],
       day.grammar && ['Граматика', list(day.grammar)],
       day.tasks && ['Інші вправи', list(day.tasks)],
       day.check && ['Перевірка', '<p>Для наліпки не потрібна.</p>' + list(day.check)]

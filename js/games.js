@@ -110,6 +110,7 @@ App.page((data, main) => {
     return shuffle(mixed.slice(0, count));
   };
 
+  const CARDS_MAX = 20;
   function start(focus) {
     App.stop();
     clearInterval(timer);
@@ -122,7 +123,10 @@ App.page((data, main) => {
     else if (mode === 'read') q = units().flatMap(u => lesson(u).story.questions.map((x, i) => ({ ...x, story: lesson(u).story, first: i === 0 })));
     else if (mode === 'sent') q = sentenceTasks(8);
     else if (mode === 'test') q = shuffle([...grammarTasks(10), ...shuffle(pool()).slice(0, 10).map(w => ({ w }))]);
-    else if (mode === 'cards') q = shuffle(pool());
+    else if (mode === 'cards') { // великий набір (повторення): лише ще не вивчені картки й не більше CARDS_MAX за раз
+      const all = shuffle(pool()), fresh = all.filter(w => !App.hasSkill(w[0], 'cards'));
+      q = all.length > CARDS_MAX ? (fresh.length ? fresh : all).slice(0, CARDS_MAX) : all;
+    }
     else q = freshFirst(shuffle(pool())).slice(0, mode === 'pairs' ? 6 : 10);
     total = q.length;
     played = [...q];
@@ -134,7 +138,7 @@ App.page((data, main) => {
 
   // ---- Картки
   function cards() {
-    if (!q.length) return end('Усі картки пройдено!', { ok: total, total });
+    if (!q.length) return end(pool().every(w => App.hasSkill(w[0], 'cards')) ? 'Усі картки пройдено!' : 'Ці картки пройдено!', { ok: total, total });
     const w = q[0];
     S.innerHTML = `<div class="step">Залишилось: ${q.length}</div>${pic(w)}<div class="big" lang="en">${esc(w[0])}</div><div>${ipa(w)}</div>
       <div class="row"><button type="button" data-s="${esc(w[0])}">Послухати</button><button type="button" class="go" id="show">Показати переклад</button></div>`;
